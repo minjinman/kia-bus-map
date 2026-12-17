@@ -7,6 +7,7 @@
 <title>기아 화성 통근버스 지도</title>
 <meta name="claude:search" content="통근버스 노선과 정류장을 지도에 띄우고, 집 위치를 고르면 탈 수 있는 노선과 집 출발 마감 시각을 카드로 보여 주는 모바일 지도 웹앱. 카카오맵처럼 상단 검색창, 번호 핀, 3단계 하단 시트를 쓴다. 정류장 좌표를 키워드 검색으로 찾는 진행률과 실패 목록, 검색어 변형 미리보기가 있다.">
 <!--
+  v8 (2026-12-17): 퇴근 모드(출근 노선 역순, 1직 15:30·2직 00:20 회사 출발), 출근/퇴근 + 1직/2직 조합 전환, 시간대별 자동 선택
   v7 (2026-12-17): 시트 제스처(48px 핸들·3단 스냅·튕기기·탭 순환), 1직/2직 출근 표기, 출근버스 전용 안내, 한 줄 요약, 쉬운 말
   v6 (2026-12-17): 디자인 개편 — 집 출발 마감 시각 중심 카드, 등급 색 띠, 큰 1조/2조 토글, 접힌 시트 1위 요약, 순위 색 핀
   v5 (2026-12-17): v2 판정으로 복귀 + 거부 카테고리, 좌표 JSON 내보내기, 지도에서 직접 지정, 내장 좌표 중복 실패 수정
@@ -238,7 +239,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .sh-head .ctrls{touch-action:pan-x}
 .sheet:not(.full) .sh-body{overflow:hidden;touch-action:none}
 .sheet.full .sh-body{overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
-.sheet.peek .shift,.sheet.peek .opt,.sheet.peek .sub,.sheet.peek.v-results .sh-title{display:none}
+.sheet.peek .mode,.sheet.peek .shift,.sheet.peek .opt,.sheet.peek .sub,.sheet.peek.v-results .sh-title{display:none}
 .sh-title h2.sum{white-space:normal;font-size:18px;line-height:1.35}
 .sub{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5}
 .sub b{color:var(--ink);font-weight:600}
@@ -252,6 +253,15 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .hero .h-line{flex:1;min-width:0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prog{margin:0 0 10px}
 .hero .h-go{flex:none;font-size:22px;color:var(--sub)}
+/* v8: 출근/퇴근 전환 */
+.mode{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-top:10px;gap:4px}
+.mode button{flex:1;min-height:44px;border-radius:11px;font-size:16px;font-weight:700;color:var(--sub)}
+.mode button.cur{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.ctxrow{display:flex;gap:8px;margin-top:10px;align-items:stretch}
+.ctxrow .mode{margin:0;flex:0 0 46%}
+.ctxrow .shift{margin:0;flex:1;gap:6px}
+.ctxrow .shift button{height:auto;min-height:52px}
+.sheet.peek .ctxrow{display:none}
 </style>
 </head>
 <body>
@@ -657,6 +667,37 @@ const LS = {
 };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const SHIFT_LABEL = { s1: '1직', s2: '2직' };
+// 퇴근버스: 출근 노선을 거꾸로 운행, 회사 출발 시각은 근무 종료 기준. 데이터 meta.outDepart가 있으면 그 값을 쓴다
+const OUT_DEPART = Object.assign({ s1: '15:30', s2: '00:20' }, DATA.meta.outDepart || {});
+// 지금 시간 기준 자동 선택 (분 단위 구간, 위에서부터 첫 일치)
+const AUTO_WINDOWS = [
+  [90, 400, 'in', 's1', '01:30~06:40 · 1직 출근'],
+  [400, 900, 'in', 's2', '06:40~15:00 · 2직 출근'],
+  [900, 1050, 'out', 's1', '15:00~17:30 · 1직 퇴근'],
+  [1050, 1320, 'in', 's1', '17:30~22:00 · 다음 날 1직 출근'],
+  [1320, 1440, 'out', 's2', '22:00~01:30 · 2직 퇴근'],
+  [0, 90, 'out', 's2', '']
+];
+const autoContext = now => { const w = AUTO_WINDOWS.find(([a, b]) => now >= a && now < b) || AUTO_WINDOWS[0]; return { dir: w[2], shift: w[3] }; };
+// 퇴근 버스 소요(어림): 회사 → 노선 마지막 정류장 → … → 내릴 정류장, 정류장 사이 직선거리 합 × 도로 보정 ÷ 평균 속도 + 지나는 정류장마다 30초
+function outBusMin(o) {
+  const r = o.route, pts = [];
+  for (let i = r.stops.length - 1; i >= o.stopIdx; i--) { const c = StopGeo.coordOf(r, i); if (c) pts.push(c); }
+  if (!pts.length) return o.busMin;
+  let m = Judge.distance(DATA.factory, pts[0]);
+  for (let k = 1; k < pts.length; k++) m += Judge.distance(pts[k - 1], pts[k]);
+  return Math.round(m * Judge.CFG.busDetour / (Judge.CFG.busKmh * 1000 / 60) + (pts.length - 1) * 0.5);
+}
+// 직별 퇴근 계획: 그 직 출근버스가 없는 노선은 퇴근버스도 없다고 본다
+function outPlans(o) {
+  const bus = outBusMin(o), res = {};
+  for (const k of ['s1', 's2']) {
+    if (!o.route[k].length) { res[k] = null; continue; }
+    const d = Judge.toMin(OUT_DEPART[k]), arr = d + bus + o.walkMin;   // 회사 출발 + 버스 + 내려서 걷기
+    res[k] = { depart: OUT_DEPART[k], busMin: bus, alight: Judge.fmt(d + bus), arriveRel: arr, arrive: Judge.fmt(arr) };
+  }
+  return res;
+}
 // 요약 줄용 짧은 정류장 이름: 동 번호·'앞/건너편' 같은 위치 말 제거
 const shortStop = n => String(n).replace(/\s*\d{1,4}동(\s|$)/g, ' ').replace(/\s*(앞|옆|건너편|맞은편|입구|후문|정문|횡단보도)(\s|$)/g, ' ').replace(/\s+/g, ' ').trim() || n;
 const PIN = color => `<svg viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.6 0 14.8 0 26 15 40 15 40s15-14 15-25.2C30 6.6 23.3 0 15 0z" fill="${color}"/><circle cx="15" cy="14.5" r="5.5" fill="#fff"/></svg>`;
@@ -665,12 +706,14 @@ const KIND = { region: ['🗺', '동네'], station: ['🚉', '역'], apt: ['🏢
 
 const App = {
   map: null, ps: null, geo: null,
-  st: { origin: null, shiftMode: 'auto', sort: 'latest', view: 'empty',
+  st: { origin: null, shiftMode: 'auto', dirMode: 'in', sort: 'latest', view: 'empty',
         results: [], out: [], shown: [], showOut: false, sel: -1, selId: null, fitted: false,
         stopKey: null, stopRoute: null, places: [] },
   ov: { origin: null, factory: null, stops: new Map(), nums: [], lines: [], pick: null, me: null },
   sheetState: 'peek',
-  shift() { return this.st.shiftMode === 'auto' ? Judge.autoShift(nowMin()) : this.st.shiftMode; },
+  ctx() { return this.st.shiftMode === 'auto' ? autoContext(nowMin()) : { dir: this.st.dirMode, shift: this.st.shiftMode }; },
+  shift() { return this.ctx().shift; },
+  dir() { return this.ctx().dir; },
 
   init() {
     this.map = new kakao.maps.Map($('#map'), { center: new kakao.maps.LatLng(37.255, 127.01), level: 7 });
@@ -890,6 +933,15 @@ const App = {
     st.results = Judge.rank(list, st.sort); st.out = out;
     // '늦은 출발' 정렬은 지금 보는 조의 마감 시각 기준 (1조는 Judge.rank 그대로)
     if (st.sort === 'latest' && this.shift() === 's2') st.results.sort((a, b) => (b.leave2 ?? -1) - (a.leave2 ?? -1) || a.walkMin - b.walkMin);
+    st.results.concat(out).forEach(o => { o.outPlan = outPlans(o); });
+    if (this.dir() === 'out') {
+      // 퇴근: '늦게 나가도 되는 순' 자리에 '집에 빨리 도착하는 순', 배지는 가장 빨리 도착(추천)·가장 짧게 걷기(가까움)
+      const sh = this.shift(), arr = o => o.outPlan[sh] ? o.outPlan[sh].arriveRel : Infinity;
+      if (st.sort === 'latest') st.results.sort((a, b) => arr(a) - arr(b) || a.walkMin - b.walkMin);
+      const fastest = st.results.filter(o => o.outPlan[sh]).sort((a, b) => arr(a) - arr(b))[0];
+      const near = [...st.results].sort((a, b) => a.walkMin - b.walkMin)[0];
+      st.results.forEach(o => { o.badges = []; if (o === fastest) o.badges.push('best'); if (o === near) o.badges.push('near'); o.badges.push(o.grade); });
+    }
     // 폴백: 12분 이내가 없으면 가장 가까운 3곳, 있으면 '더 보기'로 펼친 경우만
     st.shown = st.results.concat(st.results.length ? (st.showOut ? out : []) : out.slice(0, 3));
     st.sel = st.selId ? st.shown.findIndex(o => o.route.id === st.selId) : -1;
@@ -938,7 +990,7 @@ const App = {
     this.st.shown.forEach((o, i) => {
       const el = document.createElement('div');
       el.className = `numpin g-${o.grade}` + (this.st.sel >= 0 && this.st.sel !== i ? ' dim' : '');
-      const lv = this.shift() === 's1' ? o.leave1 : o.leave2;
+      const sh = this.shift(), lv = this.dir() === 'out' ? (o.outPlan && o.outPlan[sh] ? o.outPlan[sh].arriveRel : null) : (sh === 's1' ? o.leave1 : o.leave2);
       el.innerHTML = i === 0 && lv != null ? `${i + 1}<span class="t">${Judge.fmt(lv)}</span>` : String(i + 1);
       el.setAttribute('aria-label', `${i + 1}위 ${o.route.name}`);
       el.onclick = () => this.selectResult(i);
@@ -1055,11 +1107,16 @@ const App = {
     const keep = resetScroll ? 0 : B.scrollTop;
     const basis = `<div class="basis"><span class="tag">노선표 ${esc(DATA.meta.basis)} ${esc(DATA.meta.dayType)} 기준</span><span class="tag">걷는 시간은 어림값</span><button data-act="info">안내·정류장 위치 현황</button></div>`;
     const shift = this.shift();
-    const shiftSeg = `<div class="shift" data-seg="shift">
-      <button data-v="s1" class="s1 ${shift === 's1' ? 'cur' : ''}" aria-pressed="${shift === 's1'}">1직 출근<small>새벽</small></button>
-      <button data-v="s2" class="s2 ${shift === 's2' ? 'cur' : ''}" aria-pressed="${shift === 's2'}">2직 출근<small>오후</small></button></div>`;
-    const autoSw = `<button class="autosw ${this.st.shiftMode === 'auto' ? 'on' : ''}" data-act="autoShift" aria-pressed="${this.st.shiftMode === 'auto'}"><span>지금 시간 기준으로 1직·2직 자동 선택</span><span class="sw"></span></button>`;
-    const sub = '<div class="sub">도착 <b>기아 화성사업장</b> · 출근버스만 표시 (퇴근버스는 정보 확인 중)</div>';
+    const dir = this.dir(), DW = dir === 'in' ? '출근' : '퇴근';
+    const shiftSeg = `<div class="ctxrow"><div class="mode" data-seg="dir" role="group" aria-label="출근 또는 퇴근">
+      <button data-v="in" class="${dir === 'in' ? 'cur' : ''}" aria-pressed="${dir === 'in'}">출근</button>
+      <button data-v="out" class="${dir === 'out' ? 'cur' : ''}" aria-pressed="${dir === 'out'}">퇴근</button></div>
+      <div class="shift" data-seg="shift">
+      <button data-v="s1" class="s1 ${shift === 's1' ? 'cur' : ''}" aria-pressed="${shift === 's1'}">1직<small>${dir === 'in' ? '새벽' : OUT_DEPART.s1 + ' 출발'}</small></button>
+      <button data-v="s2" class="s2 ${shift === 's2' ? 'cur' : ''}" aria-pressed="${shift === 's2'}">2직<small>${dir === 'in' ? '오후' : OUT_DEPART.s2 + ' 출발'}</small></button></div></div>`;
+    const autoSw = `<button class="autosw ${this.st.shiftMode === 'auto' ? 'on' : ''}" data-act="autoShift" aria-pressed="${this.st.shiftMode === 'auto'}"><span>지금 시간 기준으로 출근·퇴근과 1직·2직 자동 선택</span><span class="sw"></span></button>`;
+    const sub = dir === 'in' ? '<div class="sub">도착 <b>기아 화성사업장</b> · 출근버스 시각은 노선표 기준</div>'
+      : '<div class="sub">출발 <b>기아 화성사업장</b> · 퇴근버스는 근무 종료 시각 출발 기준</div>';
     const back = `<button class="back" data-act="${this.st.origin ? 'toResults' : 'toEmpty'}">← 돌아가기</button>`;
 
     if (v === 'empty') {
@@ -1075,27 +1132,29 @@ const App = {
     if (v === 'results') {
       const o = this.st.origin, rs = this.st.results, out = this.st.out, running = StopGeo.state.running;
       const SL = SHIFT_LABEL[shift];
-      const sumTitle = rs.length ? `${esc(o.name)}에서 탈 수 있는 ${SL} 출근버스 ${rs.length}개`
+      const sumTitle = dir === 'out'
+        ? (rs.length ? `${esc(o.name)} 근처에 내리는 ${SL} 퇴근버스 ${rs.length}개` : out.length ? `${esc(o.name)}에서 걸어갈 만한 곳에 내려 주는 ${SL} 퇴근버스가 없어요` : running ? `${esc(o.name)} 주변 정류장을 찾는 중이에요` : `${esc(o.name)} 주변에서 정류장을 못 찾았어요`)
+        : rs.length ? `${esc(o.name)}에서 탈 수 있는 ${SL} 출근버스 ${rs.length}개`
         : out.length ? `${esc(o.name)} 근처에는 걸어갈 만한 ${SL} 출근버스가 없어요`
         : running ? `${esc(o.name)} 주변 정류장을 찾는 중이에요` : `${esc(o.name)} 주변에서 정류장을 못 찾았어요`;
       H.innerHTML = `<div class="sh-title"><h2 class="sum">${sumTitle}</h2></div>${sub}
         ${shiftSeg}${this.heroHtml()}`;
-      const ctrls = `<div class="ctrls" style="margin:0 0 12px"><div class="seg" data-seg="sort">${[['latest', '늦게 나가도 되는 순'], ['best', '추천순'], ['walk', '가까운 순']].map(([k, l]) => `<button data-v="${k}" class="${this.st.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div><div class="seg" data-seg="view"><button data-v="map" class="${this.sheetState !== 'full' ? 'on' : ''}">지도</button><button data-v="list" class="${this.sheetState === 'full' ? 'on' : ''}">목록</button></div></div>`;
-      const legend = `<div class="legend" style="margin:0 4px 10px"><span><i class="gd" style="background:var(--fit)"></i>가까움 · 걸어서 10분 이하</span><span><i class="gd" style="background:var(--edge)"></i>조금 멂 · 10~12분</span><span><i class="gd" style="background:var(--out)"></i>멂 · 12분 넘음</span><span><i class="lw"></i>걷기</span><span><i class="lb"></i>버스</span><span><i class="lu"></i>중간 정류장에서 탐(도착 시각 모름)</span></div>`;
-      let body = this.progressHtml() + ctrls + this.favStopsHtml();
+      const ctrls = `<div class="ctrls" style="margin:0 0 12px"><div class="seg" data-seg="sort">${[['latest', dir === 'out' ? '집에 빨리 도착하는 순' : '늦게 나가도 되는 순'], ['best', '추천순'], ['walk', '가까운 순']].map(([k, l]) => `<button data-v="${k}" class="${this.st.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div><div class="seg" data-seg="view"><button data-v="map" class="${this.sheetState !== 'full' ? 'on' : ''}">지도</button><button data-v="list" class="${this.sheetState === 'full' ? 'on' : ''}">목록</button></div></div>`;
+      const legend = `<div class="legend" style="margin:0 4px 10px"><span><i class="gd" style="background:var(--fit)"></i>가까움 · 걸어서 10분 이하</span><span><i class="gd" style="background:var(--edge)"></i>조금 멂 · 10~12분</span><span><i class="gd" style="background:var(--out)"></i>멂 · 12분 넘음</span><span><i class="lw"></i>걷기</span><span><i class="lb"></i>버스</span>${dir === 'out' ? '' : '<span><i class="lu"></i>중간 정류장에서 탐(도착 시각 모름)</span>'}</div>`;
+      let body = this.progressHtml() + ctrls + (dir === 'in' ? this.favStopsHtml() : '');
       if (rs.length) {
-        body += `<div class="sec"><span>${{ latest: '집에서 늦게 나가도 되는 순', best: '추천순', walk: '가까운 순' }[this.st.sort]}</span></div>` + rs.map((r, i) => this.cardHtml(r, i)).join('');
+        body += `<div class="sec"><span>${{ latest: dir === 'out' ? '집에 빨리 도착하는 순' : '집에서 늦게 나가도 되는 순', best: '추천순', walk: '가까운 순' }[this.st.sort]}</span></div>` + rs.map((r, i) => this.cardHtml(r, i)).join('');
         if (out.length) {
           body += `<button class="more" data-act="toggleOut">걸어서 12분 넘는 버스 ${out.length}개 ${this.st.showOut ? '접기' : `더 보기 · 가장 가까운 곳 걸어서 ${Judge.dur(out[0].walkMin)}`}</button>`;
           if (this.st.showOut) body += out.map((r, j) => this.cardHtml(r, rs.length + j)).join('');
         }
       } else if (out.length) {
-        body += `<div class="notice">걸어서 12분 안에 출근버스 정류장이 없어요. 가장 가까운 정류장 ${Math.min(3, out.length)}곳을 보여 드려요.${running ? ' 정류장 위치를 아직 확인 중이라 더 가까운 곳이 나올 수 있어요.' : ''}</div>` +
+        body += `<div class="notice">걸어서 12분 안에 통근버스 정류장이 없어요. 가장 가까운 정류장 ${Math.min(3, out.length)}곳을 보여 드려요.${running ? ' 정류장 위치를 아직 확인 중이라 더 가까운 곳이 나올 수 있어요.' : ''}</div>` +
           out.slice(0, 3).map((r, j) => this.cardHtml(r, j)).join('');
       } else {
         body += `<div class="notice">${running ? '정류장 위치를 확인하는 중이에요. 확인되는 대로 결과가 자동으로 채워져요.' : '위치를 확보한 정류장이 없어요. 안내·좌표 현황에서 실패 목록을 확인하세요.'}</div>`;
       }
-      body += autoSw + '<div style="height:10px"></div>' + legend + basis + '<div class="notice">중간 정류장은 버스가 몇 시에 오는지 노선표에 없어서 첫 정류장 출발 시각으로 계산했어요. 실제로는 조금 늦게 오니 그만큼 여유가 있어요. 퇴근버스는 정보를 확인하는 중이라 아직 보여 주지 않아요.</div>';
+      body += autoSw + '<div style="height:10px"></div>' + legend + basis + (dir === 'out' ? `<div class="notice">퇴근버스는 출근 노선을 거꾸로 돌아요. 회사 출발은 근무 종료 시각 기준(1직 ${OUT_DEPART.s1} · 2직 ${OUT_DEPART.s2})이고, 버스 시간과 집 도착 시각은 정류장 사이 거리로 짐작한 어림값이에요. 그 직 출근버스가 없는 노선은 퇴근버스도 없다고 봤어요.</div>` : '<div class="notice">중간 정류장은 버스가 몇 시에 오는지 노선표에 없어서 첫 정류장 출발 시각으로 계산했어요. 실제로는 조금 늦게 오니 그만큼 여유가 있어요.</div>');
       B.innerHTML = body;
       F.innerHTML = `<button class="cta2" data-act="share" aria-label="공유">⤴︎</button><button class="cta" data-act="saveHome">${this.isHomeSaved() ? '★ 집 후보에 저장됨 · 비교' : '☆ 이 집 후보로 저장'}</button>`;
     }
@@ -1103,16 +1162,23 @@ const App = {
       const r = this.st.shown[this.st.sel]; if (!r) { this.st.view = 'results'; return this.render(true); }
       const nb = Judge.nextBus(r.route[shift], r.walkMin, nowMin()), stops = r.route.stops;
       H.innerHTML = `<button class="back" data-act="toResults">← 목록</button><div class="sh-title"><h2>${esc(r.route.name)}</h2><button class="star ${this.isFav(r.stop.name) ? 'on' : ''}" data-fav="${esc(r.stop.name)}">★</button></div>${basis}${shiftSeg}`;
-      const wUrl = kakaoWalk(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name), ftUrl = kakaoFromTo(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name);
+      const isOut = this.dir() === 'out', op = r.outPlan && r.outPlan[shift];
+      const wUrl = isOut ? kakaoWalk(r.stopCoord, r.stop.name, this.st.origin, this.st.origin.name) : kakaoWalk(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name);
+      const ftUrl = isOut ? kakaoFromTo(r.stopCoord, r.stop.name, this.st.origin, this.st.origin.name) : kakaoFromTo(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name);
+      const outTl = isOut ? `<ol class="tl">
+          <li class="o"><i></i><b>기아 화성사업장</b><small>${op ? `${SHIFT_LABEL[shift]} 퇴근버스 ${op.depart} 출발` : `${SHIFT_LABEL[shift]} 퇴근버스 없음`}</small></li>
+          ${stops.map((s, i) => ({ s, i })).reverse().filter(x => x.i >= r.stopIdx).map(({ s, i }) => `<li class="${i === r.stopIdx ? 'here walk' : ''}"><i></i>${i === r.stopIdx ? `<b>${esc(s.name)} 하차</b>` : esc(s.name)}<small>${i === r.stopIdx ? (op ? `${op.alight}쯤 도착(어림)` : '') + (r.stopCoord.src === 'manual' || r.stopCoord.src === 'picked' ? ' · 위치 확인됨' : r.stopCoord.weak ? ' · 위치 확인 필요' : '') : '지나감'}</small></li>`).join('')}
+          <li class="d"><i></i><b>🏠 ${esc(this.st.origin.name)}</b><small>${op ? `집 도착 약 ${op.arrive} · ` : ''}<a class="walklink" target="_blank" rel="noopener" href="${esc(wUrl)}">걸어서 ${r.walkMin}분 ${r.walkM}m (어림)</a></small></li>
+        </ol>` : '';
       B.innerHTML = this.cardHtml(r, this.st.sel, true) +
         `<a class="cta walkbtn" target="_blank" rel="noopener" href="${esc(wUrl)}">카카오맵에서 도보 경로 보기</a>
         <a class="sublink" target="_blank" rel="noopener" href="${esc(ftUrl)}">출발·도착만 지정해서 길찾기 열기</a>
         ${r.stopCoord.weak ? `<div class="notice">이 정류장 위치는 '${esc(r.stopCoord.place || '')}' 검색 결과로 짐작한 거예요. 실제 위치와 다를 수 있으니 오토버스 앱으로 확인해 주세요.</div>` : ''}
-        <ol class="tl">
+        ${isOut ? outTl : `<ol class="tl">
           <li class="o walk"><i></i><b>🏠 ${esc(this.st.origin.name)}</b><small>${nb.none ? `${SHIFT_LABEL[shift]} 운행 없음` : `집 출발 ${Judge.fmt(nb.leave)} · <a class="walklink" target="_blank" rel="noopener" href="${esc(wUrl)}">도보 ${r.walkMin}분 ${r.walkM}m (어림)</a>`}</small></li>
           ${stops.map((s, i) => i < r.stopIdx ? '' : `<li class="${i === r.stopIdx ? 'here' : ''} ${i === stops.length - 1 ? 'unk' : ''}"><i></i>${i === r.stopIdx ? `<b>${esc(s.name)} 승차</b>` : esc(s.name)}<small>${i === 0 ? `첫 정류장 ${SHIFT_LABEL[shift]} 출근버스 ${r.route[shift].join(' · ') || '없음'} 출발` : i === r.stopIdx ? '이 정류장 도착 시각은 몰라요 · 첫 정류장 출발 뒤에 와요' + (r.stopCoord.src === 'manual' || r.stopCoord.src === 'picked' ? ' · 위치 확인됨' : r.stopCoord.weak ? ' · 위치 확인 필요' : '') : '도착 시각 모름'}</small></li>`).join('')}
           <li class="d"><i></i><b>기아 화성사업장</b><small>도착 시각은 몰라요 · 버스로 약 ${r.busMin}분(어림)</small></li>
-        </ol>`;
+        </ol>`}`;
       F.innerHTML = `<button class="cta2" data-act="share">⤴︎</button><button class="cta" data-act="saveHome">${this.isHomeSaved() ? '★ 집 후보 비교 보기' : '☆ 이 집 후보로 저장'}</button>`;
     }
     if (v === 'stop') {
@@ -1162,10 +1228,10 @@ const App = {
         ${picks.length ? `<div class="sec"><span>직접 지정 ${picks.length}곳</span></div>` +
           picks.map(([k, p]) => `<div class="card"><div class="bl">📍 <b>${esc(p.name || k)}</b> ${(+p.lat).toFixed(6)}, ${(+p.lng).toFixed(6)}</div><button class="chip" data-unpick="${esc(k)}" style="margin-top:6px">지정 취소</button></div>`).join('') : ''}
         <div class="notice">
-          · 노선도 ${esc(DATA.meta.basis)} ${esc(DATA.meta.dayType)} 기준. 시각은 각 노선 <b>첫 정류장</b>의 출발 시각이에요. 출근버스만 보여 주고, 퇴근버스는 정보 확인 중이에요.<br>
+          · 노선도 ${esc(DATA.meta.basis)} ${esc(DATA.meta.dayType)} 기준. 시각은 각 노선 <b>첫 정류장</b>의 출발 시각이에요. 퇴근버스는 출근 노선을 거꾸로 돌고, 회사에서 1직 ${OUT_DEPART.s1} · 2직 ${OUT_DEPART.s2}에 출발해요.<br>
           · 중간 정류장에 버스가 오는 시각과 회사 도착 시각은 몰라요. 오토버스 앱으로 확인하세요.<br>
           · 도보 = 직선거리 × ${Judge.CFG.detour} ÷ 분속 ${Judge.CFG.walkSpeed}m + ${Judge.CFG.walkBuffer}분 (어림값). ${Judge.CFG.fitMax}분 이하는 가까움, ${Judge.CFG.fitMax}~${Judge.CFG.edgeMax}분은 조금 멂, 그 이상은 멂.<br>
-          · 지금 시간 기준 자동 선택: ${Judge.fmt(Judge.CFG.s2From)}~${Judge.fmt(Judge.CFG.s2To)}에는 2직 출근, 그 밖에는 1직 출근 시각을 보여 줘요.<br>
+          · 지금 시간 기준 자동 선택: ${AUTO_WINDOWS.filter(w => w[4]).map(w => w[4]).join(' / ')}<br>
           · 도착지 좌표: ${DATA.factory.approx ? '근사값(검색 보정 전)' : '카카오 검색으로 보정됨'}<br>
           · 캐시 ${esc(GEO_INIT.key)}${GEO_INIT.pruned ? ` · 현재 데이터에 없는 이전 항목 ${GEO_INIT.pruned}개 정리함` : ''}
         </div>`;
@@ -1177,6 +1243,13 @@ const App = {
 
   heroHtml() {
     const r = this.st.shown[0];
+    if (r && this.dir() === 'out') {
+      const sh = this.shift(), p = r.outPlan && r.outPlan[sh];
+      return `<button class="hero g-${r.grade}" data-res="0" aria-label="1위 퇴근버스 자세히 보기">
+        <span class="h-time">${p ? p.depart : '–'}</span>
+        <span class="h-line">${p ? `회사 출발 · ${esc(shortStop(r.stop.name))} 하차 · 집 도착 약 ${p.arrive}` : `${SHIFT_LABEL[sh]} 퇴근버스가 없는 노선이에요`}</span><span class="h-go" aria-hidden="true">›</span>
+      </button>`;
+    }
     if (!r) return `<div class="hero"><span class="h-line">${StopGeo.state.running ? '정류장 위치를 찾는 중이에요…' : '걸어갈 만한 정류장이 없어요 · 위로 올려 보기'}</span></div>`;
     const shift = this.shift(), lv = shift === 's1' ? r.leave1 : r.leave2;
     const tail = r.grade === 'out' ? ` · 걸어서 ${Judge.dur(r.walkMin)}` : '';
@@ -1186,6 +1259,7 @@ const App = {
     </button>`;
   },
   cardHtml(r, i, detail) {
+    if (this.dir() === 'out') return this.outCardHtml(r, i, detail);
     const shift = this.shift(), other = shift === 's1' ? 's2' : 's1';
     const lv = shift === 's1' ? r.leave1 : r.leave2, lvOther = shift === 's1' ? r.leave2 : r.leave1;
     const nb = Judge.nextBus(r.route[shift], r.walkMin, nowMin());
@@ -1208,6 +1282,29 @@ const App = {
       ${next}
       ${detail ? `<div class="c-more">${this.timesHtml(r.route, r.walkMin)}
         <div>${SHIFT_LABEL[other]} 출근은 ${lvOther != null ? Judge.fmt(lvOther) + '까지 집 출발' : '버스 없음'} · 버스로 약 ${r.busMin}분(어림)${r.stopCoord.src === 'manual' || r.stopCoord.src === 'picked' ? ' · 위치 확인됨' : ''}</div></div>` : ''}
+    </div>`;
+  },
+  outCardHtml(r, i, detail) {
+    const shift = this.shift(), other = shift === 's1' ? 's2' : 's1', SL = SHIFT_LABEL[shift];
+    const p = r.outPlan && r.outPlan[shift], po = r.outPlan && r.outPlan[other];
+    const BADGE = { best: ['best', '추천'], near: ['near', '가장 가까움'] };
+    const badges = r.badges.filter(b => BADGE[b]).slice(0, 2).map(b => `<span class="b ${BADGE[b][0]}">${BADGE[b][1]}</span>`).join('');
+    const km = r.walkM >= 1000 ? (r.walkM / 1000).toFixed(1) + 'km' : r.walkM + 'm';
+    const walkTxt = r.grade === 'out' ? `내려서 걸어서 ${Judge.dur(r.walkMin)} · ${km} · 멂` : `내려서 걸어서 ${r.walkMin}분 · ${km}${r.grade === 'edge' ? ' · 조금 멂' : ''}`;
+    const walkHtml = detail && this.st.origin
+      ? `<a target="_blank" rel="noopener" class="walklink" href="${esc(kakaoWalk(r.stopCoord, r.stop.name, this.st.origin, this.st.origin.name))}">${walkTxt}</a>` : walkTxt;
+    const until = p ? (Judge.toMin(p.depart) - nowMin() + 1440) % 1440 : null;
+    const next = p ? `<div class="c-next">${p.depart} 회사 출발 · 버스 약 ${p.busMin}분(어림) · ${until === 0 ? '지금 출발' : Judge.dur(until) + ' 뒤 출발'}</div>`
+      : `<div class="c-next miss">이 노선은 ${SL} 퇴근버스가 없어요</div>`;
+    const fixed = r.stopCoord.src === 'manual' || r.stopCoord.src === 'picked';
+    return `<div class="card g-${r.grade} ${this.st.sel === i && !detail ? 'sel' : ''}" data-res="${i}">
+      <div class="c-head"><span class="rank">${i + 1}</span>${badges}<span class="c-shift">${SL} 퇴근</span></div>
+      <div class="c-time">${p ? p.arrive : '버스 없음'}${p ? '<small>쯤 집 도착</small>' : ''}</div>
+      <div class="c-route"><b>${esc(r.route.name)}</b><span>${esc(r.stop.name)} 하차${r.isOrigin ? ' · 마지막 정류장' : ''}</span></div>
+      <div class="c-walk">${walkHtml}${r.stopCoord.weak ? '<span class="warn">위치 확인 필요</span>' : ''}</div>
+      <div class="bar"><i class="bus" style="flex:${p ? p.busMin : r.busMin}"></i><i class="w" style="flex:${r.walkMin}"></i></div>
+      ${next}
+      ${detail ? `<div class="c-more">${SHIFT_LABEL[other]} 퇴근은 ${po ? `${po.depart} 회사 출발 · ${po.arrive}쯤 집 도착` : '버스 없음'}${fixed ? ' · 위치 확인됨' : ''}</div>` : ''}
     </div>`;
   },
   timesHtml(route, walkMin) {
@@ -1258,19 +1355,21 @@ const App = {
 
   writeShareLink() {
     const o = this.st.origin; if (!o) return;
-    const p = new URLSearchParams({ lat: o.lat.toFixed(6), lng: o.lng.toFixed(6), n: o.name, s: this.st.shiftMode, sort: this.st.sort });
+    const p = new URLSearchParams({ lat: o.lat.toFixed(6), lng: o.lng.toFixed(6), n: o.name, s: this.st.shiftMode, d: this.st.dirMode, sort: this.st.sort });
     try { history.replaceState(null, '', '#' + p.toString()); } catch (e) {}
   },
   readShareLink() {
     const p = new URLSearchParams(location.hash.slice(1));
     if (!p.get('lat')) return;
-    this.st.shiftMode = p.get('s') || 'auto'; this.st.sort = p.get('sort') || 'latest';
+    this.st.shiftMode = p.get('s') || 'auto'; this.st.dirMode = p.get('d') === 'out' ? 'out' : 'in'; this.st.sort = p.get('sort') || 'latest';
     this.setOrigin({ lat: +p.get('lat'), lng: +p.get('lng'), name: p.get('n') || '공유된 위치' });
   },
   async share() {
     this.writeShareLink();
     const r = this.st.shown[this.st.sel >= 0 ? this.st.sel : 0];
-    const text = r && r.leave1 != null ? `${this.st.origin.name}: ${r.route.name}(${r.stop.name}) · 1직 출근 ${Judge.fmt(r.leave1)}까지 집 출발` : this.st.origin.name;
+    const sh = this.shift(), op = r && r.outPlan && r.outPlan[sh];
+    const text = this.dir() === 'out' ? (op ? `${this.st.origin.name}: ${SHIFT_LABEL[sh]} 퇴근 ${op.depart} 회사 출발 · ${r.route.name} ${r.stop.name} 하차 · 집 도착 약 ${op.arrive}` : this.st.origin.name)
+      : r && r.leave1 != null ? `${this.st.origin.name}: ${r.route.name}(${r.stop.name}) · 1직 출근 ${Judge.fmt(r.leave1)}까지 집 출발` : this.st.origin.name;
     try {
       if (navigator.share) await navigator.share({ title: '기아 화성 통근버스', text, url: location.href });
       else { await navigator.clipboard.writeText(location.href); this.toast('링크를 복사했어요'); }
@@ -1281,7 +1380,8 @@ const App = {
     const root = $('#sheet');
     root.querySelectorAll('[data-seg]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => {
       const k = seg.dataset.seg, v = b.dataset.v;
-      if (k === 'shift') { this.st.shiftMode = v; this.writeShareLink(); if (this.st.origin) this.recompute(false); this.render(); }
+      if (k === 'shift') { if (this.st.shiftMode === 'auto') this.st.dirMode = this.dir(); this.st.shiftMode = v; this.st.selId = null; this.writeShareLink(); if (this.st.origin) this.recompute(false); this.render(); }
+      if (k === 'dir') { if (this.st.shiftMode === 'auto') this.st.shiftMode = this.shift(); this.st.dirMode = v; this.st.selId = null; this.writeShareLink(); if (this.st.origin) this.recompute(false); this.render(); }
       if (k === 'sort') { this.st.sort = v; this.st.sel = -1; this.st.selId = null; this.clearLines(); this.recompute(false); this.writeShareLink(); }
       if (k === 'view') { this.setSheet(v === 'list' ? 'full' : 'peek'); this.render(); }
     }));
@@ -1298,7 +1398,7 @@ const App = {
     root.querySelectorAll('[data-act]').forEach(el => el.onclick = () => {
       const a = el.dataset.act;
       if (a === 'info') this.setView('info');
-      if (a === 'autoShift') { this.st.shiftMode = this.st.shiftMode === 'auto' ? this.shift() : 'auto'; this.writeShareLink(); if (this.st.origin) this.recompute(false); this.render(); }
+      if (a === 'autoShift') { if (this.st.shiftMode === 'auto') { const c = this.ctx(); this.st.dirMode = c.dir; this.st.shiftMode = c.shift; } else this.st.shiftMode = 'auto'; this.writeShareLink(); if (this.st.origin) this.recompute(false); this.render(); }
       if (a === 'pickCancel') { const b = this.st.pickTarget?.back || 'info'; this.st.pickTarget = null; if (this.ov.pick) this.ov.pick.setMap(null); this.setView(b); this.setSheet('half'); }
       if (a === 'exportStops') this.download(`kia-bus-stop-coords-${DATA.meta.basis}.json`, StopGeo.exportStops(DATA));
       if (a === 'exportMerged') this.download(`kia-bus-data-with-coords-${DATA.meta.basis}.json`, StopGeo.exportMergedData(DATA, false));
