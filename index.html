@@ -8,1380 +8,176 @@
 <!--
   ┌─────────────────────────────────────────────────────────────┐
   │ 구조 (한 파일 안에서 4층으로 분리)                            │
-  │  ① <script type="application/json" id="bus-data">
-{
- "meta": {
-  "basis": "2026-07-06",
-  "dayType": "평일",
-  "region": "수원권",
-  "source": "통근버스 노선도 전사 38개 노선"
- },
- "factory": {
-  "name": "기아 오토랜드 화성",
-  "q": "기아오토랜드 화성",
-  "lat": 37.0487,
-  "lng": 126.8306,
-  "approx": true
- },
- "routes": [
-  {
-   "id": "r0",
-   "name": "성대",
-   "area": "서수원권",
-   "s1": [
-    "05:05",
-    "05:09",
-    "05:15",
-    "05:25",
-    "05:30"
-   ],
-   "s2": [
-    "14:05",
-    "14:08",
-    "14:18",
-    "14:20"
-   ],
-   "stops": [
-    {
-     "name": "성대 (고등노통부 건너편)",
-     "q": "수원 성대"
-    },
-    {
-     "name": "율전삼성APT 103동 앞",
-     "q": "수원 율전삼성APT 103동 앞"
-    },
-    {
-     "name": "서부경찰서·권선구청 입구 버스정류장",
-     "q": "수원 서부경찰서·권선구청 입구"
-    },
-    {
-     "name": "고색동 사거리",
-     "q": "수원 고색동 사거리"
-    },
-    {
-     "name": "태산APT 101동 앞 버스정류장",
-     "q": "수원 태산APT 101동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r1",
-   "name": "성대트레체·힐스테이트",
-   "area": "서수원권",
-   "s1": [
-    "05:20",
-    "05:25"
-   ],
-   "s2": [
-    "14:10"
-   ],
-   "stops": [
-    {
-     "name": "성대트레체APT (정문)",
-     "q": "수원 성대트레체APT"
-    },
-    {
-     "name": "힐스테이트/STX칸 APT (힐스테이트 204동 앞 버스정류장) 1조 05:15 · 2조 14:05",
-     "q": "수원 힐스테이트/STX칸 APT  조 14:05"
-    }
-   ]
-  },
-  {
-   "id": "r2",
-   "name": "SK스카이뷰",
-   "area": "서수원권",
-   "s1": [
-    "05:05",
-    "05:09",
-    "05:13",
-    "05:15"
-   ],
-   "s2": [
-    "14:01",
-    "14:05",
-    "14:07",
-    "14:10"
-   ],
-   "stops": [
-    {
-     "name": "SK스카이뷰 (104동 건너편)",
-     "q": "수원 SK스카이뷰"
-    }
-   ]
-  },
-  {
-   "id": "r3",
-   "name": "대월·북수원리버파크",
-   "area": "서수원권",
-   "s1": [
-    "05:09",
-    "05:17",
-    "05:20",
-    "05:23"
-   ],
-   "s2": [
-    "14:00",
-    "14:05",
-    "14:10"
-   ],
-   "stops": [
-    {
-     "name": "대월 / 북수원 리버파크 (811동 옆)",
-     "q": "수원 대월 / 북수원 리버파크"
-    },
-    {
-     "name": "천천고교 앞 버스정류장",
-     "q": "수원 천천고교 앞"
-    },
-    {
-     "name": "신명APT 753동 앞",
-     "q": "수원 신명APT 753동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r4",
-   "name": "천천대우푸르지오",
-   "area": "서수원권",
-   "s1": [
-    "05:00",
-    "05:05",
-    "05:10"
-   ],
-   "s2": [
-    "13:55",
-    "13:58",
-    "14:00"
-   ],
-   "stops": [
-    {
-     "name": "천천대우푸르지오 정문 (상가 앞)",
-     "q": "수원 천천대우푸르지오 정문"
-    },
-    {
-     "name": "진흥APT 정문 앞",
-     "q": "수원 진흥APT 정문 앞"
-    },
-    {
-     "name": "꽃뫼양지마을 현대APT 132동 앞",
-     "q": "수원 꽃뫼양지마을 현대APT 132동 앞"
-    },
-    {
-     "name": "율전중학교·녹색교통회관 버스정류장",
-     "q": "수원 율전중학교·녹색교통회관"
-    }
-   ]
-  },
-  {
-   "id": "r5",
-   "name": "정자지구",
-   "area": "서수원권",
-   "s1": [
-    "05:00",
-    "05:02",
-    "05:04",
-    "05:05"
-   ],
-   "s2": [
-    "13:45",
-    "13:48",
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "정자지구 (한라APT 633동 옆)",
-     "q": "수원 정자지구"
-    },
-    {
-     "name": "동남보건대 정문 건너편 버스정류장",
-     "q": "수원 동남보건대 정문 건너편"
-    },
-    {
-     "name": "대평중학교 버스정류장",
-     "q": "수원 대평중학교"
-    },
-    {
-     "name": "신안APT 241동 옆",
-     "q": "수원 신안APT 241동 옆"
-    }
-   ]
-  },
-  {
-   "id": "r6",
-   "name": "화서역파크푸르지오",
-   "area": "서수원권",
-   "s1": [
-    "05:05"
-   ],
-   "s2": [
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "화서역파크푸르지오 (두견마을 버스정류장)",
-     "q": "수원 화서역파크푸르지오"
-    }
-   ]
-  },
-  {
-   "id": "r7",
-   "name": "선경",
-   "area": "서수원권",
-   "s1": [
-    "05:00",
-    "05:05"
-   ],
-   "s2": [
-    "13:45",
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "선경 (다솔초교 후문)",
-     "q": "수원 선경"
-    },
-    {
-     "name": "북수원자이렉스비아 117동 앞 버스정류장",
-     "q": "수원 북수원자이렉스비아 117동 앞"
-    },
-    {
-     "name": "(구)성원아파트 건너편 버스정류장",
-     "q": "수원 성원아파트 건너편"
-    },
-    {
-     "name": "동신APT 2단지 203동 앞",
-     "q": "수원 동신APT 2단지 203동 앞"
-    },
-    {
-     "name": "e편한세상APT 후문 앞",
-     "q": "수원 e편한세상APT 후문 앞"
-    },
-    {
-     "name": "삼정서비스센터·정자사거리 버스정류장",
-     "q": "수원 삼정서비스센터·정자사거리"
-    },
-    {
-     "name": "우방센트럴파크 312동 옆 두견마을 버스정류장",
-     "q": "수원 우방센트럴파크 312동 옆 두견마을"
-    },
-    {
-     "name": "화서역·화서주공단지 버스정류장",
-     "q": "수원 화서역·화서주공단지"
-    },
-    {
-     "name": "대우APT 121동 앞",
-     "q": "수원 대우APT 121동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r8",
-   "name": "삼환APT",
-   "area": "서수원권",
-   "s1": [
-    "05:10"
-   ],
-   "s2": [],
-   "stops": [
-    {
-     "name": "삼환APT (1동 옆)",
-     "q": "수원 삼환APT"
-    },
-    {
-     "name": "세원빌딩 앞",
-     "q": "수원 세원빌딩 앞"
-    }
-   ]
-  },
-  {
-   "id": "r9",
-   "name": "구운동",
-   "area": "서수원권",
-   "s1": [],
-   "s2": [
-    "14:10"
-   ],
-   "stops": [
-    {
-     "name": "구운동 오거리 (택시정류장)",
-     "q": "수원 구운동 오거리"
-    },
-    {
-     "name": "차정형외과 건너편 버스정류장",
-     "q": "수원 차정형외과 건너편"
-    },
-    {
-     "name": "권선구청 입구 버스정류장",
-     "q": "수원 권선구청 입구"
-    },
-    {
-     "name": "고색 사거리",
-     "q": "수원 고색 사거리"
-    },
-    {
-     "name": "태산APT 101동 앞 버스정류장",
-     "q": "수원 태산APT 101동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r10",
-   "name": "입북동",
-   "area": "서수원권",
-   "s1": [
-    "05:05"
-   ],
-   "s2": [
-    "13:55"
-   ],
-   "stops": [
-    {
-     "name": "입북동 (서수원 레이크푸르지오 202동 앞)",
-     "q": "수원 입북동"
-    },
-    {
-     "name": "LG자이 정문",
-     "q": "수원 LG자이 정문"
-    },
-    {
-     "name": "수원영지교회 앞",
-     "q": "수원 수원영지교회 앞"
-    },
-    {
-     "name": "인정/한라APT 버스정류장",
-     "q": "수원 인정/한라APT"
-    },
-    {
-     "name": "당수동 삼정APT 버스정류장",
-     "q": "수원 당수동 삼정APT"
-    }
-   ]
-  },
-  {
-   "id": "r11",
-   "name": "칠보·강남",
-   "area": "서수원권",
-   "s1": [
-    "05:06",
-    "05:10"
-   ],
-   "s2": [
-    "13:56",
-    "14:00",
-    "14:05"
-   ],
-   "stops": [
-    {
-     "name": "칠보·강남 (삼익3차 301동 옆)",
-     "q": "수원 칠보·강남"
-    },
-    {
-     "name": "금곡동주민센터 버스정류장",
-     "q": "수원 금곡동주민센터"
-    },
-    {
-     "name": "칠보중·고등학교 버스정류장",
-     "q": "수원 칠보중·고등학교"
-    }
-   ]
-  },
-  {
-   "id": "r12",
-   "name": "LG빌리지",
-   "area": "서수원권",
-   "s1": [
-    "05:10",
-    "05:15"
-   ],
-   "s2": [
-    "14:00"
-   ],
-   "stops": [
-    {
-     "name": "LG빌리지 (LG빌리지 3차 버스정류장)",
-     "q": "수원 LG빌리지"
-    },
-    {
-     "name": "LG빌리지 1차 104동 앞 버스정류장",
-     "q": "수원 LG빌리지 1차 104동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r13",
-   "name": "자목마을",
-   "area": "서수원권",
-   "s1": [
-    "05:15"
-   ],
-   "s2": [
-    "14:00"
-   ],
-   "stops": [
-    {
-     "name": "자목마을입구 (한양수자인아파트 버스정류장)",
-     "q": "수원 자목마을입구"
-    },
-    {
-     "name": "칠보한증막",
-     "q": "수원 칠보한증막"
-    },
-    {
-     "name": "라온팰리스 요양원 앞 (구 녹색목욕탕)",
-     "q": "수원 라온팰리스 요양원 앞"
-    }
-   ]
-  },
-  {
-   "id": "r14",
-   "name": "호매실",
-   "area": "서수원권",
-   "s1": [
-    "05:20"
-   ],
-   "s2": [],
-   "stops": [
-    {
-     "name": "호매실 삼익·GS APT 101동 앞",
-     "q": "수원 호매실 삼익·GS APT 101동 앞"
-    },
-    {
-     "name": "호매실 장애인 종합복지관 버스정류장",
-     "q": "수원 호매실 장애인 종합복지관"
-    }
-   ]
-  },
-  {
-   "id": "r15",
-   "name": "한일타운",
-   "area": "서수원권",
-   "s1": [
-    "05:07",
-    "05:10",
-    "05:11"
-   ],
-   "s2": [
-    "13:45",
-    "13:48",
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "한일타운 (장안구민 앞)",
-     "q": "수원 한일타운"
-    },
-    {
-     "name": "경기행정동우회관 앞",
-     "q": "수원 경기행정동우회관 앞"
-    },
-    {
-     "name": "팰리스APT 107동 중문 버스정류장",
-     "q": "수원 팰리스APT 107동 중문"
-    },
-    {
-     "name": "KT수원지사 앞 공공전화박스 앞",
-     "q": "수원 KT수원지사 앞 공공전화박스 앞"
-    },
-    {
-     "name": "건설회관 앞 (농협자산관리)",
-     "q": "수원 건설회관 앞"
-    },
-    {
-     "name": "연세제일정형외과 앞 버스정류장",
-     "q": "수원 연세제일정형외과 앞"
-    },
-    {
-     "name": "수원역 고등문 건너편 버스정류장",
-     "q": "수원 수원역 고등문 건너편"
-    },
-    {
-     "name": "고등동 동사무소 버스정류장",
-     "q": "수원 고등동 동사무소"
-    },
-    {
-     "name": "센트라우스APT 건너편 LPG충전소 앞",
-     "q": "수원 센트라우스APT 건너편 LPG충전소 앞"
-    },
-    {
-     "name": "서호중학교 (후문)",
-     "q": "수원 서호중학교"
-    },
-    {
-     "name": "지혜학교 앞",
-     "q": "수원 지혜학교 앞"
-    },
-    {
-     "name": "서부경찰서·권선구청 입구 버스정류장",
-     "q": "수원 서부경찰서·권선구청 입구"
-    },
-    {
-     "name": "고색사거리",
-     "q": "수원 고색사거리"
-    },
-    {
-     "name": "태산APT 101동 앞 버스정류장",
-     "q": "수원 태산APT 101동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r16",
-   "name": "대한APT",
-   "area": "서수원권",
-   "s1": [
-    "05:30"
-   ],
-   "s2": [
-    "14:05"
-   ],
-   "stops": [
-    {
-     "name": "대한APT",
-     "q": "수원 대한APT"
-    }
-   ]
-  },
-  {
-   "id": "r17",
-   "name": "오목천동 청구APT",
-   "area": "서수원권",
-   "s1": [
-    "05:30"
-   ],
-   "s2": [],
-   "stops": [
-    {
-     "name": "오목천동 청구APT",
-     "q": "수원 오목천동 청구APT"
-    },
-    {
-     "name": "오현초등학교 육교",
-     "q": "수원 오현초등학교 육교"
-    }
-   ]
-  },
-  {
-   "id": "r18",
-   "name": "센트라우스·서호중",
-   "area": "서수원권",
-   "s1": [
-    "05:05"
-   ],
-   "s2": [],
-   "stops": [
-    {
-     "name": "센트라우스APT 건너편 SK LPG 충전소 앞",
-     "q": "수원 센트라우스APT 건너편 SK LPG 충전소 앞"
-    },
-    {
-     "name": "서호중학교 (후문) 1조 05:30 · 2조 14:15",
-     "q": "수원 서호중학교  조 14:15"
-    },
-    {
-     "name": "지혜학교 앞",
-     "q": "수원 지혜학교 앞"
-    },
-    {
-     "name": "고색 사거리",
-     "q": "수원 고색 사거리"
-    },
-    {
-     "name": "태산APT 101동 앞 버스정류장",
-     "q": "수원 태산APT 101동 앞"
-    },
-    {
-     "name": "오목천동 삼거리 (병동대)",
-     "q": "수원 오목천동 삼거리"
-    },
-    {
-     "name": "수원가톨릭대 버스정류장",
-     "q": "수원 수원가톨릭대"
-    },
-    {
-     "name": "매봉대사창부 버스정류장",
-     "q": "수원 매봉대사창부"
-    },
-    {
-     "name": "진우APT 버스정류장",
-     "q": "수원 진우APT"
-    }
-   ]
-  },
-  {
-   "id": "r19",
-   "name": "광교레이크한양수자인",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "04:47",
-    "04:50"
-   ],
-   "s2": [
-    "13:40"
-   ],
-   "stops": [
-    {
-     "name": "광교레이크한양수자인 2303동 앞 버스정류장",
-     "q": "수원 광교레이크한양수자인 2303동 앞"
-    },
-    {
-     "name": "광교파출소 40단지 버스정류장 (광교지엘숲 맞은편)",
-     "q": "수원 광교파출소 40단지"
-    }
-   ]
-  },
-  {
-   "id": "r20",
-   "name": "광교신도시 상현역",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:00"
-   ],
-   "s2": [
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "광교신도시 (상현역 3번출구 버스정류장)",
-     "q": "수원 광교신도시"
-    },
-    {
-     "name": "광교 노인복지관 버스정류장",
-     "q": "수원 광교 노인복지관"
-    },
-    {
-     "name": "신풍초교 버스정류장",
-     "q": "수원 신풍초교"
-    },
-    {
-     "name": "자연앤힐 5414동 앞 버스정류장",
-     "q": "수원 자연앤힐 5414동 앞"
-    },
-    {
-     "name": "푸르지오 101동 버스정류장",
-     "q": "수원 푸르지오 101동"
-    }
-   ]
-  },
-  {
-   "id": "r21",
-   "name": "광교 상수도공사",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:05"
-   ],
-   "s2": [
-    "13:40"
-   ],
-   "stops": [
-    {
-     "name": "광교 (상수도공사)",
-     "q": "수원 광교"
-    },
-    {
-     "name": "보훈원 교육연수원",
-     "q": "수원 보훈원 교육연수원"
-    },
-    {
-     "name": "수원목동 정문 앞",
-     "q": "수원 수원목동 정문 앞"
-    },
-    {
-     "name": "북문분동 경비초소 앞",
-     "q": "수원 북문분동 경비초소 앞"
-    },
-    {
-     "name": "연세치과 (구 남문오복서점)",
-     "q": "수원 연세치과"
-    },
-    {
-     "name": "이춘택병원 건너편 (새로엔즈호)",
-     "q": "수원 이춘택병원 건너편"
-    },
-    {
-     "name": "수원 세무서 (정문 앞)",
-     "q": "수원 수원 세무서"
-    },
-    {
-     "name": "우리은행 수원역지점 앞",
-     "q": "수원 우리은행 수원역지점 앞"
-    },
-    {
-     "name": "동남APT 버스정류장",
-     "q": "수원 동남APT"
-    },
-    {
-     "name": "신병역 건너편 버스정류장",
-     "q": "수원 신병역 건너편"
-    },
-    {
-     "name": "고색역 4번출구·고색초교 버스정류장",
-     "q": "수원 고색역 4번출구·고색초교"
-    },
-    {
-     "name": "고색 사거리",
-     "q": "수원 고색 사거리"
-    },
-    {
-     "name": "태산APT 101동 앞 버스정류장",
-     "q": "수원 태산APT 101동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r22",
-   "name": "광교 웰빙",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:00"
-   ],
-   "s2": [
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "광교신도시/웰빙 (참누리 3004동 옆 버스정류장)",
-     "q": "수원 광교신도시/웰빙"
-    },
-    {
-     "name": "새빛초교·상록자이 버스정류장",
-     "q": "수원 새빛초교·상록자이"
-    },
-    {
-     "name": "가든이음 8303동 앞",
-     "q": "수원 가든이음 8303동 앞"
-    },
-    {
-     "name": "경기대 수원캠퍼스 후문 버스정류장",
-     "q": "수원 경기대 수원캠퍼스 후문"
-    }
-   ]
-  },
-  {
-   "id": "r23",
-   "name": "그린빌 매탄위브",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:02",
-    "05:05",
-    "05:06"
-   ],
-   "s2": [
-    "13:52",
-    "13:55"
-   ],
-   "stops": [
-    {
-     "name": "그린빌 (매탄위브 하늘채 135동 정문 앞)",
-     "q": "수원 그린빌"
-    },
-    {
-     "name": "OK마트",
-     "q": "수원 OK마트"
-    },
-    {
-     "name": "주공5단지 505동 건너편 와우프리미엄아랫 앞",
-     "q": "수원 주공5단지 505동 건너편 와우프리미엄아랫 앞"
-    }
-   ]
-  },
-  {
-   "id": "r24",
-   "name": "현대APT 권선고교",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:05"
-   ],
-   "s2": [],
-   "stops": [
-    {
-     "name": "현대APT (권선고교 앞)",
-     "q": "수원 현대APT"
-    },
-    {
-     "name": "대원APT 513동 앞 버스정류장",
-     "q": "수원 대원APT 513동 앞"
-    },
-    {
-     "name": "유원APT 604동 앞 버스정류장",
-     "q": "수원 유원APT 604동 앞"
-    },
-    {
-     "name": "유원APT 616동 앞 버스정류장",
-     "q": "수원 유원APT 616동 앞"
-    },
-    {
-     "name": "이마트 버스정류장",
-     "q": "수원 이마트"
-    },
-    {
-     "name": "권선중학교 버스정류장",
-     "q": "수원 권선중학교"
-    }
-   ]
-  },
-  {
-   "id": "r25",
-   "name": "삼성래미안",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:10"
-   ],
-   "s2": [
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "삼성래미안APT 정문 건너편 현대공업사 앞",
-     "q": "수원 삼성래미안APT 정문 건너편 현대공업사 앞"
-    },
-    {
-     "name": "현대APT (권선고교 앞)",
-     "q": "수원 현대APT"
-    },
-    {
-     "name": "대원APT 513동 앞 버스정류장",
-     "q": "수원 대원APT 513동 앞"
-    },
-    {
-     "name": "유원APT 604동 앞 버스정류장",
-     "q": "수원 유원APT 604동 앞"
-    },
-    {
-     "name": "유원APT 616동 앞 버스정류장",
-     "q": "수원 유원APT 616동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r26",
-   "name": "아주대",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:00",
-    "05:05"
-   ],
-   "s2": [
-    "13:45",
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "아주대 (대학빌딩)",
-     "q": "수원 아주대"
-    },
-    {
-     "name": "우만신성미소지움아파트 버스정류장",
-     "q": "수원 우만신성미소지움아파트"
-    },
-    {
-     "name": "동수원병원 응급실 입구",
-     "q": "수원 동수원병원 응급실 입구"
-    },
-    {
-     "name": "수원고용복지플러스센터 (미래노인요양원 앞)",
-     "q": "수원 수원고용복지플러스센터"
-    },
-    {
-     "name": "인계동 팔마빌라레이트 102동 앞 버스정류장",
-     "q": "수원 인계동 팔마빌라레이트 102동 앞"
-    },
-    {
-     "name": "문화혜식 (오백 6번출구)",
-     "q": "수원 문화혜식"
-    },
-    {
-     "name": "삼성APT 정문 건너편",
-     "q": "수원 삼성APT 정문 건너편"
-    },
-    {
-     "name": "장미APT 건너편 (수원시립버드네도서관 앞)",
-     "q": "수원 장미APT 건너편"
-    },
-    {
-     "name": "세류사거리 유치원어 샵 앞",
-     "q": "수원 세류사거리 유치원어 샵 앞"
-    },
-    {
-     "name": "미영APT 버스정류장",
-     "q": "수원 미영APT"
-    }
-   ]
-  },
-  {
-   "id": "r27",
-   "name": "삼성전자 CS아카데미",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:00",
-    "05:03",
-    "05:05"
-   ],
-   "s2": [
-    "13:42",
-    "13:45"
-   ],
-   "stops": [
-    {
-     "name": "삼성전자 CS아카데미 앞 택시정류장",
-     "q": "수원 삼성전자 CS아카데미 앞 택시정류장"
-    },
-    {
-     "name": "태평양화학 (LG베스트샵 광교점)",
-     "q": "수원 태평양화학"
-    },
-    {
-     "name": "광교호수공원 입구 원천교사거리 버스정류장",
-     "q": "수원 광교호수공원 입구 원천교사거리"
-    },
-    {
-     "name": "광교호반베르디움 1006동 앞 버스정류장",
-     "q": "수원 광교호반베르디움 1006동 앞"
-    },
-    {
-     "name": "가마마을 1009동 앞 (영통경찰서 버스정류장)",
-     "q": "수원 가마마을 1009동 앞"
-    },
-    {
-     "name": "매탄주공4단지 버스정류장",
-     "q": "수원 매탄주공4단지"
-    },
-    {
-     "name": "자유총연맹 앞 버스정류장",
-     "q": "수원 자유총연맹 앞"
-    },
-    {
-     "name": "경기아트센터 정문",
-     "q": "수원 경기아트센터 정문"
-    },
-    {
-     "name": "수원시청 정문 앞",
-     "q": "수원 수원시청 정문 앞"
-    },
-    {
-     "name": "수원중앙양방병원",
-     "q": "수원 수원중앙양방병원"
-    },
-    {
-     "name": "대우아파트 127동 앞 버스정류장",
-     "q": "수원 대우아파트 127동 앞"
-    }
-   ]
-  },
-  {
-   "id": "r28",
-   "name": "박지성로",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:07",
-    "05:10"
-   ],
-   "s2": [],
-   "stops": [
-    {
-     "name": "박지성로 (새마을금고 앞)",
-     "q": "수원 박지성로"
-    },
-    {
-     "name": "망포2동주민센터 (구 국립종자검사원 앞)",
-     "q": "수원 망포2동주민센터"
-    }
-   ]
-  },
-  {
-   "id": "r29",
-   "name": "권선동 현대아이파크",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "04:54",
-    "04:57",
-    "05:00"
-   ],
-   "s2": [
-    "13:37",
-    "13:42",
-    "13:45"
-   ],
-   "stops": [
-    {
-     "name": "권선동 현대아이파크 704동 버스정류장",
-     "q": "수원 권선동 현대아이파크 704동"
-    },
-    {
-     "name": "곡정초교 옆 (소화전)",
-     "q": "수원 곡정초교 옆"
-    },
-    {
-     "name": "수원아이파크시티 301동 앞 버스정류장",
-     "q": "수원 수원아이파크시티 301동 앞"
-    },
-    {
-     "name": "수원아이파크시티 4단지 버스정류장",
-     "q": "수원 수원아이파크시티 4단지"
-    },
-    {
-     "name": "순복음교회 앞 버스정류장",
-     "q": "수원 순복음교회 앞"
-    },
-    {
-     "name": "영통 롯데캐슬 엘클래스 108동 앞 버스정류장",
-     "q": "수원 영통 롯데캐슬 엘클래스 108동 앞"
-    },
-    {
-     "name": "영통 아이파크캐슬 116동 앞 버스정류장",
-     "q": "수원 영통 아이파크캐슬 116동 앞"
-    },
-    {
-     "name": "영통 아이파크캐슬 1단지 104동 앞 버스정류장",
-     "q": "수원 영통 아이파크캐슬 1단지 104동 앞"
-    },
-    {
-     "name": "박지성 축구센터 앞 버스정류장",
-     "q": "수원 박지성 축구센터 앞"
-    },
-    {
-     "name": "대우푸르지오 109동 앞 버스정류장",
-     "q": "수원 대우푸르지오 109동 앞"
-    },
-    {
-     "name": "삼성래미안 101동 앞 우리은행 앞",
-     "q": "수원 삼성래미안 101동 앞 우리은행 앞"
-    },
-    {
-     "name": "울트라누리 104동 앞 버스정류장",
-     "q": "수원 울트라누리 104동 앞"
-    },
-    {
-     "name": "SK파크뷰 2차 204동 건너편",
-     "q": "수원 SK파크뷰 2차 204동 건너편"
-    },
-    {
-     "name": "신미주APT 순복음교회 건너편",
-     "q": "수원 신미주APT 순복음교회 건너편"
-    },
-    {
-     "name": "병점 주공 1108동 옆 버스정류장",
-     "q": "수원 병점 주공 1108동 옆"
-    },
-    {
-     "name": "진안초교 버스정류장",
-     "q": "수원 진안초교"
-    }
-   ]
-  },
-  {
-   "id": "r30",
-   "name": "영통",
-   "area": "동수원·광교·영통",
-   "s1": [
-    "05:00"
-   ],
-   "s2": [
-    "13:38",
-    "13:39",
-    "13:40",
-    "13:45"
-   ],
-   "stops": [
-    {
-     "name": "영통 (황골육교 밑, 동아A 221동 건너편)",
-     "q": "수원 영통"
-    },
-    {
-     "name": "청명역 4번출구 버스정류장",
-     "q": "수원 청명역 4번출구"
-    },
-    {
-     "name": "영통역 7번출구 GS25 앞",
-     "q": "수원 영통역 7번출구 GS25 앞"
-    },
-    {
-     "name": "신나무실 532동 앞 버스정류장",
-     "q": "수원 신나무실 532동 앞"
-    },
-    {
-     "name": "벽적골 840동 앞 버스정류장",
-     "q": "수원 벽적골 840동 앞"
-    },
-    {
-     "name": "우성APT 824동 옆 버스정류장",
-     "q": "수원 우성APT 824동 옆"
-    },
-    {
-     "name": "동수원 새마을금고 앞",
-     "q": "수원 동수원 새마을금고 앞"
-    },
-    {
-     "name": "망포중학교 버스정류장",
-     "q": "수원 망포중학교"
-    },
-    {
-     "name": "신영통현대타운·두산위브 버스정류장",
-     "q": "수원 신영통현대타운·두산위브"
-    },
-    {
-     "name": "1금 동탄현대서비스 앞",
-     "q": "수원 1금 동탄현대서비스 앞"
-    },
-    {
-     "name": "신미주APT 순복음교회 건너편",
-     "q": "수원 신미주APT 순복음교회 건너편"
-    },
-    {
-     "name": "병점 주공 1108동 옆 버스정류장",
-     "q": "수원 병점 주공 1108동 옆"
-    },
-    {
-     "name": "진안초교 버스정류장",
-     "q": "수원 진안초교"
-    }
-   ]
-  },
-  {
-   "id": "r31",
-   "name": "한화꿈에그린",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:10"
-   ],
-   "s2": [
-    "13:50"
-   ],
-   "stops": [
-    {
-     "name": "한화꿈에그린 (105동 앞 주민차선)",
-     "q": "수원 한화꿈에그린"
-    },
-    {
-     "name": "청구 아파트 버스정류장 (죽림 앞)",
-     "q": "수원 청구 아파트"
-    }
-   ]
-  },
-  {
-   "id": "r32",
-   "name": "남수원 클래식타운",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:08",
-    "05:13",
-    "05:15",
-    "05:20"
-   ],
-   "s2": [
-    "13:49",
-    "13:55",
-    "14:05"
-   ],
-   "stops": [
-    {
-     "name": "남수원 (클래식타운 클래식상가 앞)",
-     "q": "수원 남수원"
-    },
-    {
-     "name": "병점 이마트 버스정류장",
-     "q": "수원 병점 이마트"
-    },
-    {
-     "name": "신일해피트리 2차 107동 옆 버스정류장",
-     "q": "수원 신일해피트리 2차 107동 옆"
-    },
-    {
-     "name": "태천프라자",
-     "q": "수원 태천프라자"
-    },
-    {
-     "name": "휴먼빌 정문",
-     "q": "수원 휴먼빌 정문"
-    },
-    {
-     "name": "그대가 3단지 314동 앞",
-     "q": "수원 그대가 3단지 314동 앞"
-    },
-    {
-     "name": "동화휴먼시아 5단지 버스정류장",
-     "q": "수원 동화휴먼시아 5단지"
-    }
-   ]
-  },
-  {
-   "id": "r33",
-   "name": "막호유치원",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:15",
-    "05:25"
-   ],
-   "s2": [
-    "14:15"
-   ],
-   "stops": [
-    {
-     "name": "막호유치원 (건너편)",
-     "q": "수원 막호유치원"
-    },
-    {
-     "name": "동화휴먼시아 6단지 버스정류장",
-     "q": "수원 동화휴먼시아 6단지"
-    },
-    {
-     "name": "신한은행",
-     "q": "수원 신한은행"
-    },
-    {
-     "name": "영창전기 앞",
-     "q": "수원 영창전기 앞"
-    },
-    {
-     "name": "삼봉마을 신안인스빌 버스정류장 (중흥S클래스 110동 앞)",
-     "q": "수원 삼봉마을 신안인스빌"
-    },
-    {
-     "name": "카톨릭대 버스정류장",
-     "q": "수원 카톨릭대"
-    },
-    {
-     "name": "카멜대사창부 버스정류장",
-     "q": "수원 카멜대사창부"
-    },
-    {
-     "name": "진우APT 버스정류장",
-     "q": "수원 진우APT"
-    }
-   ]
-  },
-  {
-   "id": "r34",
-   "name": "병점한신",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:16",
-    "05:20"
-   ],
-   "s2": [
-    "14:05"
-   ],
-   "stops": [
-    {
-     "name": "병점한신 (한신 106동 앞)",
-     "q": "수원 병점한신"
-    }
-   ]
-  },
-  {
-   "id": "r35",
-   "name": "병점우남",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:20"
-   ],
-   "s2": [
-    "14:05"
-   ],
-   "stops": [
-    {
-     "name": "병점우남 (1012동 건너편 정류장)",
-     "q": "수원 병점우남"
-    },
-    {
-     "name": "대명토건 건너편 버스정류장",
-     "q": "수원 대명토건 건너편"
-    },
-    {
-     "name": "병점주공1단지 113동 건너편 마리단길 앞",
-     "q": "수원 병점주공1단지 113동 건너편 마리단길 앞"
-    },
-    {
-     "name": "서원빌딩",
-     "q": "수원 서원빌딩"
-    }
-   ]
-  },
-  {
-   "id": "r36",
-   "name": "병점 월드르디앙",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:17"
-   ],
-   "s2": [
-    "13:57"
-   ],
-   "stops": [
-    {
-     "name": "병점 월드르디앙 (103동 건너편)",
-     "q": "수원 병점 월드르디앙"
-    },
-    {
-     "name": "노브랜드",
-     "q": "수원 노브랜드"
-    },
-    {
-     "name": "안용중 버스정류장 (현충탑)",
-     "q": "수원 안용중"
-    },
-    {
-     "name": "안녕리 이수의원 앞",
-     "q": "수원 안녕리 이수의원 앞"
-    },
-    {
-     "name": "신한미지엔APT 113동 앞",
-     "q": "수원 신한미지엔APT 113동 앞"
-    },
-    {
-     "name": "정남 신리사거리 (노루페인트)",
-     "q": "수원 정남 신리사거리"
-    },
-    {
-     "name": "향남 관리교개 버스정류장",
-     "q": "수원 향남 관리교개"
-    }
-   ]
-  },
-  {
-   "id": "r37",
-   "name": "신창APT",
-   "area": "남수원·병점·오산",
-   "s1": [
-    "05:20",
-    "05:25"
-   ],
-   "s2": [
-    "14:05",
-    "14:06"
-   ],
-   "stops": [
-    {
-     "name": "신창APT 206동 앞 (버스정류장)",
-     "q": "수원 신창APT 206동 앞"
-    },
-    {
-     "name": "중흥에듀포레 버스정류장",
-     "q": "수원 중흥에듀포레"
-    },
-    {
-     "name": "e편한세상 버스정류장",
-     "q": "수원 e편한세상"
-    },
-    {
-     "name": "중흥S센트럴 203동 건너편 육교 및 버스정류장",
-     "q": "수원 중흥S센트럴 203동 건너편 육교 및"
-    },
-    {
-     "name": "봉담수청동남매리트 버스정류장 (봉담초교 앞)",
-     "q": "수원 봉담수청동남매리트"
-    },
-    {
-     "name": "삼봉마을 신안인스빌 버스정류장 (중흥S클래스 110동 앞)",
-     "q": "수원 삼봉마을 신안인스빌"
-    },
-    {
-     "name": "내리사거리 버스정류장",
-     "q": "수원 내리사거리"
-    }
-   ]
-  }
- ]
+  │  ① <script type="application/json" id="bus-data">  데이터    │
+  │  ② Judge     : 판정 함수 (지도·DOM 의존 없음, 순수 함수)       │
+  │  ③ StopGeo   : 정류장 좌표 확보 (카카오 키워드 검색 + 캐시)    │
+  │  ④ App       : 카카오맵 UI, 검색, 하단 시트, 즐겨찾기, 공유    │
+  └─────────────────────────────────────────────────────────────┘
+  카카오 개발자 콘솔 > 앱 > 플랫폼 > Web 에 이 파일을 올릴 도메인을 등록해야 지도가 뜬다.
+-->
+<style>
+:root{
+  --blue:#2F6BFF; --blue-weak:#EAF0FF; --red:#F0443A; --ink:#1B1D22; --sub:#6B7280;
+  --line:#E6E8EC; --bg:#F6F7F9; --ok:#14A44D; --ok-weak:#E6F6EC; --warn:#E08A00; --warn-weak:#FFF4DF;
+  --shadow:0 2px 10px rgba(0,0,0,.14); --r:14px;
+  --safe-b:env(safe-area-inset-bottom,0px);
 }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;color:var(--ink);background:#ddd}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+#map{position:fixed;inset:0}
+
+/* ── 상단 검색창 ── */
+.top{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:20}
+.search{display:flex;align-items:center;gap:8px;height:48px;padding:0 6px 0 16px;background:#fff;border-radius:24px;box-shadow:var(--shadow)}
+.search input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:transparent}
+.search .ico{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--sub)}
+.search .ico:active{background:var(--bg)}
+.suggest{margin-top:6px;background:#fff;border-radius:var(--r);box-shadow:var(--shadow);max-height:60vh;overflow:auto;display:none}
+.suggest.on{display:block}
+.suggest .hd{display:flex;justify-content:space-between;padding:12px 16px 6px;font-size:12px;color:var(--sub)}
+.sg{display:flex;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.sg:first-of-type{border-top:0}
+.sg .k{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;flex:none}
+.sg .t{font-size:15px}.sg .a{font-size:12px;color:var(--sub);margin-top:2px}
+.sg mark{background:none;color:var(--blue);font-weight:700}
+.sg .x{margin-left:auto;color:#aaa;padding:4px 6px}
+
+/* ── 중심 주소 알약 ── */
+.pill{position:fixed;top:calc(68px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:15;background:rgba(27,29,34,.78);color:#fff;font-size:12px;padding:6px 12px;border-radius:16px;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+
+/* ── 좌측 버튼 스택 ── */
+.stack{position:fixed;left:12px;top:calc(110px + env(safe-area-inset-top,0px));z-index:15;display:flex;flex-direction:column;gap:8px}
+.stack .grp{background:#fff;border-radius:10px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.stack button{width:40px;height:40px;display:grid;place-items:center;font-size:20px}
+.stack .grp button+button{border-top:1px solid var(--line)}
+
+/* ── 지도 위 핀 (CustomOverlay) ── */
+.pin{position:relative;width:30px;height:40px;transform:translateY(-2px)}
+.pin svg{width:30px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.pin b{position:absolute;top:6px;left:0;width:30px;text-align:center;color:#fff;font-size:12px}
+.pin-label{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:var(--shadow)}
+.stopdot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #8A94A6;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.stopdot.on{width:22px;height:22px;border-color:var(--blue);border-width:5px}
+.stopdot.fav{border-color:#F5B400}
+.numpin{min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;border:2px solid #fff;box-shadow:var(--shadow)}
+.numpin.dim{background:#8A94A6}
+.pickbubble{background:#fff;border-radius:12px;box-shadow:var(--shadow);padding:8px 10px;font-size:13px;display:flex;gap:8px;align-items:center;transform:translateY(-14px)}
+.pickbubble button{background:var(--blue);color:#fff;border-radius:8px;padding:6px 10px;font-weight:700}
+.me{width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,107,255,.2)}
+
+/* ── 하단 시트 (3단계) ── */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.12);display:flex;flex-direction:column;height:180px;transition:height .25s ease;max-height:100%}
+.sheet.dragging{transition:none}
+.grip{padding:8px 0 4px;touch-action:none;cursor:grab}
+.grip i{display:block;width:40px;height:5px;border-radius:3px;background:#D3D6DC;margin:0 auto}
+.sh-head{padding:2px 16px 8px;touch-action:none}
+.sh-title{display:flex;align-items:center;gap:8px}
+.sh-title h2{font-size:17px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.basis{font-size:11px;color:var(--sub);margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.basis .tag{background:var(--bg);border-radius:6px;padding:2px 6px}
+.basis button{color:var(--blue);text-decoration:underline}
+.ctrls{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.ctrls::-webkit-scrollbar{display:none}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;flex:none}
+.seg button{padding:6px 10px;border-radius:8px;font-size:13px;color:var(--sub);white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sh-body{flex:1;overflow:auto;padding:0 12px 12px;-webkit-overflow-scrolling:touch}
+.sh-foot{display:flex;gap:8px;padding:10px 12px calc(10px + var(--safe-b));border-top:1px solid var(--line);background:#fff}
+.cta{flex:1;height:48px;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:700}
+.cta:disabled{background:#C9CFDA}
+.cta2{width:48px;height:48px;border-radius:12px;background:var(--bg);font-size:20px}
+
+/* ── 카드 ── */
+.sec{font-size:12px;color:var(--sub);margin:14px 4px 6px;display:flex;justify-content:space-between}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;background:#fff}
+.card.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-weak)}
+.badges{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}
+.b{font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--bg);color:var(--sub)}
+.b.best{background:var(--blue);color:#fff}.b.near{background:var(--blue-weak);color:var(--blue)}
+.b.fit{background:var(--ok-weak);color:var(--ok)}.b.edge{background:var(--warn-weak);color:var(--warn)}
+.b.out{background:#FDECEC;color:var(--red)}
+.r1{display:flex;align-items:baseline;gap:8px}
+.r1 .no{font-weight:800;color:var(--blue)}
+.r1 .rn{font-size:16px;font-weight:700}.r1 .st{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big{margin-top:8px;font-size:13px;color:var(--sub)}
+.big b{font-size:24px;color:var(--ink);letter-spacing:-.5px;margin:0 2px}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 4px;gap:2px}
+.bar .w{background:repeating-linear-gradient(90deg,#9AA3B2 0 4px,transparent 4px 7px);border:0}
+.bar .bus{background:var(--blue)}
+.bar .unk{background:repeating-linear-gradient(90deg,var(--blue) 0 6px,#BFD0FF 6px 9px)}
+.bl{font-size:12px;color:var(--sub)}
+.times{margin-top:8px;font-size:12px;line-height:1.9}
+.times .lab{display:inline-block;width:30px;font-weight:700}
+.times span.t{display:inline-block;padding:0 5px;border-radius:5px;margin-right:2px;background:var(--bg)}
+.times span.t.past{color:#B5BAC4;text-decoration:line-through;background:none}
+.times span.t.next{background:var(--blue);color:#fff;font-weight:700}
+.next{margin-top:6px;font-size:13px;font-weight:700;color:var(--blue)}
+.next.miss{color:var(--red)}
+.hidden-note{font-size:12px;color:var(--sub);text-align:center;padding:8px}
+
+/* ── 상세: 세로 타임라인 ── */
+.back{font-size:14px;color:var(--blue);padding:8px 4px}
+.tl{list-style:none;margin:8px 0 0;padding:0 0 0 4px}
+.tl li{position:relative;padding:0 0 16px 26px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:6px;top:14px;bottom:-2px;width:3px;background:var(--blue)}
+.tl li.walk::before{background:repeating-linear-gradient(180deg,#9AA3B2 0 4px,transparent 4px 8px)}
+.tl li.unk::before{background:repeating-linear-gradient(180deg,var(--blue) 0 6px,#BFD0FF 6px 10px)}
+.tl li:last-child::before{display:none}
+.tl li i{position:absolute;left:0;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl li.o i{border-color:var(--blue);background:var(--blue)}
+.tl li.d i{border-color:var(--red);background:var(--red)}
+.tl li.here i{width:19px;height:19px;left:-2px;border-width:5px}
+.tl small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.star{font-size:22px;color:#C9CFDA}.star.on{color:#F5B400}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:16px;padding:5px 10px;font-size:13px}
+.chip.on{border-color:var(--blue);color:var(--blue);font-weight:700}
+.notice{background:var(--warn-weak);color:#7A4B00;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;margin:8px 0}
+table.cmp{width:100%;border-collapse:collapse;font-size:12px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
+table.cmp th{color:var(--sub);font-weight:600}
+.toast{position:fixed;left:50%;bottom:220px;transform:translateX(-50%);background:rgba(27,29,34,.9);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.boot{position:fixed;inset:0;display:grid;place-items:center;background:#fff;z-index:100;padding:24px;text-align:center;font-size:14px;color:var(--sub)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="top">
+  <div class="search">
+    <span aria-hidden="true">🔍</span>
+    <input id="q" type="search" placeholder="집 주소·건물명·정류장 검색" autocomplete="off" enterkeyhint="search">
+    <button class="ico" id="qClear" aria-label="지우기" hidden>✕</button>
+  </div>
+  <div class="suggest" id="suggest"></div>
+</div>
+<div class="pill" id="pill">지도를 움직여 보세요</div>
+<div class="stack">
+  <div class="grp"><button id="btnLoc" aria-label="현위치를 출발지로">◎</button></div>
+  <div class="grp"><button id="btnIn" aria-label="확대">＋</button><button id="btnOut" aria-label="축소">－</button></div>
+</div>
+
+<section class="sheet" id="sheet" aria-label="결과">
+  <div class="grip" id="grip"><i></i></div>
+  <div class="sh-head" id="shHead"></div>
+  <div class="sh-body" id="shBody"></div>
+  <div class="sh-foot" id="shFoot"></div>
+</section>
+<div class="toast" id="toast"></div>
+<div class="boot" id="boot">지도를 불러오는 중…</div>
+
+<!-- ═══════════ ① 데이터 (보유한 38개 노선 JSON으로 통째로 교체) ═══════════
+  형식
+   meta.basis   노선도 기준일 (화면에 상시 표시)
+   factory      도착지 (화성사업장). lat/lng는 근사값이며 실행 시 키워드 검색으로 보정
+   routes[]     id, name, area, s1(1조 기점 승차시각), s2(2조), stops[] (순서대로)
+   stops[]      name(표시명), q(카카오 검색어, 생략 시 name), lat/lng(수동 보정값, 있으면 검색 안 함)
+  아래는 프로젝트 문서의 수원·병점·봉담·광교 노선 20개를 옮긴 샘플이다.
+-->
+<script type="application/json" id="bus-data">
+{"meta": {"basis": "2026-07-06", "dayType": "평일", "region": "수원권", "source": "통근버스 노선도 전사 38개 노선"}, "factory": {"name": "기아 오토랜드 화성", "q": "기아오토랜드 화성", "lat": 37.0487, "lng": 126.8306, "approx": true}, "routes": [{"id": "r0", "name": "성대", "area": "서수원권", "s1": ["05:05", "05:09", "05:15", "05:25", "05:30"], "s2": ["14:05", "14:08", "14:18", "14:20"], "stops": [{"name": "성대 (고등노통부 건너편)", "q": "수원 성대"}, {"name": "율전삼성APT 103동 앞", "q": "수원 율전삼성APT 103동 앞"}, {"name": "서부경찰서·권선구청 입구 버스정류장", "q": "수원 서부경찰서·권선구청 입구"}, {"name": "고색동 사거리", "q": "수원 고색동 사거리"}, {"name": "태산APT 101동 앞 버스정류장", "q": "수원 태산APT 101동 앞"}]}, {"id": "r1", "name": "성대트레체·힐스테이트", "area": "서수원권", "s1": ["05:20", "05:25"], "s2": ["14:10"], "stops": [{"name": "성대트레체APT (정문)", "q": "수원 성대트레체APT"}, {"name": "힐스테이트/STX칸 APT (힐스테이트 204동 앞 버스정류장) 1조 05:15 · 2조 14:05", "q": "수원 힐스테이트/STX칸 APT  조 14:05"}]}, {"id": "r2", "name": "SK스카이뷰", "area": "서수원권", "s1": ["05:05", "05:09", "05:13", "05:15"], "s2": ["14:01", "14:05", "14:07", "14:10"], "stops": [{"name": "SK스카이뷰 (104동 건너편)", "q": "수원 SK스카이뷰"}]}, {"id": "r3", "name": "대월·북수원리버파크", "area": "서수원권", "s1": ["05:09", "05:17", "05:20", "05:23"], "s2": ["14:00", "14:05", "14:10"], "stops": [{"name": "대월 / 북수원 리버파크 (811동 옆)", "q": "수원 대월 / 북수원 리버파크"}, {"name": "천천고교 앞 버스정류장", "q": "수원 천천고교 앞"}, {"name": "신명APT 753동 앞", "q": "수원 신명APT 753동 앞"}]}, {"id": "r4", "name": "천천대우푸르지오", "area": "서수원권", "s1": ["05:00", "05:05", "05:10"], "s2": ["13:55", "13:58", "14:00"], "stops": [{"name": "천천대우푸르지오 정문 (상가 앞)", "q": "수원 천천대우푸르지오 정문"}, {"name": "진흥APT 정문 앞", "q": "수원 진흥APT 정문 앞"}, {"name": "꽃뫼양지마을 현대APT 132동 앞", "q": "수원 꽃뫼양지마을 현대APT 132동 앞"}, {"name": "율전중학교·녹색교통회관 버스정류장", "q": "수원 율전중학교·녹색교통회관"}]}, {"id": "r5", "name": "정자지구", "area": "서수원권", "s1": ["05:00", "05:02", "05:04", "05:05"], "s2": ["13:45", "13:48", "13:50"], "stops": [{"name": "정자지구 (한라APT 633동 옆)", "q": "수원 정자지구"}, {"name": "동남보건대 정문 건너편 버스정류장", "q": "수원 동남보건대 정문 건너편"}, {"name": "대평중학교 버스정류장", "q": "수원 대평중학교"}, {"name": "신안APT 241동 옆", "q": "수원 신안APT 241동 옆"}]}, {"id": "r6", "name": "화서역파크푸르지오", "area": "서수원권", "s1": ["05:05"], "s2": ["13:50"], "stops": [{"name": "화서역파크푸르지오 (두견마을 버스정류장)", "q": "수원 화서역파크푸르지오"}]}, {"id": "r7", "name": "선경", "area": "서수원권", "s1": ["05:00", "05:05"], "s2": ["13:45", "13:50"], "stops": [{"name": "선경 (다솔초교 후문)", "q": "수원 선경"}, {"name": "북수원자이렉스비아 117동 앞 버스정류장", "q": "수원 북수원자이렉스비아 117동 앞"}, {"name": "(구)성원아파트 건너편 버스정류장", "q": "수원 성원아파트 건너편"}, {"name": "동신APT 2단지 203동 앞", "q": "수원 동신APT 2단지 203동 앞"}, {"name": "e편한세상APT 후문 앞", "q": "수원 e편한세상APT 후문 앞"}, {"name": "삼정서비스센터·정자사거리 버스정류장", "q": "수원 삼정서비스센터·정자사거리"}, {"name": "우방센트럴파크 312동 옆 두견마을 버스정류장", "q": "수원 우방센트럴파크 312동 옆 두견마을"}, {"name": "화서역·화서주공단지 버스정류장", "q": "수원 화서역·화서주공단지"}, {"name": "대우APT 121동 앞", "q": "수원 대우APT 121동 앞"}]}, {"id": "r8", "name": "삼환APT", "area": "서수원권", "s1": ["05:10"], "s2": [], "stops": [{"name": "삼환APT (1동 옆)", "q": "수원 삼환APT"}, {"name": "세원빌딩 앞", "q": "수원 세원빌딩 앞"}]}, {"id": "r9", "name": "구운동", "area": "서수원권", "s1": [], "s2": ["14:10"], "stops": [{"name": "구운동 오거리 (택시정류장)", "q": "수원 구운동 오거리"}, {"name": "차정형외과 건너편 버스정류장", "q": "수원 차정형외과 건너편"}, {"name": "권선구청 입구 버스정류장", "q": "수원 권선구청 입구"}, {"name": "고색 사거리", "q": "수원 고색 사거리"}, {"name": "태산APT 101동 앞 버스정류장", "q": "수원 태산APT 101동 앞"}]}, {"id": "r10", "name": "입북동", "area": "서수원권", "s1": ["05:05"], "s2": ["13:55"], "stops": [{"name": "입북동 (서수원 레이크푸르지오 202동 앞)", "q": "수원 입북동"}, {"name": "LG자이 정문", "q": "수원 LG자이 정문"}, {"name": "수원영지교회 앞", "q": "수원 수원영지교회 앞"}, {"name": "인정/한라APT 버스정류장", "q": "수원 인정/한라APT"}, {"name": "당수동 삼정APT 버스정류장", "q": "수원 당수동 삼정APT"}]}, {"id": "r11", "name": "칠보·강남", "area": "서수원권", "s1": ["05:06", "05:10"], "s2": ["13:56", "14:00", "14:05"], "stops": [{"name": "칠보·강남 (삼익3차 301동 옆)", "q": "수원 칠보·강남"}, {"name": "금곡동주민센터 버스정류장", "q": "수원 금곡동주민센터"}, {"name": "칠보중·고등학교 버스정류장", "q": "수원 칠보중·고등학교"}]}, {"id": "r12", "name": "LG빌리지", "area": "서수원권", "s1": ["05:10", "05:15"], "s2": ["14:00"], "stops": [{"name": "LG빌리지 (LG빌리지 3차 버스정류장)", "q": "수원 LG빌리지"}, {"name": "LG빌리지 1차 104동 앞 버스정류장", "q": "수원 LG빌리지 1차 104동 앞"}]}, {"id": "r13", "name": "자목마을", "area": "서수원권", "s1": ["05:15"], "s2": ["14:00"], "stops": [{"name": "자목마을입구 (한양수자인아파트 버스정류장)", "q": "수원 자목마을입구"}, {"name": "칠보한증막", "q": "수원 칠보한증막"}, {"name": "라온팰리스 요양원 앞 (구 녹색목욕탕)", "q": "수원 라온팰리스 요양원 앞"}]}, {"id": "r14", "name": "호매실", "area": "서수원권", "s1": ["05:20"], "s2": [], "stops": [{"name": "호매실 삼익·GS APT 101동 앞", "q": "수원 호매실 삼익·GS APT 101동 앞"}, {"name": "호매실 장애인 종합복지관 버스정류장", "q": "수원 호매실 장애인 종합복지관"}]}, {"id": "r15", "name": "한일타운", "area": "서수원권", "s1": ["05:07", "05:10", "05:11"], "s2": ["13:45", "13:48", "13:50"], "stops": [{"name": "한일타운 (장안구민 앞)", "q": "수원 한일타운"}, {"name": "경기행정동우회관 앞", "q": "수원 경기행정동우회관 앞"}, {"name": "팰리스APT 107동 중문 버스정류장", "q": "수원 팰리스APT 107동 중문"}, {"name": "KT수원지사 앞 공공전화박스 앞", "q": "수원 KT수원지사 앞 공공전화박스 앞"}, {"name": "건설회관 앞 (농협자산관리)", "q": "수원 건설회관 앞"}, {"name": "연세제일정형외과 앞 버스정류장", "q": "수원 연세제일정형외과 앞"}, {"name": "수원역 고등문 건너편 버스정류장", "q": "수원 수원역 고등문 건너편"}, {"name": "고등동 동사무소 버스정류장", "q": "수원 고등동 동사무소"}, {"name": "센트라우스APT 건너편 LPG충전소 앞", "q": "수원 센트라우스APT 건너편 LPG충전소 앞"}, {"name": "서호중학교 (후문)", "q": "수원 서호중학교"}, {"name": "지혜학교 앞", "q": "수원 지혜학교 앞"}, {"name": "서부경찰서·권선구청 입구 버스정류장", "q": "수원 서부경찰서·권선구청 입구"}, {"name": "고색사거리", "q": "수원 고색사거리"}, {"name": "태산APT 101동 앞 버스정류장", "q": "수원 태산APT 101동 앞"}]}, {"id": "r16", "name": "대한APT", "area": "서수원권", "s1": ["05:30"], "s2": ["14:05"], "stops": [{"name": "대한APT", "q": "수원 대한APT"}]}, {"id": "r17", "name": "오목천동 청구APT", "area": "서수원권", "s1": ["05:30"], "s2": [], "stops": [{"name": "오목천동 청구APT", "q": "수원 오목천동 청구APT"}, {"name": "오현초등학교 육교", "q": "수원 오현초등학교 육교"}]}, {"id": "r18", "name": "센트라우스·서호중", "area": "서수원권", "s1": ["05:05"], "s2": [], "stops": [{"name": "센트라우스APT 건너편 SK LPG 충전소 앞", "q": "수원 센트라우스APT 건너편 SK LPG 충전소 앞"}, {"name": "서호중학교 (후문) 1조 05:30 · 2조 14:15", "q": "수원 서호중학교  조 14:15"}, {"name": "지혜학교 앞", "q": "수원 지혜학교 앞"}, {"name": "고색 사거리", "q": "수원 고색 사거리"}, {"name": "태산APT 101동 앞 버스정류장", "q": "수원 태산APT 101동 앞"}, {"name": "오목천동 삼거리 (병동대)", "q": "수원 오목천동 삼거리"}, {"name": "수원가톨릭대 버스정류장", "q": "수원 수원가톨릭대"}, {"name": "매봉대사창부 버스정류장", "q": "수원 매봉대사창부"}, {"name": "진우APT 버스정류장", "q": "수원 진우APT"}]}, {"id": "r19", "name": "광교레이크한양수자인", "area": "동수원·광교·영통", "s1": ["04:47", "04:50"], "s2": ["13:40"], "stops": [{"name": "광교레이크한양수자인 2303동 앞 버스정류장", "q": "수원 광교레이크한양수자인 2303동 앞"}, {"name": "광교파출소 40단지 버스정류장 (광교지엘숲 맞은편)", "q": "수원 광교파출소 40단지"}]}, {"id": "r20", "name": "광교신도시 상현역", "area": "동수원·광교·영통", "s1": ["05:00"], "s2": ["13:50"], "stops": [{"name": "광교신도시 (상현역 3번출구 버스정류장)", "q": "수원 광교신도시"}, {"name": "광교 노인복지관 버스정류장", "q": "수원 광교 노인복지관"}, {"name": "신풍초교 버스정류장", "q": "수원 신풍초교"}, {"name": "자연앤힐 5414동 앞 버스정류장", "q": "수원 자연앤힐 5414동 앞"}, {"name": "푸르지오 101동 버스정류장", "q": "수원 푸르지오 101동"}]}, {"id": "r21", "name": "광교 상수도공사", "area": "동수원·광교·영통", "s1": ["05:05"], "s2": ["13:40"], "stops": [{"name": "광교 (상수도공사)", "q": "수원 광교"}, {"name": "보훈원 교육연수원", "q": "수원 보훈원 교육연수원"}, {"name": "수원목동 정문 앞", "q": "수원 수원목동 정문 앞"}, {"name": "북문분동 경비초소 앞", "q": "수원 북문분동 경비초소 앞"}, {"name": "연세치과 (구 남문오복서점)", "q": "수원 연세치과"}, {"name": "이춘택병원 건너편 (새로엔즈호)", "q": "수원 이춘택병원 건너편"}, {"name": "수원 세무서 (정문 앞)", "q": "수원 수원 세무서"}, {"name": "우리은행 수원역지점 앞", "q": "수원 우리은행 수원역지점 앞"}, {"name": "동남APT 버스정류장", "q": "수원 동남APT"}, {"name": "신병역 건너편 버스정류장", "q": "수원 신병역 건너편"}, {"name": "고색역 4번출구·고색초교 버스정류장", "q": "수원 고색역 4번출구·고색초교"}, {"name": "고색 사거리", "q": "수원 고색 사거리"}, {"name": "태산APT 101동 앞 버스정류장", "q": "수원 태산APT 101동 앞"}]}, {"id": "r22", "name": "광교 웰빙", "area": "동수원·광교·영통", "s1": ["05:00"], "s2": ["13:50"], "stops": [{"name": "광교신도시/웰빙 (참누리 3004동 옆 버스정류장)", "q": "수원 광교신도시/웰빙"}, {"name": "새빛초교·상록자이 버스정류장", "q": "수원 새빛초교·상록자이"}, {"name": "가든이음 8303동 앞", "q": "수원 가든이음 8303동 앞"}, {"name": "경기대 수원캠퍼스 후문 버스정류장", "q": "수원 경기대 수원캠퍼스 후문"}]}, {"id": "r23", "name": "그린빌 매탄위브", "area": "동수원·광교·영통", "s1": ["05:02", "05:05", "05:06"], "s2": ["13:52", "13:55"], "stops": [{"name": "그린빌 (매탄위브 하늘채 135동 정문 앞)", "q": "수원 그린빌"}, {"name": "OK마트", "q": "수원 OK마트"}, {"name": "주공5단지 505동 건너편 와우프리미엄아랫 앞", "q": "수원 주공5단지 505동 건너편 와우프리미엄아랫 앞"}]}, {"id": "r24", "name": "현대APT 권선고교", "area": "동수원·광교·영통", "s1": ["05:05"], "s2": [], "stops": [{"name": "현대APT (권선고교 앞)", "q": "수원 현대APT"}, {"name": "대원APT 513동 앞 버스정류장", "q": "수원 대원APT 513동 앞"}, {"name": "유원APT 604동 앞 버스정류장", "q": "수원 유원APT 604동 앞"}, {"name": "유원APT 616동 앞 버스정류장", "q": "수원 유원APT 616동 앞"}, {"name": "이마트 버스정류장", "q": "수원 이마트"}, {"name": "권선중학교 버스정류장", "q": "수원 권선중학교"}]}, {"id": "r25", "name": "삼성래미안", "area": "동수원·광교·영통", "s1": ["05:10"], "s2": ["13:50"], "stops": [{"name": "삼성래미안APT 정문 건너편 현대공업사 앞", "q": "수원 삼성래미안APT 정문 건너편 현대공업사 앞"}, {"name": "현대APT (권선고교 앞)", "q": "수원 현대APT"}, {"name": "대원APT 513동 앞 버스정류장", "q": "수원 대원APT 513동 앞"}, {"name": "유원APT 604동 앞 버스정류장", "q": "수원 유원APT 604동 앞"}, {"name": "유원APT 616동 앞 버스정류장", "q": "수원 유원APT 616동 앞"}]}, {"id": "r26", "name": "아주대", "area": "동수원·광교·영통", "s1": ["05:00", "05:05"], "s2": ["13:45", "13:50"], "stops": [{"name": "아주대 (대학빌딩)", "q": "수원 아주대"}, {"name": "우만신성미소지움아파트 버스정류장", "q": "수원 우만신성미소지움아파트"}, {"name": "동수원병원 응급실 입구", "q": "수원 동수원병원 응급실 입구"}, {"name": "수원고용복지플러스센터 (미래노인요양원 앞)", "q": "수원 수원고용복지플러스센터"}, {"name": "인계동 팔마빌라레이트 102동 앞 버스정류장", "q": "수원 인계동 팔마빌라레이트 102동 앞"}, {"name": "문화혜식 (오백 6번출구)", "q": "수원 문화혜식"}, {"name": "삼성APT 정문 건너편", "q": "수원 삼성APT 정문 건너편"}, {"name": "장미APT 건너편 (수원시립버드네도서관 앞)", "q": "수원 장미APT 건너편"}, {"name": "세류사거리 유치원어 샵 앞", "q": "수원 세류사거리 유치원어 샵 앞"}, {"name": "미영APT 버스정류장", "q": "수원 미영APT"}]}, {"id": "r27", "name": "삼성전자 CS아카데미", "area": "동수원·광교·영통", "s1": ["05:00", "05:03", "05:05"], "s2": ["13:42", "13:45"], "stops": [{"name": "삼성전자 CS아카데미 앞 택시정류장", "q": "수원 삼성전자 CS아카데미 앞 택시정류장"}, {"name": "태평양화학 (LG베스트샵 광교점)", "q": "수원 태평양화학"}, {"name": "광교호수공원 입구 원천교사거리 버스정류장", "q": "수원 광교호수공원 입구 원천교사거리"}, {"name": "광교호반베르디움 1006동 앞 버스정류장", "q": "수원 광교호반베르디움 1006동 앞"}, {"name": "가마마을 1009동 앞 (영통경찰서 버스정류장)", "q": "수원 가마마을 1009동 앞"}, {"name": "매탄주공4단지 버스정류장", "q": "수원 매탄주공4단지"}, {"name": "자유총연맹 앞 버스정류장", "q": "수원 자유총연맹 앞"}, {"name": "경기아트센터 정문", "q": "수원 경기아트센터 정문"}, {"name": "수원시청 정문 앞", "q": "수원 수원시청 정문 앞"}, {"name": "수원중앙양방병원", "q": "수원 수원중앙양방병원"}, {"name": "대우아파트 127동 앞 버스정류장", "q": "수원 대우아파트 127동 앞"}]}, {"id": "r28", "name": "박지성로", "area": "동수원·광교·영통", "s1": ["05:07", "05:10"], "s2": [], "stops": [{"name": "박지성로 (새마을금고 앞)", "q": "수원 박지성로"}, {"name": "망포2동주민센터 (구 국립종자검사원 앞)", "q": "수원 망포2동주민센터"}]}, {"id": "r29", "name": "권선동 현대아이파크", "area": "동수원·광교·영통", "s1": ["04:54", "04:57", "05:00"], "s2": ["13:37", "13:42", "13:45"], "stops": [{"name": "권선동 현대아이파크 704동 버스정류장", "q": "수원 권선동 현대아이파크 704동"}, {"name": "곡정초교 옆 (소화전)", "q": "수원 곡정초교 옆"}, {"name": "수원아이파크시티 301동 앞 버스정류장", "q": "수원 수원아이파크시티 301동 앞"}, {"name": "수원아이파크시티 4단지 버스정류장", "q": "수원 수원아이파크시티 4단지"}, {"name": "순복음교회 앞 버스정류장", "q": "수원 순복음교회 앞"}, {"name": "영통 롯데캐슬 엘클래스 108동 앞 버스정류장", "q": "수원 영통 롯데캐슬 엘클래스 108동 앞"}, {"name": "영통 아이파크캐슬 116동 앞 버스정류장", "q": "수원 영통 아이파크캐슬 116동 앞"}, {"name": "영통 아이파크캐슬 1단지 104동 앞 버스정류장", "q": "수원 영통 아이파크캐슬 1단지 104동 앞"}, {"name": "박지성 축구센터 앞 버스정류장", "q": "수원 박지성 축구센터 앞"}, {"name": "대우푸르지오 109동 앞 버스정류장", "q": "수원 대우푸르지오 109동 앞"}, {"name": "삼성래미안 101동 앞 우리은행 앞", "q": "수원 삼성래미안 101동 앞 우리은행 앞"}, {"name": "울트라누리 104동 앞 버스정류장", "q": "수원 울트라누리 104동 앞"}, {"name": "SK파크뷰 2차 204동 건너편", "q": "수원 SK파크뷰 2차 204동 건너편"}, {"name": "신미주APT 순복음교회 건너편", "q": "수원 신미주APT 순복음교회 건너편"}, {"name": "병점 주공 1108동 옆 버스정류장", "q": "수원 병점 주공 1108동 옆"}, {"name": "진안초교 버스정류장", "q": "수원 진안초교"}]}, {"id": "r30", "name": "영통", "area": "동수원·광교·영통", "s1": ["05:00"], "s2": ["13:38", "13:39", "13:40", "13:45"], "stops": [{"name": "영통 (황골육교 밑, 동아A 221동 건너편)", "q": "수원 영통"}, {"name": "청명역 4번출구 버스정류장", "q": "수원 청명역 4번출구"}, {"name": "영통역 7번출구 GS25 앞", "q": "수원 영통역 7번출구 GS25 앞"}, {"name": "신나무실 532동 앞 버스정류장", "q": "수원 신나무실 532동 앞"}, {"name": "벽적골 840동 앞 버스정류장", "q": "수원 벽적골 840동 앞"}, {"name": "우성APT 824동 옆 버스정류장", "q": "수원 우성APT 824동 옆"}, {"name": "동수원 새마을금고 앞", "q": "수원 동수원 새마을금고 앞"}, {"name": "망포중학교 버스정류장", "q": "수원 망포중학교"}, {"name": "신영통현대타운·두산위브 버스정류장", "q": "수원 신영통현대타운·두산위브"}, {"name": "1금 동탄현대서비스 앞", "q": "수원 1금 동탄현대서비스 앞"}, {"name": "신미주APT 순복음교회 건너편", "q": "수원 신미주APT 순복음교회 건너편"}, {"name": "병점 주공 1108동 옆 버스정류장", "q": "수원 병점 주공 1108동 옆"}, {"name": "진안초교 버스정류장", "q": "수원 진안초교"}]}, {"id": "r31", "name": "한화꿈에그린", "area": "남수원·병점·오산", "s1": ["05:10"], "s2": ["13:50"], "stops": [{"name": "한화꿈에그린 (105동 앞 주민차선)", "q": "수원 한화꿈에그린"}, {"name": "청구 아파트 버스정류장 (죽림 앞)", "q": "수원 청구 아파트"}]}, {"id": "r32", "name": "남수원 클래식타운", "area": "남수원·병점·오산", "s1": ["05:08", "05:13", "05:15", "05:20"], "s2": ["13:49", "13:55", "14:05"], "stops": [{"name": "남수원 (클래식타운 클래식상가 앞)", "q": "수원 남수원"}, {"name": "병점 이마트 버스정류장", "q": "수원 병점 이마트"}, {"name": "신일해피트리 2차 107동 옆 버스정류장", "q": "수원 신일해피트리 2차 107동 옆"}, {"name": "태천프라자", "q": "수원 태천프라자"}, {"name": "휴먼빌 정문", "q": "수원 휴먼빌 정문"}, {"name": "그대가 3단지 314동 앞", "q": "수원 그대가 3단지 314동 앞"}, {"name": "동화휴먼시아 5단지 버스정류장", "q": "수원 동화휴먼시아 5단지"}]}, {"id": "r33", "name": "막호유치원", "area": "남수원·병점·오산", "s1": ["05:15", "05:25"], "s2": ["14:15"], "stops": [{"name": "막호유치원 (건너편)", "q": "수원 막호유치원"}, {"name": "동화휴먼시아 6단지 버스정류장", "q": "수원 동화휴먼시아 6단지"}, {"name": "신한은행", "q": "수원 신한은행"}, {"name": "영창전기 앞", "q": "수원 영창전기 앞"}, {"name": "삼봉마을 신안인스빌 버스정류장 (중흥S클래스 110동 앞)", "q": "수원 삼봉마을 신안인스빌"}, {"name": "카톨릭대 버스정류장", "q": "수원 카톨릭대"}, {"name": "카멜대사창부 버스정류장", "q": "수원 카멜대사창부"}, {"name": "진우APT 버스정류장", "q": "수원 진우APT"}]}, {"id": "r34", "name": "병점한신", "area": "남수원·병점·오산", "s1": ["05:16", "05:20"], "s2": ["14:05"], "stops": [{"name": "병점한신 (한신 106동 앞)", "q": "수원 병점한신"}]}, {"id": "r35", "name": "병점우남", "area": "남수원·병점·오산", "s1": ["05:20"], "s2": ["14:05"], "stops": [{"name": "병점우남 (1012동 건너편 정류장)", "q": "수원 병점우남"}, {"name": "대명토건 건너편 버스정류장", "q": "수원 대명토건 건너편"}, {"name": "병점주공1단지 113동 건너편 마리단길 앞", "q": "수원 병점주공1단지 113동 건너편 마리단길 앞"}, {"name": "서원빌딩", "q": "수원 서원빌딩"}]}, {"id": "r36", "name": "병점 월드르디앙", "area": "남수원·병점·오산", "s1": ["05:17"], "s2": ["13:57"], "stops": [{"name": "병점 월드르디앙 (103동 건너편)", "q": "수원 병점 월드르디앙"}, {"name": "노브랜드", "q": "수원 노브랜드"}, {"name": "안용중 버스정류장 (현충탑)", "q": "수원 안용중"}, {"name": "안녕리 이수의원 앞", "q": "수원 안녕리 이수의원 앞"}, {"name": "신한미지엔APT 113동 앞", "q": "수원 신한미지엔APT 113동 앞"}, {"name": "정남 신리사거리 (노루페인트)", "q": "수원 정남 신리사거리"}, {"name": "향남 관리교개 버스정류장", "q": "수원 향남 관리교개"}]}, {"id": "r37", "name": "신창APT", "area": "남수원·병점·오산", "s1": ["05:20", "05:25"], "s2": ["14:05", "14:06"], "stops": [{"name": "신창APT 206동 앞 (버스정류장)", "q": "수원 신창APT 206동 앞"}, {"name": "중흥에듀포레 버스정류장", "q": "수원 중흥에듀포레"}, {"name": "e편한세상 버스정류장", "q": "수원 e편한세상"}, {"name": "중흥S센트럴 203동 건너편 육교 및 버스정류장", "q": "수원 중흥S센트럴 203동 건너편 육교 및"}, {"name": "봉담수청동남매리트 버스정류장 (봉담초교 앞)", "q": "수원 봉담수청동남매리트"}, {"name": "삼봉마을 신안인스빌 버스정류장 (중흥S클래스 110동 앞)", "q": "수원 삼봉마을 신안인스빌"}, {"name": "내리사거리 버스정류장", "q": "수원 내리사거리"}]}]}
 </script>
 
 <!-- ═══════════ ② Judge: 판정 함수 (순수 함수, 지도 없이 테스트 가능) ═══════════ -->
