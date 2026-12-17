@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>기아 화성 통근버스 지도</title>
+<!--
+  ┌─────────────────────────────────────────────────────────────┐
+  │ 구조 (한 파일 안에서 4층으로 분리)                            │
+  │  ① <script type="application/json" id="bus-data">
+{
+ "meta": {
+  "basis": "2026-07-06",
+  "dayType": "평일",
+  "region": "수원권",
+  "source": "통근버스 노선도 전사 38개 노선"
+ },
+ "factory": {
+  "name": "기아 오토랜드 화성",
+  "q": "기아오토랜드 화성",
+  "lat": 37.0487,
+  "lng": 126.8306,
+  "approx": true
+ },
+ "routes": [
+  {
+   "id": "r0",
+   "name": "성대",
+   "area": "서수원권",
+   "s1": [
+    "05:05",
+    "05:09",
+    "05:15",
+    "05:25",
+    "05:30"
+   ],
+   "s2": [
+    "14:05",
+    "14:08",
+    "14:18",
+    "14:20"
+   ],
+   "stops": [
+    {
+     "name": "성대 (고등노통부 건너편)",
+     "q": "수원 성대"
+    },
+    {
+     "name": "율전삼성APT 103동 앞",
+     "q": "수원 율전삼성APT 103동 앞"
+    },
+    {
+     "name": "서부경찰서·권선구청 입구 버스정류장",
+     "q": "수원 서부경찰서·권선구청 입구"
+    },
+    {
+     "name": "고색동 사거리",
+     "q": "수원 고색동 사거리"
+    },
+    {
+     "name": "태산APT 101동 앞 버스정류장",
+     "q": "수원 태산APT 101동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "성대트레체·힐스테이트",
+   "area": "서수원권",
+   "s1": [
+    "05:20",
+    "05:25"
+   ],
+   "s2": [
+    "14:10"
+   ],
+   "stops": [
+    {
+     "name": "성대트레체APT (정문)",
+     "q": "수원 성대트레체APT"
+    },
+    {
+     "name": "힐스테이트/STX칸 APT (힐스테이트 204동 앞 버스정류장) 1조 05:15 · 2조 14:05",
+     "q": "수원 힐스테이트/STX칸 APT  조 14:05"
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "SK스카이뷰",
+   "area": "서수원권",
+   "s1": [
+    "05:05",
+    "05:09",
+    "05:13",
+    "05:15"
+   ],
+   "s2": [
+    "14:01",
+    "14:05",
+    "14:07",
+    "14:10"
+   ],
+   "stops": [
+    {
+     "name": "SK스카이뷰 (104동 건너편)",
+     "q": "수원 SK스카이뷰"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "대월·북수원리버파크",
+   "area": "서수원권",
+   "s1": [
+    "05:09",
+    "05:17",
+    "05:20",
+    "05:23"
+   ],
+   "s2": [
+    "14:00",
+    "14:05",
+    "14:10"
+   ],
+   "stops": [
+    {
+     "name": "대월 / 북수원 리버파크 (811동 옆)",
+     "q": "수원 대월 / 북수원 리버파크"
+    },
+    {
+     "name": "천천고교 앞 버스정류장",
+     "q": "수원 천천고교 앞"
+    },
+    {
+     "name": "신명APT 753동 앞",
+     "q": "수원 신명APT 753동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "천천대우푸르지오",
+   "area": "서수원권",
+   "s1": [
+    "05:00",
+    "05:05",
+    "05:10"
+   ],
+   "s2": [
+    "13:55",
+    "13:58",
+    "14:00"
+   ],
+   "stops": [
+    {
+     "name": "천천대우푸르지오 정문 (상가 앞)",
+     "q": "수원 천천대우푸르지오 정문"
+    },
+    {
+     "name": "진흥APT 정문 앞",
+     "q": "수원 진흥APT 정문 앞"
+    },
+    {
+     "name": "꽃뫼양지마을 현대APT 132동 앞",
+     "q": "수원 꽃뫼양지마을 현대APT 132동 앞"
+    },
+    {
+     "name": "율전중학교·녹색교통회관 버스정류장",
+     "q": "수원 율전중학교·녹색교통회관"
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "name": "정자지구",
+   "area": "서수원권",
+   "s1": [
+    "05:00",
+    "05:02",
+    "05:04",
+    "05:05"
+   ],
+   "s2": [
+    "13:45",
+    "13:48",
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "정자지구 (한라APT 633동 옆)",
+     "q": "수원 정자지구"
+    },
+    {
+     "name": "동남보건대 정문 건너편 버스정류장",
+     "q": "수원 동남보건대 정문 건너편"
+    },
+    {
+     "name": "대평중학교 버스정류장",
+     "q": "수원 대평중학교"
+    },
+    {
+     "name": "신안APT 241동 옆",
+     "q": "수원 신안APT 241동 옆"
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "name": "화서역파크푸르지오",
+   "area": "서수원권",
+   "s1": [
+    "05:05"
+   ],
+   "s2": [
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "화서역파크푸르지오 (두견마을 버스정류장)",
+     "q": "수원 화서역파크푸르지오"
+    }
+   ]
+  },
+  {
+   "id": "r7",
+   "name": "선경",
+   "area": "서수원권",
+   "s1": [
+    "05:00",
+    "05:05"
+   ],
+   "s2": [
+    "13:45",
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "선경 (다솔초교 후문)",
+     "q": "수원 선경"
+    },
+    {
+     "name": "북수원자이렉스비아 117동 앞 버스정류장",
+     "q": "수원 북수원자이렉스비아 117동 앞"
+    },
+    {
+     "name": "(구)성원아파트 건너편 버스정류장",
+     "q": "수원 성원아파트 건너편"
+    },
+    {
+     "name": "동신APT 2단지 203동 앞",
+     "q": "수원 동신APT 2단지 203동 앞"
+    },
+    {
+     "name": "e편한세상APT 후문 앞",
+     "q": "수원 e편한세상APT 후문 앞"
+    },
+    {
+     "name": "삼정서비스센터·정자사거리 버스정류장",
+     "q": "수원 삼정서비스센터·정자사거리"
+    },
+    {
+     "name": "우방센트럴파크 312동 옆 두견마을 버스정류장",
+     "q": "수원 우방센트럴파크 312동 옆 두견마을"
+    },
+    {
+     "name": "화서역·화서주공단지 버스정류장",
+     "q": "수원 화서역·화서주공단지"
+    },
+    {
+     "name": "대우APT 121동 앞",
+     "q": "수원 대우APT 121동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r8",
+   "name": "삼환APT",
+   "area": "서수원권",
+   "s1": [
+    "05:10"
+   ],
+   "s2": [],
+   "stops": [
+    {
+     "name": "삼환APT (1동 옆)",
+     "q": "수원 삼환APT"
+    },
+    {
+     "name": "세원빌딩 앞",
+     "q": "수원 세원빌딩 앞"
+    }
+   ]
+  },
+  {
+   "id": "r9",
+   "name": "구운동",
+   "area": "서수원권",
+   "s1": [],
+   "s2": [
+    "14:10"
+   ],
+   "stops": [
+    {
+     "name": "구운동 오거리 (택시정류장)",
+     "q": "수원 구운동 오거리"
+    },
+    {
+     "name": "차정형외과 건너편 버스정류장",
+     "q": "수원 차정형외과 건너편"
+    },
+    {
+     "name": "권선구청 입구 버스정류장",
+     "q": "수원 권선구청 입구"
+    },
+    {
+     "name": "고색 사거리",
+     "q": "수원 고색 사거리"
+    },
+    {
+     "name": "태산APT 101동 앞 버스정류장",
+     "q": "수원 태산APT 101동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "name": "입북동",
+   "area": "서수원권",
+   "s1": [
+    "05:05"
+   ],
+   "s2": [
+    "13:55"
+   ],
+   "stops": [
+    {
+     "name": "입북동 (서수원 레이크푸르지오 202동 앞)",
+     "q": "수원 입북동"
+    },
+    {
+     "name": "LG자이 정문",
+     "q": "수원 LG자이 정문"
+    },
+    {
+     "name": "수원영지교회 앞",
+     "q": "수원 수원영지교회 앞"
+    },
+    {
+     "name": "인정/한라APT 버스정류장",
+     "q": "수원 인정/한라APT"
+    },
+    {
+     "name": "당수동 삼정APT 버스정류장",
+     "q": "수원 당수동 삼정APT"
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "name": "칠보·강남",
+   "area": "서수원권",
+   "s1": [
+    "05:06",
+    "05:10"
+   ],
+   "s2": [
+    "13:56",
+    "14:00",
+    "14:05"
+   ],
+   "stops": [
+    {
+     "name": "칠보·강남 (삼익3차 301동 옆)",
+     "q": "수원 칠보·강남"
+    },
+    {
+     "name": "금곡동주민센터 버스정류장",
+     "q": "수원 금곡동주민센터"
+    },
+    {
+     "name": "칠보중·고등학교 버스정류장",
+     "q": "수원 칠보중·고등학교"
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "name": "LG빌리지",
+   "area": "서수원권",
+   "s1": [
+    "05:10",
+    "05:15"
+   ],
+   "s2": [
+    "14:00"
+   ],
+   "stops": [
+    {
+     "name": "LG빌리지 (LG빌리지 3차 버스정류장)",
+     "q": "수원 LG빌리지"
+    },
+    {
+     "name": "LG빌리지 1차 104동 앞 버스정류장",
+     "q": "수원 LG빌리지 1차 104동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r13",
+   "name": "자목마을",
+   "area": "서수원권",
+   "s1": [
+    "05:15"
+   ],
+   "s2": [
+    "14:00"
+   ],
+   "stops": [
+    {
+     "name": "자목마을입구 (한양수자인아파트 버스정류장)",
+     "q": "수원 자목마을입구"
+    },
+    {
+     "name": "칠보한증막",
+     "q": "수원 칠보한증막"
+    },
+    {
+     "name": "라온팰리스 요양원 앞 (구 녹색목욕탕)",
+     "q": "수원 라온팰리스 요양원 앞"
+    }
+   ]
+  },
+  {
+   "id": "r14",
+   "name": "호매실",
+   "area": "서수원권",
+   "s1": [
+    "05:20"
+   ],
+   "s2": [],
+   "stops": [
+    {
+     "name": "호매실 삼익·GS APT 101동 앞",
+     "q": "수원 호매실 삼익·GS APT 101동 앞"
+    },
+    {
+     "name": "호매실 장애인 종합복지관 버스정류장",
+     "q": "수원 호매실 장애인 종합복지관"
+    }
+   ]
+  },
+  {
+   "id": "r15",
+   "name": "한일타운",
+   "area": "서수원권",
+   "s1": [
+    "05:07",
+    "05:10",
+    "05:11"
+   ],
+   "s2": [
+    "13:45",
+    "13:48",
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "한일타운 (장안구민 앞)",
+     "q": "수원 한일타운"
+    },
+    {
+     "name": "경기행정동우회관 앞",
+     "q": "수원 경기행정동우회관 앞"
+    },
+    {
+     "name": "팰리스APT 107동 중문 버스정류장",
+     "q": "수원 팰리스APT 107동 중문"
+    },
+    {
+     "name": "KT수원지사 앞 공공전화박스 앞",
+     "q": "수원 KT수원지사 앞 공공전화박스 앞"
+    },
+    {
+     "name": "건설회관 앞 (농협자산관리)",
+     "q": "수원 건설회관 앞"
+    },
+    {
+     "name": "연세제일정형외과 앞 버스정류장",
+     "q": "수원 연세제일정형외과 앞"
+    },
+    {
+     "name": "수원역 고등문 건너편 버스정류장",
+     "q": "수원 수원역 고등문 건너편"
+    },
+    {
+     "name": "고등동 동사무소 버스정류장",
+     "q": "수원 고등동 동사무소"
+    },
+    {
+     "name": "센트라우스APT 건너편 LPG충전소 앞",
+     "q": "수원 센트라우스APT 건너편 LPG충전소 앞"
+    },
+    {
+     "name": "서호중학교 (후문)",
+     "q": "수원 서호중학교"
+    },
+    {
+     "name": "지혜학교 앞",
+     "q": "수원 지혜학교 앞"
+    },
+    {
+     "name": "서부경찰서·권선구청 입구 버스정류장",
+     "q": "수원 서부경찰서·권선구청 입구"
+    },
+    {
+     "name": "고색사거리",
+     "q": "수원 고색사거리"
+    },
+    {
+     "name": "태산APT 101동 앞 버스정류장",
+     "q": "수원 태산APT 101동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r16",
+   "name": "대한APT",
+   "area": "서수원권",
+   "s1": [
+    "05:30"
+   ],
+   "s2": [
+    "14:05"
+   ],
+   "stops": [
+    {
+     "name": "대한APT",
+     "q": "수원 대한APT"
+    }
+   ]
+  },
+  {
+   "id": "r17",
+   "name": "오목천동 청구APT",
+   "area": "서수원권",
+   "s1": [
+    "05:30"
+   ],
+   "s2": [],
+   "stops": [
+    {
+     "name": "오목천동 청구APT",
+     "q": "수원 오목천동 청구APT"
+    },
+    {
+     "name": "오현초등학교 육교",
+     "q": "수원 오현초등학교 육교"
+    }
+   ]
+  },
+  {
+   "id": "r18",
+   "name": "센트라우스·서호중",
+   "area": "서수원권",
+   "s1": [
+    "05:05"
+   ],
+   "s2": [],
+   "stops": [
+    {
+     "name": "센트라우스APT 건너편 SK LPG 충전소 앞",
+     "q": "수원 센트라우스APT 건너편 SK LPG 충전소 앞"
+    },
+    {
+     "name": "서호중학교 (후문) 1조 05:30 · 2조 14:15",
+     "q": "수원 서호중학교  조 14:15"
+    },
+    {
+     "name": "지혜학교 앞",
+     "q": "수원 지혜학교 앞"
+    },
+    {
+     "name": "고색 사거리",
+     "q": "수원 고색 사거리"
+    },
+    {
+     "name": "태산APT 101동 앞 버스정류장",
+     "q": "수원 태산APT 101동 앞"
+    },
+    {
+     "name": "오목천동 삼거리 (병동대)",
+     "q": "수원 오목천동 삼거리"
+    },
+    {
+     "name": "수원가톨릭대 버스정류장",
+     "q": "수원 수원가톨릭대"
+    },
+    {
+     "name": "매봉대사창부 버스정류장",
+     "q": "수원 매봉대사창부"
+    },
+    {
+     "name": "진우APT 버스정류장",
+     "q": "수원 진우APT"
+    }
+   ]
+  },
+  {
+   "id": "r19",
+   "name": "광교레이크한양수자인",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "04:47",
+    "04:50"
+   ],
+   "s2": [
+    "13:40"
+   ],
+   "stops": [
+    {
+     "name": "광교레이크한양수자인 2303동 앞 버스정류장",
+     "q": "수원 광교레이크한양수자인 2303동 앞"
+    },
+    {
+     "name": "광교파출소 40단지 버스정류장 (광교지엘숲 맞은편)",
+     "q": "수원 광교파출소 40단지"
+    }
+   ]
+  },
+  {
+   "id": "r20",
+   "name": "광교신도시 상현역",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:00"
+   ],
+   "s2": [
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "광교신도시 (상현역 3번출구 버스정류장)",
+     "q": "수원 광교신도시"
+    },
+    {
+     "name": "광교 노인복지관 버스정류장",
+     "q": "수원 광교 노인복지관"
+    },
+    {
+     "name": "신풍초교 버스정류장",
+     "q": "수원 신풍초교"
+    },
+    {
+     "name": "자연앤힐 5414동 앞 버스정류장",
+     "q": "수원 자연앤힐 5414동 앞"
+    },
+    {
+     "name": "푸르지오 101동 버스정류장",
+     "q": "수원 푸르지오 101동"
+    }
+   ]
+  },
+  {
+   "id": "r21",
+   "name": "광교 상수도공사",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:05"
+   ],
+   "s2": [
+    "13:40"
+   ],
+   "stops": [
+    {
+     "name": "광교 (상수도공사)",
+     "q": "수원 광교"
+    },
+    {
+     "name": "보훈원 교육연수원",
+     "q": "수원 보훈원 교육연수원"
+    },
+    {
+     "name": "수원목동 정문 앞",
+     "q": "수원 수원목동 정문 앞"
+    },
+    {
+     "name": "북문분동 경비초소 앞",
+     "q": "수원 북문분동 경비초소 앞"
+    },
+    {
+     "name": "연세치과 (구 남문오복서점)",
+     "q": "수원 연세치과"
+    },
+    {
+     "name": "이춘택병원 건너편 (새로엔즈호)",
+     "q": "수원 이춘택병원 건너편"
+    },
+    {
+     "name": "수원 세무서 (정문 앞)",
+     "q": "수원 수원 세무서"
+    },
+    {
+     "name": "우리은행 수원역지점 앞",
+     "q": "수원 우리은행 수원역지점 앞"
+    },
+    {
+     "name": "동남APT 버스정류장",
+     "q": "수원 동남APT"
+    },
+    {
+     "name": "신병역 건너편 버스정류장",
+     "q": "수원 신병역 건너편"
+    },
+    {
+     "name": "고색역 4번출구·고색초교 버스정류장",
+     "q": "수원 고색역 4번출구·고색초교"
+    },
+    {
+     "name": "고색 사거리",
+     "q": "수원 고색 사거리"
+    },
+    {
+     "name": "태산APT 101동 앞 버스정류장",
+     "q": "수원 태산APT 101동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r22",
+   "name": "광교 웰빙",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:00"
+   ],
+   "s2": [
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "광교신도시/웰빙 (참누리 3004동 옆 버스정류장)",
+     "q": "수원 광교신도시/웰빙"
+    },
+    {
+     "name": "새빛초교·상록자이 버스정류장",
+     "q": "수원 새빛초교·상록자이"
+    },
+    {
+     "name": "가든이음 8303동 앞",
+     "q": "수원 가든이음 8303동 앞"
+    },
+    {
+     "name": "경기대 수원캠퍼스 후문 버스정류장",
+     "q": "수원 경기대 수원캠퍼스 후문"
+    }
+   ]
+  },
+  {
+   "id": "r23",
+   "name": "그린빌 매탄위브",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:02",
+    "05:05",
+    "05:06"
+   ],
+   "s2": [
+    "13:52",
+    "13:55"
+   ],
+   "stops": [
+    {
+     "name": "그린빌 (매탄위브 하늘채 135동 정문 앞)",
+     "q": "수원 그린빌"
+    },
+    {
+     "name": "OK마트",
+     "q": "수원 OK마트"
+    },
+    {
+     "name": "주공5단지 505동 건너편 와우프리미엄아랫 앞",
+     "q": "수원 주공5단지 505동 건너편 와우프리미엄아랫 앞"
+    }
+   ]
+  },
+  {
+   "id": "r24",
+   "name": "현대APT 권선고교",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:05"
+   ],
+   "s2": [],
+   "stops": [
+    {
+     "name": "현대APT (권선고교 앞)",
+     "q": "수원 현대APT"
+    },
+    {
+     "name": "대원APT 513동 앞 버스정류장",
+     "q": "수원 대원APT 513동 앞"
+    },
+    {
+     "name": "유원APT 604동 앞 버스정류장",
+     "q": "수원 유원APT 604동 앞"
+    },
+    {
+     "name": "유원APT 616동 앞 버스정류장",
+     "q": "수원 유원APT 616동 앞"
+    },
+    {
+     "name": "이마트 버스정류장",
+     "q": "수원 이마트"
+    },
+    {
+     "name": "권선중학교 버스정류장",
+     "q": "수원 권선중학교"
+    }
+   ]
+  },
+  {
+   "id": "r25",
+   "name": "삼성래미안",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:10"
+   ],
+   "s2": [
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "삼성래미안APT 정문 건너편 현대공업사 앞",
+     "q": "수원 삼성래미안APT 정문 건너편 현대공업사 앞"
+    },
+    {
+     "name": "현대APT (권선고교 앞)",
+     "q": "수원 현대APT"
+    },
+    {
+     "name": "대원APT 513동 앞 버스정류장",
+     "q": "수원 대원APT 513동 앞"
+    },
+    {
+     "name": "유원APT 604동 앞 버스정류장",
+     "q": "수원 유원APT 604동 앞"
+    },
+    {
+     "name": "유원APT 616동 앞 버스정류장",
+     "q": "수원 유원APT 616동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r26",
+   "name": "아주대",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:00",
+    "05:05"
+   ],
+   "s2": [
+    "13:45",
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "아주대 (대학빌딩)",
+     "q": "수원 아주대"
+    },
+    {
+     "name": "우만신성미소지움아파트 버스정류장",
+     "q": "수원 우만신성미소지움아파트"
+    },
+    {
+     "name": "동수원병원 응급실 입구",
+     "q": "수원 동수원병원 응급실 입구"
+    },
+    {
+     "name": "수원고용복지플러스센터 (미래노인요양원 앞)",
+     "q": "수원 수원고용복지플러스센터"
+    },
+    {
+     "name": "인계동 팔마빌라레이트 102동 앞 버스정류장",
+     "q": "수원 인계동 팔마빌라레이트 102동 앞"
+    },
+    {
+     "name": "문화혜식 (오백 6번출구)",
+     "q": "수원 문화혜식"
+    },
+    {
+     "name": "삼성APT 정문 건너편",
+     "q": "수원 삼성APT 정문 건너편"
+    },
+    {
+     "name": "장미APT 건너편 (수원시립버드네도서관 앞)",
+     "q": "수원 장미APT 건너편"
+    },
+    {
+     "name": "세류사거리 유치원어 샵 앞",
+     "q": "수원 세류사거리 유치원어 샵 앞"
+    },
+    {
+     "name": "미영APT 버스정류장",
+     "q": "수원 미영APT"
+    }
+   ]
+  },
+  {
+   "id": "r27",
+   "name": "삼성전자 CS아카데미",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:00",
+    "05:03",
+    "05:05"
+   ],
+   "s2": [
+    "13:42",
+    "13:45"
+   ],
+   "stops": [
+    {
+     "name": "삼성전자 CS아카데미 앞 택시정류장",
+     "q": "수원 삼성전자 CS아카데미 앞 택시정류장"
+    },
+    {
+     "name": "태평양화학 (LG베스트샵 광교점)",
+     "q": "수원 태평양화학"
+    },
+    {
+     "name": "광교호수공원 입구 원천교사거리 버스정류장",
+     "q": "수원 광교호수공원 입구 원천교사거리"
+    },
+    {
+     "name": "광교호반베르디움 1006동 앞 버스정류장",
+     "q": "수원 광교호반베르디움 1006동 앞"
+    },
+    {
+     "name": "가마마을 1009동 앞 (영통경찰서 버스정류장)",
+     "q": "수원 가마마을 1009동 앞"
+    },
+    {
+     "name": "매탄주공4단지 버스정류장",
+     "q": "수원 매탄주공4단지"
+    },
+    {
+     "name": "자유총연맹 앞 버스정류장",
+     "q": "수원 자유총연맹 앞"
+    },
+    {
+     "name": "경기아트센터 정문",
+     "q": "수원 경기아트센터 정문"
+    },
+    {
+     "name": "수원시청 정문 앞",
+     "q": "수원 수원시청 정문 앞"
+    },
+    {
+     "name": "수원중앙양방병원",
+     "q": "수원 수원중앙양방병원"
+    },
+    {
+     "name": "대우아파트 127동 앞 버스정류장",
+     "q": "수원 대우아파트 127동 앞"
+    }
+   ]
+  },
+  {
+   "id": "r28",
+   "name": "박지성로",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:07",
+    "05:10"
+   ],
+   "s2": [],
+   "stops": [
+    {
+     "name": "박지성로 (새마을금고 앞)",
+     "q": "수원 박지성로"
+    },
+    {
+     "name": "망포2동주민센터 (구 국립종자검사원 앞)",
+     "q": "수원 망포2동주민센터"
+    }
+   ]
+  },
+  {
+   "id": "r29",
+   "name": "권선동 현대아이파크",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "04:54",
+    "04:57",
+    "05:00"
+   ],
+   "s2": [
+    "13:37",
+    "13:42",
+    "13:45"
+   ],
+   "stops": [
+    {
+     "name": "권선동 현대아이파크 704동 버스정류장",
+     "q": "수원 권선동 현대아이파크 704동"
+    },
+    {
+     "name": "곡정초교 옆 (소화전)",
+     "q": "수원 곡정초교 옆"
+    },
+    {
+     "name": "수원아이파크시티 301동 앞 버스정류장",
+     "q": "수원 수원아이파크시티 301동 앞"
+    },
+    {
+     "name": "수원아이파크시티 4단지 버스정류장",
+     "q": "수원 수원아이파크시티 4단지"
+    },
+    {
+     "name": "순복음교회 앞 버스정류장",
+     "q": "수원 순복음교회 앞"
+    },
+    {
+     "name": "영통 롯데캐슬 엘클래스 108동 앞 버스정류장",
+     "q": "수원 영통 롯데캐슬 엘클래스 108동 앞"
+    },
+    {
+     "name": "영통 아이파크캐슬 116동 앞 버스정류장",
+     "q": "수원 영통 아이파크캐슬 116동 앞"
+    },
+    {
+     "name": "영통 아이파크캐슬 1단지 104동 앞 버스정류장",
+     "q": "수원 영통 아이파크캐슬 1단지 104동 앞"
+    },
+    {
+     "name": "박지성 축구센터 앞 버스정류장",
+     "q": "수원 박지성 축구센터 앞"
+    },
+    {
+     "name": "대우푸르지오 109동 앞 버스정류장",
+     "q": "수원 대우푸르지오 109동 앞"
+    },
+    {
+     "name": "삼성래미안 101동 앞 우리은행 앞",
+     "q": "수원 삼성래미안 101동 앞 우리은행 앞"
+    },
+    {
+     "name": "울트라누리 104동 앞 버스정류장",
+     "q": "수원 울트라누리 104동 앞"
+    },
+    {
+     "name": "SK파크뷰 2차 204동 건너편",
+     "q": "수원 SK파크뷰 2차 204동 건너편"
+    },
+    {
+     "name": "신미주APT 순복음교회 건너편",
+     "q": "수원 신미주APT 순복음교회 건너편"
+    },
+    {
+     "name": "병점 주공 1108동 옆 버스정류장",
+     "q": "수원 병점 주공 1108동 옆"
+    },
+    {
+     "name": "진안초교 버스정류장",
+     "q": "수원 진안초교"
+    }
+   ]
+  },
+  {
+   "id": "r30",
+   "name": "영통",
+   "area": "동수원·광교·영통",
+   "s1": [
+    "05:00"
+   ],
+   "s2": [
+    "13:38",
+    "13:39",
+    "13:40",
+    "13:45"
+   ],
+   "stops": [
+    {
+     "name": "영통 (황골육교 밑, 동아A 221동 건너편)",
+     "q": "수원 영통"
+    },
+    {
+     "name": "청명역 4번출구 버스정류장",
+     "q": "수원 청명역 4번출구"
+    },
+    {
+     "name": "영통역 7번출구 GS25 앞",
+     "q": "수원 영통역 7번출구 GS25 앞"
+    },
+    {
+     "name": "신나무실 532동 앞 버스정류장",
+     "q": "수원 신나무실 532동 앞"
+    },
+    {
+     "name": "벽적골 840동 앞 버스정류장",
+     "q": "수원 벽적골 840동 앞"
+    },
+    {
+     "name": "우성APT 824동 옆 버스정류장",
+     "q": "수원 우성APT 824동 옆"
+    },
+    {
+     "name": "동수원 새마을금고 앞",
+     "q": "수원 동수원 새마을금고 앞"
+    },
+    {
+     "name": "망포중학교 버스정류장",
+     "q": "수원 망포중학교"
+    },
+    {
+     "name": "신영통현대타운·두산위브 버스정류장",
+     "q": "수원 신영통현대타운·두산위브"
+    },
+    {
+     "name": "1금 동탄현대서비스 앞",
+     "q": "수원 1금 동탄현대서비스 앞"
+    },
+    {
+     "name": "신미주APT 순복음교회 건너편",
+     "q": "수원 신미주APT 순복음교회 건너편"
+    },
+    {
+     "name": "병점 주공 1108동 옆 버스정류장",
+     "q": "수원 병점 주공 1108동 옆"
+    },
+    {
+     "name": "진안초교 버스정류장",
+     "q": "수원 진안초교"
+    }
+   ]
+  },
+  {
+   "id": "r31",
+   "name": "한화꿈에그린",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:10"
+   ],
+   "s2": [
+    "13:50"
+   ],
+   "stops": [
+    {
+     "name": "한화꿈에그린 (105동 앞 주민차선)",
+     "q": "수원 한화꿈에그린"
+    },
+    {
+     "name": "청구 아파트 버스정류장 (죽림 앞)",
+     "q": "수원 청구 아파트"
+    }
+   ]
+  },
+  {
+   "id": "r32",
+   "name": "남수원 클래식타운",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:08",
+    "05:13",
+    "05:15",
+    "05:20"
+   ],
+   "s2": [
+    "13:49",
+    "13:55",
+    "14:05"
+   ],
+   "stops": [
+    {
+     "name": "남수원 (클래식타운 클래식상가 앞)",
+     "q": "수원 남수원"
+    },
+    {
+     "name": "병점 이마트 버스정류장",
+     "q": "수원 병점 이마트"
+    },
+    {
+     "name": "신일해피트리 2차 107동 옆 버스정류장",
+     "q": "수원 신일해피트리 2차 107동 옆"
+    },
+    {
+     "name": "태천프라자",
+     "q": "수원 태천프라자"
+    },
+    {
+     "name": "휴먼빌 정문",
+     "q": "수원 휴먼빌 정문"
+    },
+    {
+     "name": "그대가 3단지 314동 앞",
+     "q": "수원 그대가 3단지 314동 앞"
+    },
+    {
+     "name": "동화휴먼시아 5단지 버스정류장",
+     "q": "수원 동화휴먼시아 5단지"
+    }
+   ]
+  },
+  {
+   "id": "r33",
+   "name": "막호유치원",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:15",
+    "05:25"
+   ],
+   "s2": [
+    "14:15"
+   ],
+   "stops": [
+    {
+     "name": "막호유치원 (건너편)",
+     "q": "수원 막호유치원"
+    },
+    {
+     "name": "동화휴먼시아 6단지 버스정류장",
+     "q": "수원 동화휴먼시아 6단지"
+    },
+    {
+     "name": "신한은행",
+     "q": "수원 신한은행"
+    },
+    {
+     "name": "영창전기 앞",
+     "q": "수원 영창전기 앞"
+    },
+    {
+     "name": "삼봉마을 신안인스빌 버스정류장 (중흥S클래스 110동 앞)",
+     "q": "수원 삼봉마을 신안인스빌"
+    },
+    {
+     "name": "카톨릭대 버스정류장",
+     "q": "수원 카톨릭대"
+    },
+    {
+     "name": "카멜대사창부 버스정류장",
+     "q": "수원 카멜대사창부"
+    },
+    {
+     "name": "진우APT 버스정류장",
+     "q": "수원 진우APT"
+    }
+   ]
+  },
+  {
+   "id": "r34",
+   "name": "병점한신",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:16",
+    "05:20"
+   ],
+   "s2": [
+    "14:05"
+   ],
+   "stops": [
+    {
+     "name": "병점한신 (한신 106동 앞)",
+     "q": "수원 병점한신"
+    }
+   ]
+  },
+  {
+   "id": "r35",
+   "name": "병점우남",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:20"
+   ],
+   "s2": [
+    "14:05"
+   ],
+   "stops": [
+    {
+     "name": "병점우남 (1012동 건너편 정류장)",
+     "q": "수원 병점우남"
+    },
+    {
+     "name": "대명토건 건너편 버스정류장",
+     "q": "수원 대명토건 건너편"
+    },
+    {
+     "name": "병점주공1단지 113동 건너편 마리단길 앞",
+     "q": "수원 병점주공1단지 113동 건너편 마리단길 앞"
+    },
+    {
+     "name": "서원빌딩",
+     "q": "수원 서원빌딩"
+    }
+   ]
+  },
+  {
+   "id": "r36",
+   "name": "병점 월드르디앙",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:17"
+   ],
+   "s2": [
+    "13:57"
+   ],
+   "stops": [
+    {
+     "name": "병점 월드르디앙 (103동 건너편)",
+     "q": "수원 병점 월드르디앙"
+    },
+    {
+     "name": "노브랜드",
+     "q": "수원 노브랜드"
+    },
+    {
+     "name": "안용중 버스정류장 (현충탑)",
+     "q": "수원 안용중"
+    },
+    {
+     "name": "안녕리 이수의원 앞",
+     "q": "수원 안녕리 이수의원 앞"
+    },
+    {
+     "name": "신한미지엔APT 113동 앞",
+     "q": "수원 신한미지엔APT 113동 앞"
+    },
+    {
+     "name": "정남 신리사거리 (노루페인트)",
+     "q": "수원 정남 신리사거리"
+    },
+    {
+     "name": "향남 관리교개 버스정류장",
+     "q": "수원 향남 관리교개"
+    }
+   ]
+  },
+  {
+   "id": "r37",
+   "name": "신창APT",
+   "area": "남수원·병점·오산",
+   "s1": [
+    "05:20",
+    "05:25"
+   ],
+   "s2": [
+    "14:05",
+    "14:06"
+   ],
+   "stops": [
+    {
+     "name": "신창APT 206동 앞 (버스정류장)",
+     "q": "수원 신창APT 206동 앞"
+    },
+    {
+     "name": "중흥에듀포레 버스정류장",
+     "q": "수원 중흥에듀포레"
+    },
+    {
+     "name": "e편한세상 버스정류장",
+     "q": "수원 e편한세상"
+    },
+    {
+     "name": "중흥S센트럴 203동 건너편 육교 및 버스정류장",
+     "q": "수원 중흥S센트럴 203동 건너편 육교 및"
+    },
+    {
+     "name": "봉담수청동남매리트 버스정류장 (봉담초교 앞)",
+     "q": "수원 봉담수청동남매리트"
+    },
+    {
+     "name": "삼봉마을 신안인스빌 버스정류장 (중흥S클래스 110동 앞)",
+     "q": "수원 삼봉마을 신안인스빌"
+    },
+    {
+     "name": "내리사거리 버스정류장",
+     "q": "수원 내리사거리"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<!-- ═══════════ ② Judge: 판정 함수 (순수 함수, 지도 없이 테스트 가능) ═══════════ -->
+<script>
+const Judge = (() => {
+  const CFG = {
+    walkSpeed: 67,      // m/분
+    detour: 1.3,        // 직선거리 → 실제 보행거리 보정
+    walkBuffer: 1,      // 신호·엘리베이터 등 +1분
+    fitMax: 10,         // 적합: 10분 이하
+    edgeMax: 12,        // 경계: 10~12분, 초과는 부적합
+    busKmh: 45,         // 버스 소요 추정용 평균 속도 (추정 표시)
+    busDetour: 1.35,
+    // 조 자동 전환 경계(분): 06:40~15:20 사이면 2조, 나머지는 1조
+    s2From: 6 * 60 + 40, s2To: 15 * 60 + 20
+  };
+
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const fmt = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const dur = m => m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`;
+
+  function distance(a, b) { // 하버사인, m
+    const R = 6371000, rad = x => x * Math.PI / 180;
+    const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  // 도보 시간 = 직선거리 × 1.3 ÷ 67 + 1 (추정)
+  function walk(straightM) {
+    const meters = straightM * CFG.detour;
+    return { min: Math.ceil(meters / CFG.walkSpeed + CFG.walkBuffer), meters: Math.round(meters) };
+  }
+  function grade(min) { return min <= CFG.fitMax ? 'fit' : min <= CFG.edgeMax ? 'edge' : 'out'; }
+  const GRADE_LABEL = { fit: '적합', edge: '경계', out: '도보 과다' };
+
+  function busEstimate(stop, factory) {
+    return Math.round(distance(stop, factory) * CFG.busDetour / (CFG.busKmh * 1000 / 60));
+  }
+  function autoShift(nowMin) { return nowMin >= CFG.s2From && nowMin < CFG.s2To ? 's2' : 's1'; }
+
+  // 다음 버스: 집 출발 마감(=버스시각-도보)이 아직 안 지난 첫 회차. 없으면 막차 지남.
+  function nextBus(times, walkMin, nowMin) {
+    if (!times.length) return { none: true };
+    for (const t of times) {
+      const leave = toMin(t) - walkMin;
+      if (leave >= nowMin) return { time: t, leave, inMin: leave - nowMin };
+    }
+    const t = times[0], leave = toMin(t) - walkMin;            // 내일 첫차
+    return { missed: true, last: times[times.length - 1], time: t, leave, inMin: leave + 1440 - nowMin };
+  }
+
+  /**
+   * 한 출발지에 대해 노선별 최적 정류장 1곳을 골라 판정한다.
+   * @param home {lat,lng}
+   * @param data 버스 데이터
+   * @param coordOf (route, stopIdx) => {lat,lng}|null
+   * @returns {list, hidden}  hidden = 도보 12분 초과 노선 수
+   */
+  function evaluate(home, data, coordOf) {
+    const list = []; let hidden = 0;
+    for (const r of data.routes) {
+      let best = null;
+      r.stops.forEach((s, i) => {
+        const c = coordOf(r, i); if (!c) return;
+        const d = distance(home, c);
+        if (!best || d < best.d) best = { d, i, c };
+      });
+      if (!best) continue;
+      const w = walk(best.d), g = grade(w.min);
+      if (g === 'out') { hidden++; continue; }
+      const last1 = r.s1.length ? r.s1[r.s1.length - 1] : null;
+      const last2 = r.s2.length ? r.s2[r.s2.length - 1] : null;
+      list.push({
+        route: r, stopIdx: best.i, stop: r.stops[best.i], stopCoord: best.c,
+        isOrigin: best.i === 0,
+        straightM: Math.round(best.d), walkMin: w.min, walkM: w.meters, grade: g,
+        last1, last2,
+        leave1: last1 ? toMin(last1) - w.min : null,   // 1조 마지막 버스 기준 집 출발 마감
+        leave2: last2 ? toMin(last2) - w.min : null,
+        busMin: busEstimate(best.c, data.factory),
+        badges: []
+      });
+    }
+    return { list, hidden };
+  }
+
+  // 최적 점수: 늦게 나갈수록 + 회차 많을수록 + 2조 운행 + 도보 짧을수록
+  function score(o) {
+    return (o.leave1 ?? 0) * 1
+      + Math.min(o.route.s1.length, 5) * 4
+      + (o.route.s2.length ? 3 : -10)
+      - o.walkMin * 2
+      - (o.grade === 'edge' ? 5 : 0);
+  }
+
+  function rank(list, sort) {
+    const by = {
+      latest: (a, b) => (b.leave1 ?? -1) - (a.leave1 ?? -1) || a.walkMin - b.walkMin,
+      walk:   (a, b) => a.walkMin - b.walkMin || (b.leave1 ?? -1) - (a.leave1 ?? -1),
+      best:   (a, b) => score(b) - score(a)
+    }[sort] || ((a, b) => 0);
+    const out = [...list].sort(by);
+    if (out.length) {
+      const top = [...list].sort((a, b) => score(b) - score(a))[0];
+      const near = [...list].sort((a, b) => a.walkMin - b.walkMin)[0];
+      out.forEach(o => {
+        o.badges = [];
+        if (o === top) o.badges.push('best');
+        if (o === near) o.badges.push('near');
+        o.badges.push(o.grade);
+      });
+    }
+    return out;
+  }
+
+  // 집 후보 비교용 요약
+  function summarize(home, data, coordOf) {
+    const { list } = evaluate(home, data, coordOf);
+    const r = rank(list, 'best');
+    const b = r[0];
+    return b ? {
+      route: b.route.name, stop: b.stop.name, walkMin: b.walkMin,
+      leave1: b.leave1 != null ? fmt(b.leave1) : '-', leave2: b.leave2 != null ? fmt(b.leave2) : '-',
+      options: list.length
+    } : { route: '-', stop: '-', walkMin: null, leave1: '-', leave2: '-', options: 0 };
+  }
+
+  return { CFG, toMin, fmt, dur, distance, walk, grade, GRADE_LABEL, busEstimate, autoShift, nextBus, evaluate, score, rank, summarize };
+})();
+</script>
+
+<!-- ═══════════ ③ StopGeo: 정류장 좌표 확보 (키워드 검색 → localStorage 캐시, 실패 목록 분리) ═══════════ -->
+<script>
+const StopGeo = (() => {
+  const KEY = 'kiaBus.stopCoords.v1';
+  const SUWON = { lat: 37.2636, lng: 127.0286 };     // 검색 기준점
+  const MAX_FROM_SUWON = 35000;                       // 이보다 먼 결과는 오매칭으로 보고 실패 처리
+  let cache = {}; try { cache = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const failed = new Map();                           // query -> [정류장 표시명]
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {} };
+  const qOf = s => s.q || s.name;
+
+  function coordOf(route, i) {
+    const s = route.stops[i];
+    if (s.lat && s.lng) return { lat: s.lat, lng: s.lng, src: 'manual' };
+    const c = cache[qOf(s)];
+    return c && !c.fail ? c : null;
+  }
+
+  function searchOne(ps, query) {
+    return new Promise(res => {
+      const loc = new kakao.maps.LatLng(SUWON.lat, SUWON.lng);
+      const done = (data, status) => {
+        if (status === kakao.maps.services.Status.OK && data.length) {
+          const p = { lat: +data[0].y, lng: +data[0].x, src: 'auto', place: data[0].place_name };
+          return res(Judge.distance(SUWON, p) <= MAX_FROM_SUWON ? p : null);
+        }
+        res(undefined);
+      };
+      ps.keywordSearch(query, (d, s) => {
+        if (s === kakao.maps.services.Status.OK) return done(d, s);
+        ps.keywordSearch(query, done, { location: loc });   // 반경 제한 풀고 한 번 더
+      }, { location: loc, radius: 20000 });
+    });
+  }
+
+  async function resolveAll(ps, data, onProgress) {
+    const todo = [];
+    data.routes.forEach(r => r.stops.forEach(s => {
+      if (s.lat && s.lng) return;
+      const q = qOf(s);
+      if (cache[q] && !cache[q].fail) return;
+      if (!todo.includes(q)) todo.push(q);
+      if (!failed.has(q)) failed.set(q, []);
+      failed.get(q).push(`${r.name} · ${s.name}`);
+    }));
+    let n = 0;
+    for (const q of todo) {
+      const p = await searchOne(ps, q);
+      if (p) { cache[q] = p; failed.delete(q); } else { cache[q] = { fail: true, at: Date.now() }; }
+      n++; onProgress && onProgress(n, todo.length);
+      await new Promise(r => setTimeout(r, 120));        // 호출 간격
+    }
+    // 이전 실행에서 실패한 항목도 목록에 남긴다
+    data.routes.forEach(r => r.stops.forEach(s => {
+      const q = qOf(s);
+      if (!(s.lat && s.lng) && cache[q]?.fail && !failed.has(q)) failed.set(q, [`${r.name} · ${s.name}`]);
+    }));
+    save();
+  }
+
+  function retryFailed() { for (const q of failed.keys()) delete cache[q]; save(); }
+  function exportCache() { return JSON.stringify(cache, null, 1); }
+  return { coordOf, resolveAll, failed, retryFailed, exportCache };
+})();
+</script>
+
+<!-- ═══════════ ④ App: 카카오맵 UI ═══════════ -->
+<script>
+const KAKAO_APP_KEY = 'e81d912342a2ac9b5e87ee7567f273ee';   // ← 발급받은 JavaScript 키
+
+const DATA = JSON.parse(document.getElementById('bus-data').textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('kiaBus.' + k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('kiaBus.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const SHIFT_LABEL = { s1: '1조', s2: '2조' };
+const PIN = color => `<svg viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.6 0 14.8 0 26 15 40 15 40s15-14 15-25.2C30 6.6 23.3 0 15 0z" fill="${color}"/><circle cx="15" cy="14.5" r="5.5" fill="#fff"/></svg>`;
+
+const App = {
+  map: null, ps: null, geo: null,
+  st: {
+    origin: null,             // {lat,lng,name}
+    shiftMode: 'auto',        // 'auto' | 's1' | 's2'
+    sort: 'latest',           // 기본: 1조 기준 집 출발이 가장 늦은 순
+    view: 'results',          // 'results' | 'detail' | 'stop' | 'places' | 'compare' | 'info' | 'empty'
+    results: [], hidden: 0, sel: -1, stopKey: null, stopRoute: null, places: []
+  },
+  ov: { origin: null, factory: null, stops: [], nums: [], lines: [], pick: null, me: null },
+  sheetState: 'peek',
+
+  shift() { return this.st.shiftMode === 'auto' ? Judge.autoShift(nowMin()) : this.st.shiftMode; },
+
+  /* ───── 초기화 ───── */
+  init() {
+    const center = new kakao.maps.LatLng(37.255, 127.01);
+    this.map = new kakao.maps.Map($('#map'), { center, level: 7 });
+    this.ps = new kakao.maps.services.Places();
+    this.geo = new kakao.maps.services.Geocoder();
+    $('#boot').remove();
+
+    this.drawFactory();
+    this.bindMap(); this.bindSearch(); this.bindSheet();
+    this.readShareLink();
+    if (!this.st.origin) this.setView('empty');
+
+    StopGeo.resolveAll(this.ps, DATA, (n, t) => {
+      if (n === t || n % 10 === 0) { this.drawStops(); this.recompute(); }
+      if (this.st.view === 'info') this.render();
+    }).then(() => { this.drawStops(); this.recompute(); });
+    this.drawStops();
+
+    this.refineFactory();
+    setInterval(() => { if (['results', 'detail', 'stop', 'empty'].includes(this.st.view)) this.render(); }, 30000);
+  },
+
+  refineFactory() {
+    if (!DATA.factory.approx) return;
+    this.ps.keywordSearch(DATA.factory.q, (d, s) => {
+      if (s !== kakao.maps.services.Status.OK) return;
+      Object.assign(DATA.factory, { lat: +d[0].y, lng: +d[0].x, approx: false });
+      this.drawFactory(); this.recompute();
+    });
+  },
+
+  /* ───── 지도 이벤트 ───── */
+  bindMap() {
+    const m = this.map;
+    $('#btnIn').onclick = () => m.setLevel(m.getLevel() - 1, { animate: true });
+    $('#btnOut').onclick = () => m.setLevel(m.getLevel() + 1, { animate: true });
+    $('#btnLoc').onclick = () => {
+      if (!navigator.geolocation) return this.toast('이 기기에서 위치를 쓸 수 없어요');
+      navigator.geolocation.getCurrentPosition(p => {
+        const ll = { lat: p.coords.latitude, lng: p.coords.longitude };
+        if (this.ov.me) this.ov.me.setMap(null);
+        this.ov.me = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(ll.lat, ll.lng), content: '<div class="me"></div>', zIndex: 3 });
+        this.ov.me.setMap(m);
+        this.reverseName(ll, name => this.setOrigin({ ...ll, name: name || '현위치' }));
+      }, () => this.toast('위치 권한을 허용해 주세요'), { enableHighAccuracy: true, timeout: 8000 });
+    };
+    // 중심 주소 알약
+    kakao.maps.event.addListener(m, 'idle', () => {
+      const c = m.getCenter();
+      this.geo.coord2RegionCode(c.getLng(), c.getLat(), (r, s) => {
+        if (s !== kakao.maps.services.Status.OK) return;
+        const h = r.find(x => x.region_type === 'H') || r[0];
+        $('#pill').textContent = h.address_name;
+      });
+    });
+    // 지도 탭 → "여기를 출발지로" 말풍선
+    kakao.maps.event.addListener(m, 'click', e => {
+      this.closeSuggest();
+      const ll = { lat: e.latLng.getLat(), lng: e.latLng.getLng() };
+      if (this.ov.pick) this.ov.pick.setMap(null);
+      const el = document.createElement('div');
+      el.className = 'pickbubble';
+      el.innerHTML = `<span>📍 이 위치</span><button>출발지로</button>`;
+      el.querySelector('button').onclick = ev => {
+        ev.stopPropagation(); this.ov.pick.setMap(null);
+        this.reverseName(ll, name => this.setOrigin({ ...ll, name: name || '지도에서 선택한 위치' }));
+      };
+      this.ov.pick = new kakao.maps.CustomOverlay({ position: e.latLng, content: el, yAnchor: 1, zIndex: 20, clickable: true });
+      this.ov.pick.setMap(m);
+    });
+  },
+
+  reverseName(ll, cb) {
+    this.geo.coord2Address(ll.lng, ll.lat, (r, s) => {
+      if (s !== kakao.maps.services.Status.OK || !r[0]) return cb(null);
+      const a = r[0];
+      cb(a.road_address?.building_name || a.road_address?.address_name || a.address?.address_name);
+    });
+  },
+
+  /* ───── 검색: 자동완성 + 최근 검색 ───── */
+  bindSearch() {
+    const q = $('#q'); let timer;
+    q.addEventListener('focus', () => this.showSuggest(q.value.trim()));
+    q.addEventListener('input', () => {
+      $('#qClear').hidden = !q.value;
+      clearTimeout(timer); timer = setTimeout(() => this.showSuggest(q.value.trim()), 220);
+    });
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); this.searchPlaces(q.value.trim()); } });
+    $('#qClear').onclick = () => { q.value = ''; $('#qClear').hidden = true; q.focus(); this.showSuggest(''); };
+  },
+  closeSuggest() { $('#suggest').classList.remove('on'); },
+  hl(text, kw) {
+    if (!kw) return esc(text);
+    const i = text.toLowerCase().indexOf(kw.toLowerCase());
+    return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + kw.length)) + '</mark>' + esc(text.slice(i + kw.length));
+  },
+  showSuggest(kw) {
+    const box = $('#suggest');
+    if (!kw) {
+      const recent = LS.get('recent', []);
+      if (!recent.length) return box.classList.remove('on');
+      box.innerHTML = `<div class="hd"><span>최근 검색</span><button id="rcClear">전체 삭제</button></div>` +
+        recent.map((r, i) => `<div class="sg" data-i="${i}"><span class="k">🕘</span><div><div class="t">${esc(r.name)}</div><div class="a">${esc(r.addr || '')}</div></div><button class="x" data-del="${i}">✕</button></div>`).join('');
+      box.classList.add('on');
+      $('#rcClear').onclick = () => { LS.set('recent', []); this.closeSuggest(); };
+      box.querySelectorAll('.sg').forEach(el => el.onclick = e => {
+        const d = e.target.dataset.del;
+        if (d != null) { recent.splice(+d, 1); LS.set('recent', recent); return this.showSuggest(''); }
+        const r = recent[+el.dataset.i]; this.pickPlace(r);
+      });
+      return;
+    }
+    // 1) 통근버스 정류장 이름 매칭 (로컬)
+    const stopHits = [];
+    DATA.routes.forEach(r => r.stops.forEach((s, i) => {
+      if (s.name.includes(kw) || r.name.includes(kw)) { const c = StopGeo.coordOf(r, i); if (c) stopHits.push({ r, s, c }); }
+    }));
+    // 2) 카카오 장소 검색
+    const c = this.map.getCenter();
+    this.ps.keywordSearch(kw, (data, status) => {
+      const places = status === kakao.maps.services.Status.OK ? data : [];
+      box.innerHTML =
+        stopHits.slice(0, 3).map((h, i) => `<div class="sg" data-stop="${i}"><span class="k">🚌</span><div><div class="t">${this.hl(h.s.name, kw)}</div><div class="a">통근버스 · ${esc(h.r.name)}</div></div></div>`).join('') +
+        places.map((p, i) => `<div class="sg" data-p="${i}"><span class="k">📍</span><div><div class="t">${this.hl(p.place_name, kw)}</div><div class="a">${esc(p.road_address_name || p.address_name)}</div></div></div>`).join('') ||
+        `<div class="sg"><div class="a">검색 결과가 없어요</div></div>`;
+      box.classList.add('on');
+      box.querySelectorAll('[data-p]').forEach(el => el.onclick = () => {
+        const p = places[+el.dataset.p];
+        this.pickPlace({ name: p.place_name, addr: p.road_address_name || p.address_name, lat: +p.y, lng: +p.x });
+      });
+      box.querySelectorAll('[data-stop]').forEach(el => el.onclick = () => {
+        const h = stopHits[+el.dataset.stop]; this.closeSuggest(); $('#q').blur();
+        this.openStop(h.s.name, h.r.id);
+      });
+    }, { location: c, size: 8 });
+  },
+  pickPlace(p) {
+    const recent = LS.get('recent', []).filter(r => r.name !== p.name);
+    recent.unshift(p); LS.set('recent', recent.slice(0, 10));
+    $('#q').value = p.name; $('#qClear').hidden = false;
+    this.closeSuggest(); $('#q').blur();
+    this.setOrigin(p);
+  },
+  // 엔터 → 번호 핀 + 하단 카드 목록
+  searchPlaces(kw) {
+    if (!kw) return;
+    this.closeSuggest(); $('#q').blur();
+    this.ps.keywordSearch(kw, (data, status) => {
+      if (status !== kakao.maps.services.Status.OK) return this.toast('검색 결과가 없어요');
+      this.st.places = data.slice(0, 10);
+      this.clearNums();
+      const b = new kakao.maps.LatLngBounds();
+      this.st.places.forEach((p, i) => {
+        const ll = new kakao.maps.LatLng(+p.y, +p.x); b.extend(ll);
+        const el = document.createElement('div'); el.className = 'numpin'; el.textContent = i + 1;
+        el.onclick = () => this.pickPlace({ name: p.place_name, addr: p.road_address_name || p.address_name, lat: +p.y, lng: +p.x });
+        const o = new kakao.maps.CustomOverlay({ position: ll, content: el, zIndex: 6, clickable: true });
+        o.setMap(this.map); this.ov.nums.push(o);
+      });
+      this.fit(b);
+      this.setView('places');
+    }, { location: this.map.getCenter(), size: 10 });
+  },
+
+  /* ───── 출발지·판정 ───── */
+  setOrigin(o) {
+    this.st.origin = { lat: o.lat, lng: o.lng, name: o.name, addr: o.addr };
+    this.clearNums();
+    if (this.ov.origin) this.ov.origin.setMap(null);
+    this.ov.origin = new kakao.maps.CustomOverlay({
+      position: new kakao.maps.LatLng(o.lat, o.lng),
+      content: `<div class="pin">${PIN('#2F6BFF')}<span class="pin-label">출발 · ${esc(o.name)}</span></div>`, yAnchor: 1, zIndex: 10
+    });
+    this.ov.origin.setMap(this.map);
+    this.st.sel = -1; this.recompute(true);
+    this.setView('results'); this.setSheet('half');
+    this.writeShareLink();
+  },
+  recompute(fitMap) {
+    if (!this.st.origin) return;
+    const { list, hidden } = Judge.evaluate(this.st.origin, DATA, StopGeo.coordOf);
+    this.st.results = Judge.rank(list, this.st.sort); this.st.hidden = hidden;
+    this.drawResultNums();
+    if (fitMap) {
+      const b = new kakao.maps.LatLngBounds();
+      b.extend(new kakao.maps.LatLng(this.st.origin.lat, this.st.origin.lng));
+      this.st.results.slice(0, 5).forEach(o => b.extend(new kakao.maps.LatLng(o.stopCoord.lat, o.stopCoord.lng)));
+      this.fit(b);
+    }
+    if (['results', 'detail'].includes(this.st.view)) this.render();
+  },
+
+  /* ───── 지도 그리기 ───── */
+  drawFactory() {
+    if (this.ov.factory) this.ov.factory.setMap(null);
+    const f = DATA.factory;
+    this.ov.factory = new kakao.maps.CustomOverlay({
+      position: new kakao.maps.LatLng(f.lat, f.lng),
+      content: `<div class="pin">${PIN('#F0443A')}<span class="pin-label">도착 · 화성사업장</span></div>`, yAnchor: 1, zIndex: 9
+    });
+    this.ov.factory.setMap(this.map);
+  },
+  drawStops() {
+    this.ov.stops.forEach(o => o.ov.setMap(null)); this.ov.stops = [];
+    const favs = LS.get('favStops', []); const seen = new Set();
+    DATA.routes.forEach(r => r.stops.forEach((s, i) => {
+      const c = StopGeo.coordOf(r, i); if (!c || seen.has(s.name)) return; seen.add(s.name);
+      const el = document.createElement('div');
+      el.className = 'stopdot' + (favs.includes(s.name) ? ' fav' : '');
+      el.title = s.name;
+      el.onclick = () => this.openStop(s.name, r.id);
+      const ov = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(c.lat, c.lng), content: el, zIndex: 4, clickable: true });
+      ov.setMap(this.map); this.ov.stops.push({ name: s.name, el, ov });
+    }));
+  },
+  highlightStop(name) { this.ov.stops.forEach(s => { s.el.classList.toggle('on', s.name === name); s.ov.setZIndex(s.name === name ? 8 : 4); }); },
+  clearNums() { this.ov.nums.forEach(o => o.setMap(null)); this.ov.nums = []; },
+  drawResultNums() {
+    this.clearNums();
+    this.st.results.forEach((o, i) => {
+      const el = document.createElement('div'); el.className = 'numpin' + (this.st.sel >= 0 && this.st.sel !== i ? ' dim' : ''); el.textContent = i + 1;
+      el.onclick = () => this.selectResult(i);
+      const ov = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(o.stopCoord.lat, o.stopCoord.lng), content: el, yAnchor: 1.6, zIndex: 7, clickable: true });
+      ov.setMap(this.map); this.ov.nums.push(ov);
+    });
+  },
+  clearLines() { this.ov.lines.forEach(l => l.setMap(null)); this.ov.lines = []; },
+  // 집→정류장 도보 점선 + 노선 순서선
+  drawPath(o) {
+    this.clearLines();
+    const LL = p => new kakao.maps.LatLng(p.lat, p.lng);
+    const walkLine = new kakao.maps.Polyline({ path: [LL(this.st.origin), LL(o.stopCoord)], strokeWeight: 4, strokeColor: '#6B7280', strokeOpacity: .9, strokeStyle: 'shortdash' });
+    const pts = o.route.stops.map((s, i) => StopGeo.coordOf(o.route, i)).filter(Boolean);
+    const busLine = new kakao.maps.Polyline({ path: pts.map(LL), strokeWeight: 5, strokeColor: '#2F6BFF', strokeOpacity: .85, strokeStyle: 'solid' });
+    // 마지막 정류장→공장 구간은 경로 미확인이라 연한 긴 점선
+    const toFactory = new kakao.maps.Polyline({ path: [LL(pts[pts.length - 1]), LL(DATA.factory)], strokeWeight: 4, strokeColor: '#2F6BFF', strokeOpacity: .4, strokeStyle: 'longdash' });
+    [walkLine, busLine, toFactory].forEach(l => { l.setMap(this.map); this.ov.lines.push(l); });
+    const b = new kakao.maps.LatLngBounds();
+    [this.st.origin, ...pts].forEach(p => b.extend(LL(p)));
+    this.fit(b);
+  },
+  fit(bounds) {
+    const h = $('#sheet').offsetHeight;
+    this.map.setBounds(bounds, 120, 40, h + 20, 60);
+  },
+
+  selectResult(i) {
+    this.st.sel = i; const o = this.st.results[i];
+    this.drawResultNums(); this.highlightStop(o.stop.name); this.drawPath(o);
+    this.setView('detail');
+    if (this.sheetState === 'peek') this.setSheet('half');
+  },
+
+  openStop(name, routeId) {
+    this.st.stopKey = name; this.st.stopRoute = routeId;
+    this.highlightStop(name);
+    const r = DATA.routes.find(r => r.id === routeId), i = r.stops.findIndex(s => s.name === name);
+    const c = StopGeo.coordOf(r, i);
+    if (c) this.map.panTo(new kakao.maps.LatLng(c.lat, c.lng));
+    this.setView('stop'); this.setSheet('half');
+  },
+
+  /* ───── 하단 시트 ───── */
+  bindSheet() {
+    const sheet = $('#sheet'); let y0, h0, moved;
+    const start = e => { y0 = e.clientY; h0 = sheet.offsetHeight; moved = false; sheet.classList.add('dragging'); e.target.setPointerCapture?.(e.pointerId); };
+    const move = e => { if (y0 == null) return; const dy = y0 - e.clientY; if (Math.abs(dy) > 4) moved = true; sheet.style.height = Math.max(120, Math.min(innerHeight - 60, h0 + dy)) + 'px'; };
+    const end = () => {
+      if (y0 == null) return; y0 = null; sheet.classList.remove('dragging');
+      if (!moved) return this.setSheet(this.sheetState === 'peek' ? 'half' : this.sheetState === 'half' ? 'full' : 'peek');
+      const h = sheet.offsetHeight, H = this.heights();
+      const near = Object.entries(H).sort((a, b) => Math.abs(a[1] - h) - Math.abs(b[1] - h))[0][0];
+      this.setSheet(near);
+    };
+    ['#grip'].forEach(s => { const el = $(s); el.addEventListener('pointerdown', start); });
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', end);
+    window.addEventListener('resize', () => this.setSheet(this.sheetState));
+    this.setSheet('peek');
+  },
+  heights() { return { peek: 190, half: Math.round(innerHeight * 0.52), full: innerHeight - 64 }; },
+  setSheet(s) {
+    this.sheetState = s; $('#sheet').style.height = this.heights()[s] + 'px';
+    setTimeout(() => this.map && this.map.relayout(), 260);
+  },
+  setView(v) { this.st.view = v; this.render(); },
+
+  /* ───── 렌더 ───── */
+  render() {
+    const v = this.st.view, H = $('#shHead'), B = $('#shBody'), F = $('#shFoot');
+    const basis = `<div class="basis"><span class="tag">노선도 ${DATA.meta.basis} ${DATA.meta.dayType} 기준</span><span class="tag">도보 추정</span><button data-act="info">안내·좌표 현황</button></div>`;
+    const shift = this.shift();
+    const shiftSeg = `<div class="seg" data-seg="shift">${['auto', 's1', 's2'].map(k => `<button data-v="${k}" class="${this.st.shiftMode === k ? 'on' : ''}">${k === 'auto' ? `자동(${SHIFT_LABEL[shift]})` : SHIFT_LABEL[k]}</button>`).join('')}</div>`;
+
+    if (v === 'empty') {
+      H.innerHTML = `<div class="sh-title"><h2>어디서 출근하나요?</h2></div>${basis}`;
+      B.innerHTML = this.favStopsHtml() + `<div class="notice">위 검색창에 집 주소나 건물명을 넣거나, 지도를 눌러 출발지를 고르세요. 도착지는 기아 화성사업장으로 고정돼 있어요.</div>` + this.homesHtml(true);
+      F.innerHTML = `<button class="cta" disabled>출발지를 먼저 정해 주세요</button>`;
+    }
+
+    if (v === 'places') {
+      H.innerHTML = `<div class="sh-title"><h2>장소 검색 결과</h2></div><div class="basis">출발지로 쓸 곳을 고르세요</div>`;
+      B.innerHTML = this.st.places.map((p, i) => `<div class="card" data-place="${i}"><div class="r1"><span class="no">${i + 1}</span><span class="rn">${esc(p.place_name)}</span></div><div class="bl">${esc(p.road_address_name || p.address_name)}</div></div>`).join('');
+      F.innerHTML = `<button class="cta2" data-act="back">←</button><button class="cta" disabled>목록에서 선택</button>`;
+    }
+
+    if (v === 'results') {
+      const o = this.st.origin;
+      H.innerHTML = `<div class="sh-title"><h2>🏠 ${esc(o.name)} → 화성사업장</h2></div>${basis}
+        <div class="ctrls">${shiftSeg}
+          <div class="seg" data-seg="sort">${[['latest', '늦은 출발'], ['best', '최적'], ['walk', '최소 도보']].map(([k, l]) => `<button data-v="${k}" class="${this.st.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+          <div class="seg" data-seg="view"><button data-v="map" class="${this.sheetState !== 'full' ? 'on' : ''}">지도</button><button data-v="list" class="${this.sheetState === 'full' ? 'on' : ''}">목록</button></div>
+        </div>`;
+      const rs = this.st.results;
+      B.innerHTML = this.favStopsHtml() +
+        (rs.length ? `<div class="sec"><span>탈 수 있는 노선 ${rs.length}개 · ${this.st.sort === 'latest' ? '1조 기준 늦게 나가는 순' : this.st.sort === 'best' ? '최적 순' : '도보 짧은 순'}</span></div>` + rs.map((r, i) => this.cardHtml(r, i)).join('')
+          : `<div class="notice">도보 12분 안에 통근버스 정류장이 없어요. 다른 집 후보를 찾아보거나, 지도에서 가까운 정류장(회색 점)을 눌러 확인하세요.</div>`) +
+        (this.st.hidden ? `<div class="hidden-note">도보 12분을 넘는 노선 ${this.st.hidden}개는 숨겼어요</div>` : '') +
+        `<div class="notice">중간 정류장은 통과 시각이 노선도에 없어 기점 시각으로 계산했어요(실제는 더 늦게 옴 → 보수적). 퇴근 버스 시각과 하차 순서는 아직 확인되지 않았어요.</div>`;
+      F.innerHTML = `<button class="cta2" data-act="share" aria-label="공유">⤴︎</button><button class="cta" data-act="saveHome">${this.isHomeSaved() ? '★ 집 후보에 저장됨 · 비교' : '☆ 이 집 후보로 저장'}</button>`;
+    }
+
+    if (v === 'detail') {
+      const r = this.st.results[this.st.sel]; if (!r) return this.setView('results');
+      const nb = Judge.nextBus(r.route[shift], r.walkMin, nowMin());
+      const stops = r.route.stops;
+      H.innerHTML = `<button class="back" data-act="toResults">← 목록</button>
+        <div class="sh-title"><h2>${esc(r.route.name)}</h2><button class="star ${this.isFav(r.stop.name) ? 'on' : ''}" data-fav="${esc(r.stop.name)}">★</button></div>${basis}<div class="ctrls">${shiftSeg}</div>`;
+      B.innerHTML = this.cardHtml(r, this.st.sel, true) +
+        `<ol class="tl">
+          <li class="o walk"><i></i><b>🏠 ${esc(this.st.origin.name)}</b><small>${nb.none ? `${SHIFT_LABEL[shift]} 운행 없음` : `집 출발 ${Judge.fmt(nb.leave)} · 도보 ${r.walkMin}분 ${r.walkM}m (추정)`}</small></li>
+          ${stops.map((s, i) => i < r.stopIdx ? '' : `<li class="${i === r.stopIdx ? 'here' : ''} ${i === stops.length - 1 ? 'unk' : ''}"><i></i>${i === r.stopIdx ? `<b>${esc(s.name)} 승차</b>` : esc(s.name)}<small>${i === 0 ? `기점 ${SHIFT_LABEL[shift]} ${r.route[shift].join(' · ') || '없음'}` : i === r.stopIdx ? '통과 시각 미확인 · 기점 시각 이후 도착' : '통과 시각 미확인'}</small></li>`).join('')}
+          <li class="d"><i></i><b>기아 화성사업장</b><small>도착 시각 미확인 · 버스 약 ${r.busMin}분 (직선거리 추정)</small></li>
+        </ol>
+        <div class="notice">구간 막대와 지도 선: 회색 점선 = 도보, 파란 실선 = 버스 경유 정류장 순서, 연한 점선 = 마지막 정류장→공장(실제 경로 미확인).</div>`;
+      F.innerHTML = `<button class="cta2" data-act="share">⤴︎</button><button class="cta" data-act="saveHome">${this.isHomeSaved() ? '★ 집 후보 비교 보기' : '☆ 이 집 후보로 저장'}</button>`;
+    }
+
+    if (v === 'stop') {
+      const name = this.st.stopKey;
+      const routes = DATA.routes.map(r => ({ r, i: r.stops.findIndex(s => s.name === name) })).filter(x => x.i >= 0);
+      const cur = routes.find(x => x.r.id === this.st.stopRoute) || routes[0];
+      const walkInfo = this.st.origin ? (() => { const c = StopGeo.coordOf(cur.r, cur.i); if (!c) return ''; const w = Judge.walk(Judge.distance(this.st.origin, c)); return `<span class="tag">집에서 도보 ${w.min}분 (추정)</span>`; })() : '';
+      H.innerHTML = `<button class="back" data-act="${this.st.origin ? 'toResults' : 'toEmpty'}">← 돌아가기</button>
+        <div class="sh-title"><h2>🚌 ${esc(name)}</h2><button class="star ${this.isFav(name) ? 'on' : ''}" data-fav="${esc(name)}">★</button></div>
+        <div class="basis"><span class="tag">통근버스 정류장</span>${walkInfo}<span class="tag">노선도 ${DATA.meta.basis}</span></div>`;
+      B.innerHTML = routes.map(({ r, i }) => `<div class="card"><div class="r1"><span class="rn">${esc(r.name)}</span><span class="st">${i === 0 ? '기점' : `${i + 1}번째 정류장`}</span></div>${this.timesHtml(r, 0)}${i > 0 ? '<div class="bl">※ 기점 시각. 이 정류장 통과 시각은 미확인</div>' : ''}</div>`).join('') +
+        `<div class="chips">${routes.map(({ r }) => `<button class="chip ${r.id === cur.r.id ? 'on' : ''}" data-sr="${r.id}">${esc(r.name)}</button>`).join('')}</div>
+        <ol class="tl">${cur.r.stops.map((s, i) => `<li class="${s.name === name ? 'here' : ''}"><i></i>${s.name === name ? `<b>${esc(s.name)}</b>` : esc(s.name)}<small>${i === 0 ? '기점 ' + cur.r.s1.join(' · ') : ''}</small></li>`).join('')}<li class="d"><i></i><b>기아 화성사업장</b></li></ol>`;
+      F.innerHTML = `<button class="cta" data-act="${this.st.origin ? 'toResults' : 'toEmpty'}">확인</button>`;
+    }
+
+    if (v === 'compare') {
+      H.innerHTML = `<button class="back" data-act="toResults">← 돌아가기</button><div class="sh-title"><h2>집 후보 비교</h2></div>${basis}`;
+      B.innerHTML = this.homesHtml(false);
+      F.innerHTML = `<button class="cta" data-act="toResults">닫기</button>`;
+    }
+
+    if (v === 'info') {
+      const failed = [...StopGeo.failed.entries()];
+      const total = new Set(DATA.routes.flatMap(r => r.stops.map(s => s.q || s.name))).size;
+      H.innerHTML = `<button class="back" data-act="${this.st.origin ? 'toResults' : 'toEmpty'}">← 돌아가기</button><div class="sh-title"><h2>안내 · 좌표 현황</h2></div>`;
+      B.innerHTML = `<div class="notice">
+          · 노선도 ${DATA.meta.basis} ${DATA.meta.dayType} 기준. 시각은 노선의 <b>기점</b> 승차 시각이에요.<br>
+          · 중간 정류장 통과 시각, 공장 도착 시각, 퇴근 버스는 미확인이에요. 오토버스 앱으로 다시 확인하세요.<br>
+          · 도보 = 직선거리 × ${Judge.CFG.detour} ÷ 분속 ${Judge.CFG.walkSpeed}m + ${Judge.CFG.walkBuffer}분 (추정). 적합 ${Judge.CFG.fitMax}분 이하, 경계 ${Judge.CFG.fitMax}~${Judge.CFG.edgeMax}분.<br>
+          · 조 자동 전환: ${Judge.fmt(Judge.CFG.s2From)}~${Judge.fmt(Judge.CFG.s2To)}에는 2조, 그 밖에는 1조 시각을 보여 줘요.<br>
+          · 도착지 좌표: ${DATA.factory.approx ? '근사값(검색 보정 전)' : '카카오 검색으로 보정됨'}
+        </div>
+        <div class="sec"><span>정류장 좌표 ${total - failed.length}/${total}곳 확보</span><button data-act="retry" style="color:var(--blue)">실패분 다시 검색</button></div>
+        ${failed.length ? `<div class="card">${failed.map(([q, who]) => `<div class="bl" style="padding:4px 0">❌ <b>${esc(q)}</b> — ${esc(who.join(', '))}</div>`).join('')}</div><div class="bl">→ 데이터 JSON의 해당 정류장에 <code>q</code>(검색어)를 고치거나 <code>lat/lng</code>를 직접 넣으면 해결돼요.</div>` : '<div class="bl">실패한 정류장이 없어요.</div>'}
+        <div class="sec"><span>좌표 캐시 내보내기</span><button data-act="export" style="color:var(--blue)">복사</button></div>`;
+      F.innerHTML = `<button class="cta" data-act="${this.st.origin ? 'toResults' : 'toEmpty'}">확인</button>`;
+    }
+    this.bindRendered();
+  },
+
+  cardHtml(r, i, open) {
+    const shift = this.shift(), now = nowMin();
+    const nb = Judge.nextBus(r.route[shift], r.walkMin, now);
+    const badge = { best: ['best', '최적'], near: ['near', '가장 가까움'], fit: ['fit', '적합'], edge: ['edge', '경계'] };
+    const total = r.walkMin + r.busMin;
+    const nextLine = nb.none ? `<div class="next miss">${SHIFT_LABEL[shift]} 운행 없음</div>`
+      : nb.missed ? `<div class="next miss">오늘 ${SHIFT_LABEL[shift]} 막차(${nb.last}) 지남 · 다음 첫차 ${nb.time}, 집 출발 ${Judge.fmt(nb.leave)}</div>`
+      : `<div class="next">다음 ${SHIFT_LABEL[shift]} ${nb.time} · 집 출발까지 ${Judge.dur(nb.inMin)}${nb.time === r.route[shift][r.route[shift].length - 1] ? ' · 막차' : ''}</div>`;
+    return `<div class="card ${this.st.sel === i ? 'sel' : ''}" data-res="${i}">
+      <div class="badges">${r.badges.map(b => `<span class="b ${badge[b][0]}">${badge[b][1]}</span>`).join('')}</div>
+      <div class="r1"><span class="no">${i + 1}</span><span class="rn">${esc(r.route.name)}</span><span class="st">${esc(r.stop.name)}${r.isOrigin ? ' (기점)' : ''}</span></div>
+      <div class="big">1조 마감 <b>${r.leave1 != null ? Judge.fmt(r.leave1) : '–'}</b>에 집 출발 <span>· 2조 ${r.leave2 != null ? Judge.fmt(r.leave2) : '없음'}</span></div>
+      <div class="bar"><i class="w" style="flex:${r.walkMin}"></i><i class="${r.isOrigin ? 'bus' : 'unk'}" style="flex:${r.busMin}"></i></div>
+      <div class="bl">도보 ${r.walkMin}분·${r.walkM}m (추정) + 버스 약 ${r.busMin}분 (추정) ≈ ${total}분</div>
+      ${this.timesHtml(r.route, r.walkMin)}
+      ${nextLine}
+    </div>`;
+  },
+  timesHtml(route, walkMin) {
+    const now = nowMin(), shift = this.shift();
+    const row = k => {
+      const ts = route[k]; if (!ts.length) return `<div><span class="lab">${SHIFT_LABEL[k]}</span><span class="bl">운행 없음</span></div>`;
+      const nb = k === shift ? Judge.nextBus(ts, walkMin, now) : {};
+      return `<div><span class="lab">${SHIFT_LABEL[k]}</span>${ts.map(t => {
+        const past = k === shift && !nb.missed && Judge.toMin(t) - walkMin < now;
+        const nx = k === shift && nb.time === t && !nb.missed;
+        return `<span class="t ${past ? 'past' : ''} ${nx ? 'next' : ''}">${t}</span>`;
+      }).join('')}</div>`;
+    };
+    return `<div class="times">${row('s1')}${row('s2')}</div>`;
+  },
+
+  /* ───── 즐겨찾기: 내 정류장 고정 ───── */
+  isFav(name) { return LS.get('favStops', []).includes(name); },
+  toggleFav(name) {
+    const f = LS.get('favStops', []); const i = f.indexOf(name);
+    i >= 0 ? f.splice(i, 1) : f.push(name); LS.set('favStops', f);
+    this.drawStops(); this.toast(i >= 0 ? '내 정류장에서 뺐어요' : '내 정류장으로 고정했어요'); this.render();
+  },
+  favStopsHtml() {
+    const favs = LS.get('favStops', []); if (!favs.length) return '';
+    const shift = this.shift(), now = nowMin();
+    return `<div class="sec"><span>⭐ 내 정류장</span></div>` + favs.map(name => {
+      const rs = DATA.routes.filter(r => r.stops.some(s => s.name === name));
+      const lines = rs.map(r => {
+        const nb = Judge.nextBus(r[shift], 0, now);
+        return `${esc(r.name)} ${nb.none ? '운행 없음' : nb.missed ? `막차 지남(내일 ${nb.time})` : `<b>${nb.time}</b> (${Judge.dur(nb.inMin)} 후)`}`;
+      }).join('<br>');
+      return `<div class="card" data-stopopen="${esc(name)}" data-route="${rs[0]?.id}"><div class="r1"><span class="rn">🚌 ${esc(name)}</span></div><div class="bl">${SHIFT_LABEL[shift]} 다음 버스 (정류장 기준)<br>${lines}</div></div>`;
+    }).join('');
+  },
+
+  /* ───── 집 후보 저장·비교 ───── */
+  isHomeSaved() { const o = this.st.origin; return o && LS.get('homes', []).some(h => Math.abs(h.lat - o.lat) < 1e-5 && Math.abs(h.lng - o.lng) < 1e-5); },
+  saveHome() {
+    if (this.isHomeSaved()) return this.setView('compare');
+    const homes = LS.get('homes', []); const o = this.st.origin;
+    homes.push({ name: o.name, lat: o.lat, lng: o.lng, at: Date.now() }); LS.set('homes', homes.slice(-12));
+    this.toast('집 후보에 저장했어요'); this.render();
+  },
+  homesHtml(compact) {
+    const homes = LS.get('homes', []);
+    if (!homes.length) return compact ? '' : '<div class="notice">저장한 집 후보가 없어요. 결과 화면 아래 ☆ 버튼으로 저장하세요.</div>';
+    const rows = homes.map((h, i) => ({ h, i, s: Judge.summarize(h, DATA, StopGeo.coordOf) }));
+    rows.sort((a, b) => (b.s.leave1 > a.s.leave1 ? 1 : -1));
+    return `<div class="sec"><span>🏠 집 후보 ${homes.length}곳 비교 (최적 노선 기준)</span></div>
+      <table class="cmp"><tr><th>후보</th><th>노선·정류장</th><th>도보</th><th>1조 마감</th><th>2조 마감</th><th></th></tr>
+      ${rows.map(({ h, i, s }) => `<tr data-home="${i}"><td><b>${esc(h.name)}</b></td><td>${esc(s.route)}<br><span class="bl">${esc(s.stop)}</span></td><td>${s.walkMin != null ? s.walkMin + '분' : '-'}</td><td><b>${s.leave1}</b></td><td>${s.leave2}</td><td><button data-delhome="${i}">✕</button></td></tr>`).join('')}
+      </table><div class="bl" style="margin-top:6px">행을 누르면 그 집으로 결과를 다시 봐요. 탈 수 있는 노선 수는 ${rows.map(r => r.s.options).join('/')}개.</div>`;
+  },
+
+  /* ───── 공유 링크 ───── */
+  writeShareLink() {
+    const o = this.st.origin; if (!o) return;
+    const p = new URLSearchParams({ lat: o.lat.toFixed(6), lng: o.lng.toFixed(6), n: o.name, s: this.st.shiftMode, sort: this.st.sort });
+    history.replaceState(null, '', '#' + p.toString());
+  },
+  readShareLink() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (!p.get('lat')) return;
+    this.st.shiftMode = p.get('s') || 'auto'; this.st.sort = p.get('sort') || 'latest';
+    this.setOrigin({ lat: +p.get('lat'), lng: +p.get('lng'), name: p.get('n') || '공유된 위치' });
+  },
+  async share() {
+    this.writeShareLink();
+    const r = this.st.results[this.st.sel >= 0 ? this.st.sel : 0];
+    const text = r ? `${this.st.origin.name}: ${r.route.name}(${r.stop.name}) · 1조 ${Judge.fmt(r.leave1)}에 집 출발` : this.st.origin.name;
+    try {
+      if (navigator.share) await navigator.share({ title: '기아 화성 통근버스', text, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); this.toast('링크를 복사했어요'); }
+    } catch (e) {}
+  },
+
+  /* ───── 렌더 후 이벤트 연결 ───── */
+  bindRendered() {
+    const root = $('#sheet');
+    root.querySelectorAll('[data-seg]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const k = seg.dataset.seg, v = b.dataset.v;
+      if (k === 'shift') { this.st.shiftMode = v; this.writeShareLink(); this.render(); }
+      if (k === 'sort') { this.st.sort = v; this.st.sel = -1; this.clearLines(); this.recompute(); this.writeShareLink(); }
+      if (k === 'view') { this.setSheet(v === 'list' ? 'full' : 'peek'); this.render(); }
+    }));
+    root.querySelectorAll('[data-res]').forEach(el => el.onclick = () => this.selectResult(+el.dataset.res));
+    root.querySelectorAll('[data-place]').forEach(el => el.onclick = () => {
+      const p = this.st.places[+el.dataset.place];
+      this.pickPlace({ name: p.place_name, addr: p.road_address_name || p.address_name, lat: +p.y, lng: +p.x });
+    });
+    root.querySelectorAll('[data-fav]').forEach(el => el.onclick = e => { e.stopPropagation(); this.toggleFav(el.dataset.fav); });
+    root.querySelectorAll('[data-stopopen]').forEach(el => el.onclick = () => this.openStop(el.dataset.stopopen, el.dataset.route));
+    root.querySelectorAll('[data-sr]').forEach(el => el.onclick = () => { this.st.stopRoute = el.dataset.sr; this.render(); });
+    root.querySelectorAll('[data-delhome]').forEach(el => el.onclick = e => {
+      e.stopPropagation(); const h = LS.get('homes', []); h.splice(+el.dataset.delhome, 1); LS.set('homes', h); this.render();
+    });
+    root.querySelectorAll('[data-home]').forEach(el => el.onclick = () => { const h = LS.get('homes', [])[+el.dataset.home]; if (h) this.setOrigin(h); });
+    root.querySelectorAll('[data-act]').forEach(el => el.onclick = () => {
+      const a = el.dataset.act;
+      if (a === 'info') this.setView('info');
+      if (a === 'toResults') { this.st.sel = -1; this.clearLines(); this.highlightStop(null); this.drawResultNums(); this.setView(this.st.origin ? 'results' : 'empty'); }
+      if (a === 'toEmpty' || a === 'back') { this.clearNums(); this.setView(this.st.origin ? 'results' : 'empty'); }
+      if (a === 'saveHome') this.saveHome();
+      if (a === 'share') this.share();
+      if (a === 'retry') { StopGeo.retryFailed(); StopGeo.resolveAll(this.ps, DATA, () => this.render()).then(() => { this.drawStops(); this.recompute(); }); }
+      if (a === 'export') navigator.clipboard?.writeText(StopGeo.exportCache()).then(() => this.toast('좌표 캐시를 복사했어요'));
+    });
+  },
+
+  toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), 1800); }
+};
+
+/* ───── SDK 로드 (autoload=false → kakao.maps.load) ───── */
+(function loadSdk() {
+  const s = document.createElement('script');
+  s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${KAKAO_APP_KEY}&libraries=services&autoload=false`;
+  s.onload = () => kakao.maps.load(() => App.init());
+  s.onerror = () => { $('#boot').innerHTML = '카카오맵을 불러오지 못했어요.<br>① JavaScript 키 ② 개발자 콘솔에 이 도메인 등록 ③ 네트워크를 확인하세요.'; };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
