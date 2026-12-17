@@ -7,6 +7,7 @@
 <title>기아 화성 통근버스 지도</title>
 <meta name="claude:search" content="통근버스 노선과 정류장을 지도에 띄우고, 집 위치를 고르면 탈 수 있는 노선과 집 출발 마감 시각을 카드로 보여 주는 모바일 지도 웹앱. 카카오맵처럼 상단 검색창, 번호 핀, 3단계 하단 시트를 쓴다. 정류장 좌표를 키워드 검색으로 찾는 진행률과 실패 목록, 검색어 변형 미리보기가 있다.">
 <!--
+  v9 (2026-12-17): 도보 20분 상한(카드·폴백 제외), 권역 밖 안내, 20분 넘는 거리는 km로 표기, 비교표·공유 링크 동일 처리
   v8 (2026-12-17): 퇴근 모드(출근 노선 역순, 1직 15:30·2직 00:20 회사 출발), 출근/퇴근 + 1직/2직 조합 전환, 시간대별 자동 선택
   v7 (2026-12-17): 시트 제스처(48px 핸들·3단 스냅·튕기기·탭 순환), 1직/2직 출근 표기, 출근버스 전용 안내, 한 줄 요약, 쉬운 말
   v6 (2026-12-17): 디자인 개편 — 집 출발 마감 시각 중심 카드, 등급 색 띠, 큰 1조/2조 토글, 접힌 시트 1위 요약, 순위 색 핀
@@ -262,6 +263,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .ctxrow .shift{margin:0;flex:1;gap:6px}
 .ctxrow .shift button{height:auto;min-height:52px}
 .sheet.peek .ctxrow{display:none}
+.farbox .c-time{color:var(--out-ink)}
 </style>
 </head>
 <body>
@@ -667,6 +669,13 @@ const LS = {
 };
 const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const SHIFT_LABEL = { s1: '1직', s2: '2직' };
+// 도보 상한: 20분 넘는 정류장은 결과에 넣지 않고, 시간 대신 km로만 말한다
+const WALK_CAP = 20;
+const kmText = m => (m >= 10000 ? Math.round(m / 1000) : (m / 1000).toFixed(1)) + 'km';
+const walkLabel = o => o.walkMin <= WALK_CAP ? `${o.walkMin}분` : `약 ${kmText(o.straightM)}`;
+const IN_AREA = ['수원역', '병점역', '영통역', '동탄역', '봉담읍'];
+// 집 위치에서 가장 가까운 정류장 (도보 상한과 무관하게, 거리 안내용)
+const nearestStop = home => { const { list, out } = Judge.evaluate(home, DATA, StopGeo.coordOf); return list.concat(out).sort((a, b) => a.straightM - b.straightM)[0] || null; };
 // 퇴근버스: 출근 노선을 거꾸로 운행, 회사 출발 시각은 근무 종료 기준. 데이터 meta.outDepart가 있으면 그 값을 쓴다
 const OUT_DEPART = Object.assign({ s1: '15:30', s2: '00:20' }, DATA.meta.outDepart || {});
 // 지금 시간 기준 자동 선택 (분 단위 구간, 위에서부터 첫 일치)
@@ -928,8 +937,11 @@ const App = {
   },
   recompute(fitMap) {
     if (!this.st.origin) return;
-    const { list, out } = Judge.evaluate(this.st.origin, DATA, StopGeo.coordOf);
+    const ev = Judge.evaluate(this.st.origin, DATA, StopGeo.coordOf), list = ev.list;
+    const out = ev.out.filter(o => o.walkMin <= WALK_CAP);          // 도보 20분 넘는 정류장은 결과·폴백에서 제외
     const st = this.st;
+    // 권역 밖: 12분 이내도, 20분 이내 폴백도 없을 때 가장 가까운 정류장만 거리로 안내
+    st.far = !list.length && !out.length && ev.out.length ? ev.out.slice().sort((a, b) => a.straightM - b.straightM)[0] : null;
     st.results = Judge.rank(list, st.sort); st.out = out;
     // '늦은 출발' 정렬은 지금 보는 조의 마감 시각 기준 (1조는 Judge.rank 그대로)
     if (st.sort === 'latest' && this.shift() === 's2') st.results.sort((a, b) => (b.leave2 ?? -1) - (a.leave2 ?? -1) || a.walkMin - b.walkMin);
@@ -946,13 +958,14 @@ const App = {
     st.shown = st.results.concat(st.results.length ? (st.showOut ? out : []) : out.slice(0, 3));
     st.sel = st.selId ? st.shown.findIndex(o => o.route.id === st.selId) : -1;
     this.drawResultNums();
-    if ((fitMap || !st.fitted) && st.shown.length) {
+    if ((fitMap || !st.fitted) && (st.shown.length || st.far)) {
       st.fitted = true;
       const b = new kakao.maps.LatLngBounds();
       b.extend(new kakao.maps.LatLng(st.origin.lat, st.origin.lng));
-      st.shown.slice(0, 5).forEach(o => b.extend(new kakao.maps.LatLng(o.stopCoord.lat, o.stopCoord.lng)));
+      (st.shown.length ? st.shown.slice(0, 5) : [st.far]).forEach(o => b.extend(new kakao.maps.LatLng(o.stopCoord.lat, o.stopCoord.lng)));
       this.fit(b);
     }
+    if (st.far) this.highlightStop(st.far.stop.name);
     if (['results', 'detail'].includes(st.view)) this.render();
   },
 
@@ -1132,7 +1145,8 @@ const App = {
     if (v === 'results') {
       const o = this.st.origin, rs = this.st.results, out = this.st.out, running = StopGeo.state.running;
       const SL = SHIFT_LABEL[shift];
-      const sumTitle = dir === 'out'
+      const far = this.st.far;
+      const sumTitle = far ? '여기는 통근버스 권역 밖이에요' : dir === 'out'
         ? (rs.length ? `${esc(o.name)} 근처에 내리는 ${SL} 퇴근버스 ${rs.length}개` : out.length ? `${esc(o.name)}에서 걸어갈 만한 곳에 내려 주는 ${SL} 퇴근버스가 없어요` : running ? `${esc(o.name)} 주변 정류장을 찾는 중이에요` : `${esc(o.name)} 주변에서 정류장을 못 찾았어요`)
         : rs.length ? `${esc(o.name)}에서 탈 수 있는 ${SL} 출근버스 ${rs.length}개`
         : out.length ? `${esc(o.name)} 근처에는 걸어갈 만한 ${SL} 출근버스가 없어요`
@@ -1141,15 +1155,24 @@ const App = {
         ${shiftSeg}${this.heroHtml()}`;
       const ctrls = `<div class="ctrls" style="margin:0 0 12px"><div class="seg" data-seg="sort">${[['latest', dir === 'out' ? '집에 빨리 도착하는 순' : '늦게 나가도 되는 순'], ['best', '추천순'], ['walk', '가까운 순']].map(([k, l]) => `<button data-v="${k}" class="${this.st.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div><div class="seg" data-seg="view"><button data-v="map" class="${this.sheetState !== 'full' ? 'on' : ''}">지도</button><button data-v="list" class="${this.sheetState === 'full' ? 'on' : ''}">목록</button></div></div>`;
       const legend = `<div class="legend" style="margin:0 4px 10px"><span><i class="gd" style="background:var(--fit)"></i>가까움 · 걸어서 10분 이하</span><span><i class="gd" style="background:var(--edge)"></i>조금 멂 · 10~12분</span><span><i class="gd" style="background:var(--out)"></i>멂 · 12분 넘음</span><span><i class="lw"></i>걷기</span><span><i class="lb"></i>버스</span>${dir === 'out' ? '' : '<span><i class="lu"></i>중간 정류장에서 탐(도착 시각 모름)</span>'}</div>`;
-      let body = this.progressHtml() + ctrls + (dir === 'in' ? this.favStopsHtml() : '');
-      if (rs.length) {
+      let body = this.progressHtml() + (far ? '' : ctrls) + (dir === 'in' ? this.favStopsHtml() : '');
+      if (far) {
+        body += `<div class="sec" style="margin-top:0"><span>${esc(o.name)}에서 걸어서 ${WALK_CAP}분 안에 ${dir === 'out' ? '내릴' : '탈'} 수 있는 정류장이 없어요. 통근버스가 다니는 지역으로 다시 찾아보세요.</span></div>
+        <div class="chips" style="margin:0 0 12px">${IN_AREA.map(q => `<button class="chip" data-suggest="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+        <div class="card g-out farbox">
+          <div class="c-head"><span class="c-shift" style="margin-left:0">가장 가까운 정류장</span></div>
+          <div class="c-time">${kmText(far.straightM)}<small>떨어져 있어요 (직선거리)</small></div>
+          <div class="c-route"><b>${esc(far.stop.name)}</b><span>${esc(far.route.name)} 노선</span></div>
+          ${running ? '<div class="c-more">정류장 위치를 아직 확인하는 중이라 더 가까운 곳이 나올 수 있어요.</div>' : ''}
+        </div>`;
+      } else if (rs.length) {
         body += `<div class="sec"><span>${{ latest: dir === 'out' ? '집에 빨리 도착하는 순' : '집에서 늦게 나가도 되는 순', best: '추천순', walk: '가까운 순' }[this.st.sort]}</span></div>` + rs.map((r, i) => this.cardHtml(r, i)).join('');
         if (out.length) {
-          body += `<button class="more" data-act="toggleOut">걸어서 12분 넘는 버스 ${out.length}개 ${this.st.showOut ? '접기' : `더 보기 · 가장 가까운 곳 걸어서 ${Judge.dur(out[0].walkMin)}`}</button>`;
+          body += `<button class="more" data-act="toggleOut">걸어서 12분 넘는 버스 ${out.length}개 ${this.st.showOut ? '접기' : `더 보기 · 가장 가까운 곳 걸어서 ${walkLabel(out[0])}`}</button>`;
           if (this.st.showOut) body += out.map((r, j) => this.cardHtml(r, rs.length + j)).join('');
         }
       } else if (out.length) {
-        body += `<div class="notice">걸어서 12분 안에 통근버스 정류장이 없어요. 가장 가까운 정류장 ${Math.min(3, out.length)}곳을 보여 드려요.${running ? ' 정류장 위치를 아직 확인 중이라 더 가까운 곳이 나올 수 있어요.' : ''}</div>` +
+        body += `<div class="notice">걸어서 12분 안에 통근버스 정류장이 없어요. ${WALK_CAP}분 안에 있는 가장 가까운 정류장 ${Math.min(3, out.length)}곳을 보여 드려요.${running ? ' 정류장 위치를 아직 확인 중이라 더 가까운 곳이 나올 수 있어요.' : ''}</div>` +
           out.slice(0, 3).map((r, j) => this.cardHtml(r, j)).join('');
       } else {
         body += `<div class="notice">${running ? '정류장 위치를 확인하는 중이에요. 확인되는 대로 결과가 자동으로 채워져요.' : '위치를 확보한 정류장이 없어요. 안내·좌표 현황에서 실패 목록을 확인하세요.'}</div>`;
@@ -1186,7 +1209,7 @@ const App = {
       const routes = DATA.routes.map(r => ({ r, i: r.stops.findIndex(s => s.name === name) })).filter(x => x.i >= 0);
       const cur = routes.find(x => x.r.id === this.st.stopRoute) || routes[0];
       const c = StopGeo.coordOf(cur.r, cur.i);
-      const walkInfo = this.st.origin && c ? `<a class="tag walklink" target="_blank" rel="noopener" href="${esc(kakaoWalk(this.st.origin, this.st.origin.name, c, name))}">집에서 도보 ${Judge.walk(Judge.distance(this.st.origin, c)).min}분 (추정) · 경로 보기</a>` : '';
+      const walkInfo = this.st.origin && c ? `<a class="tag walklink" target="_blank" rel="noopener" href="${esc(kakaoWalk(this.st.origin, this.st.origin.name, c, name))}">${(() => { const d = Judge.distance(this.st.origin, c), w = Judge.walk(d); return w.min <= WALK_CAP ? `집에서 걸어서 ${w.min}분 (어림) · 경로 보기` : `집에서 약 ${kmText(d)} · 걸어가기엔 멀어요`; })()}</a>` : '';
       H.innerHTML = `${back}<div class="sh-title"><h2>🚌 ${esc(name)}</h2><button class="star ${this.isFav(name) ? 'on' : ''}" data-fav="${esc(name)}">★</button></div>
         <div class="basis"><span class="tag">통근버스 정류장</span>${walkInfo}${c?.weak ? '<span class="tag">위치 확인 필요</span>' : ''}${c?.src === 'manual' ? '<span class="tag">위치 확인됨</span>' : c?.src === 'picked' ? '<span class="tag">위치 확인됨 · 직접 지정</span>' : ''}${c ? '' : '<span class="tag">위치 미확보</span>'}<span class="tag">노선도 ${esc(DATA.meta.basis)}</span></div>`;
       B.innerHTML = routes.map(({ r, i }) => `<div class="card"><div class="r1"><span class="rn">${esc(r.name)}</span><span class="st">${i === 0 ? '첫 정류장' : `${i + 1}번째 정류장`}</span></div>${this.timesHtml(r, 0)}${i > 0 ? '<div class="bl">※ 첫 정류장 출발 시각이에요. 이 정류장에 오는 시각은 몰라요</div>' : ''}</div>`).join('') +
@@ -1250,9 +1273,10 @@ const App = {
         <span class="h-line">${p ? `회사 출발 · ${esc(shortStop(r.stop.name))} 하차 · 집 도착 약 ${p.arrive}` : `${SHIFT_LABEL[sh]} 퇴근버스가 없는 노선이에요`}</span><span class="h-go" aria-hidden="true">›</span>
       </button>`;
     }
+    if (!r && this.st.far) return `<div class="hero g-out"><span class="h-line">통근버스 권역 밖이에요 · 가장 가까운 정류장 ${esc(shortStop(this.st.far.stop.name))}까지 약 ${kmText(this.st.far.straightM)}</span></div>`;
     if (!r) return `<div class="hero"><span class="h-line">${StopGeo.state.running ? '정류장 위치를 찾는 중이에요…' : '걸어갈 만한 정류장이 없어요 · 위로 올려 보기'}</span></div>`;
     const shift = this.shift(), lv = shift === 's1' ? r.leave1 : r.leave2;
-    const tail = r.grade === 'out' ? ` · 걸어서 ${Judge.dur(r.walkMin)}` : '';
+    const tail = r.grade === 'out' ? ` · 걸어서 ${walkLabel(r)}` : '';
     return `<button class="hero g-${r.grade}" data-res="0" aria-label="1위 버스 자세히 보기">
       <span class="h-time">${lv != null ? Judge.fmt(lv) : '–'}</span>
       <span class="h-line">집 출발 · ${esc(shortStop(r.stop.name))}에서 ${SHIFT_LABEL[shift]} 버스${tail}</span><span class="h-go" aria-hidden="true">›</span>
@@ -1267,7 +1291,7 @@ const App = {
     const BADGE = { best: ['best', '추천'], near: ['near', '가장 가까움'] };
     const badges = r.badges.filter(b => BADGE[b]).slice(0, 2).map(b => `<span class="b ${BADGE[b][0]}">${BADGE[b][1]}</span>`).join('');
     const km = r.walkM >= 1000 ? (r.walkM / 1000).toFixed(1) + 'km' : r.walkM + 'm';
-    const walkTxt = far ? `걸어서 ${Judge.dur(r.walkMin)} · ${km} · 멂` : `걸어서 ${r.walkMin}분 · ${km}${r.grade === 'edge' ? ' · 조금 멂' : ''}`;
+    const walkTxt = far ? `걸어서 ${walkLabel(r)} · ${km} · 멂` : `걸어서 ${r.walkMin}분 · ${km}${r.grade === 'edge' ? ' · 조금 멂' : ''}`;
     const walkHtml = detail && this.st.origin
       ? `<a target="_blank" rel="noopener" class="walklink" href="${esc(kakaoWalk(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name))}">${walkTxt}</a>` : walkTxt;
     const next = nb.none ? `<div class="c-next miss">${SHIFT_LABEL[shift]} 운행 없음</div>`
@@ -1290,7 +1314,7 @@ const App = {
     const BADGE = { best: ['best', '추천'], near: ['near', '가장 가까움'] };
     const badges = r.badges.filter(b => BADGE[b]).slice(0, 2).map(b => `<span class="b ${BADGE[b][0]}">${BADGE[b][1]}</span>`).join('');
     const km = r.walkM >= 1000 ? (r.walkM / 1000).toFixed(1) + 'km' : r.walkM + 'm';
-    const walkTxt = r.grade === 'out' ? `내려서 걸어서 ${Judge.dur(r.walkMin)} · ${km} · 멂` : `내려서 걸어서 ${r.walkMin}분 · ${km}${r.grade === 'edge' ? ' · 조금 멂' : ''}`;
+    const walkTxt = r.grade === 'out' ? `내려서 걸어서 ${walkLabel(r)} · ${km} · 멂` : `내려서 걸어서 ${r.walkMin}분 · ${km}${r.grade === 'edge' ? ' · 조금 멂' : ''}`;
     const walkHtml = detail && this.st.origin
       ? `<a target="_blank" rel="noopener" class="walklink" href="${esc(kakaoWalk(r.stopCoord, r.stop.name, this.st.origin, this.st.origin.name))}">${walkTxt}</a>` : walkTxt;
     const until = p ? (Judge.toMin(p.depart) - nowMin() + 1440) % 1440 : null;
@@ -1346,10 +1370,15 @@ const App = {
   homesHtml(compact) {
     const homes = LS.get('homes', []);
     if (!homes.length) return compact ? '' : '<div class="notice">저장한 집 후보가 없어요. 결과 화면 아래 ☆ 버튼으로 저장하세요.</div>';
-    const rows = homes.map((h, i) => ({ h, i, s: Judge.summarize(h, DATA, StopGeo.coordOf) })).sort((a, b) => (b.s.leave1 > a.s.leave1 ? 1 : -1));
+    const rows = homes.map((h, i) => {
+      const s = Judge.summarize(h, DATA, StopGeo.coordOf);
+      // 집 후보도 같은 규칙: 걸어서 20분 넘으면 권역 밖, 거리만 표시
+      if (s.walkMin != null && s.walkMin > WALK_CAP) { const n = nearestStop(h); Object.assign(s, { far: n, route: n ? n.route.name : '-', stop: n ? n.stop.name : '-' }); }
+      return { h, i, s };
+    }).sort((a, b) => (!!a.s.far - !!b.s.far) || (b.s.leave1 > a.s.leave1 ? 1 : -1));
     return `<div class="sec"><span>🏠 집 후보 ${homes.length}곳 비교 (최적 노선 기준)</span></div>
       <table class="cmp"><tr><th>후보</th><th>노선·정류장</th><th>도보</th><th>1직 집 출발</th><th>2직 집 출발</th><th></th></tr>
-      ${rows.map(({ h, i, s }) => `<tr data-home="${i}"><td><b>${esc(h.name)}</b></td><td>${esc(s.route)}<br><span class="bl">${esc(s.stop)}</span></td><td>${s.walkMin != null ? s.walkMin + '분' : '-'}</td><td><b>${s.leave1}</b></td><td>${s.leave2}</td><td><button data-delhome="${i}" aria-label="삭제">✕</button></td></tr>`).join('')}
+      ${rows.map(({ h, i, s }) => `<tr data-home="${i}"><td><b>${esc(h.name)}</b></td><td>${esc(s.route)}<br><span class="bl">${esc(s.stop)}</span></td>${s.far ? `<td>약 ${kmText(s.far.straightM)}</td><td colspan="2">권역 밖</td>` : `<td>${s.walkMin != null ? s.walkMin + '분' : '-'}</td><td><b>${s.leave1}</b></td><td>${s.leave2}</td>`}<td><button data-delhome="${i}" aria-label="삭제">✕</button></td></tr>`).join('')}
       </table>`;
   },
 
@@ -1386,6 +1415,7 @@ const App = {
       if (k === 'view') { this.setSheet(v === 'list' ? 'full' : 'peek'); this.render(); }
     }));
     root.querySelectorAll('[data-res]').forEach(el => el.onclick = () => this.selectResult(+el.dataset.res));
+    root.querySelectorAll('[data-suggest]').forEach(el => el.onclick = () => { const q = el.dataset.suggest; $('#q').value = q; this.searchSmart(q).then(items => items[0] ? this.pickPlace(items[0]) : this.toast('검색 결과가 없어요')); });
     root.querySelectorAll('[data-pick]').forEach(el => el.onclick = e => { e.stopPropagation(); this.startPick(el.dataset.pick, el.dataset.route, el.dataset.back); });
     root.querySelectorAll('[data-unpick]').forEach(el => el.onclick = () => { StopGeo.clearPicked(el.dataset.unpick, DATA); this.drawStops(); this.recompute(false); this.render(); this.toast('직접 지정을 취소했어요. 다시 검색하면 자동 좌표가 채워져요'); });
     root.querySelectorAll('a.walklink, a.walkbtn, a.sublink').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
