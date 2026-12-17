@@ -7,6 +7,7 @@
 <title>기아 화성 통근버스 지도</title>
 <meta name="claude:search" content="통근버스 노선과 정류장을 지도에 띄우고, 집 위치를 고르면 탈 수 있는 노선과 집 출발 마감 시각을 카드로 보여 주는 모바일 지도 웹앱. 카카오맵처럼 상단 검색창, 번호 핀, 3단계 하단 시트를 쓴다. 정류장 좌표를 키워드 검색으로 찾는 진행률과 실패 목록, 검색어 변형 미리보기가 있다.">
 <!--
+  v6 (2026-12-17): 디자인 개편 — 집 출발 마감 시각 중심 카드, 등급 색 띠, 큰 1조/2조 토글, 접힌 시트 1위 요약, 순위 색 핀
   v5 (2026-12-17): v2 판정으로 복귀 + 거부 카테고리, 좌표 JSON 내보내기, 지도에서 직접 지정, 내장 좌표 중복 실패 수정
   v4 (2026-12-17): 노선 맥락(이웃 정류장 3km/5km)으로 후보 선택, 거부 카테고리, 실패 이유 구분
   v3 (2026-12-17): 캐시 키에 데이터 버전, 오매칭 거부(필수 토큰 판정), 카카오맵 도보 경로 링크, lat/lng 확정 좌표
@@ -154,6 +155,77 @@ table.cmp th{color:var(--sub);font-weight:600}
 .boot .cta{max-width:320px;display:block;margin:14px 0}
 .boot .row{border-top:1px solid var(--line);padding:10px 0}
 .boot .row b{font-size:14px}
+/* ═══ v6 디자인: 숫자 중심 카드, 등급 색 띠, 큰 조 토글, 접힌 시트에 1위 요약 ═══ */
+:root{--fit:#12B76A;--fit-ink:#067647;--edge:#F79009;--edge-ink:#B54708;--out:#98A2B3;--out-ink:#475467;--s1:#1E2A5A;--s2:#E8590C;--card-bg:#F2F4F6}
+.suggest .hd,.sg .a,.sg .kind,.pill,.basis,.bl,.sec,.notice,.times,.b,table.cmp,.vchips span,.prog,.pin-label,.tl small{font-size:13px}
+.sg .x,.back,.chip,.seg button,.cta2,.star,table.cmp button{min-height:44px;min-width:44px}
+.sheet{background:#fff}
+.sh-head{padding:4px 16px 10px}
+.sh-title h2{font-size:18px;letter-spacing:-.3px}
+.sh-title h2 .to{color:var(--sub);font-weight:500}
+.sh-body{background:var(--card-bg);padding:12px 12px 16px}
+.sheet.peek .sh-body,.sheet.peek .sh-foot,.sheet.peek .opt{display:none}
+.hero{display:none}
+.sheet.peek .hero{display:flex}
+
+/* 조 토글 */
+.shift{display:flex;gap:6px;margin-top:10px}
+.shift button{flex:1;height:52px;border-radius:14px;background:var(--bg);color:var(--sub);font-size:17px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.shift button small{font-size:13px;font-weight:500}
+.shift button.cur.s1{background:var(--s1);color:#fff}
+.shift button.cur.s2{background:var(--s2);color:#fff}
+.shift button.auto{flex:0 0 64px;font-size:13px}
+.shift button.auto.on{background:var(--blue-weak);color:var(--blue)}
+
+/* 접힌 시트의 1위 요약 */
+.hero{width:100%;margin-top:10px;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--card-bg);text-align:left;border-left:6px solid var(--fit)}
+.hero.g-edge{border-left-color:var(--edge)}.hero.g-out{border-left-color:var(--out)}
+.hero .h-time{font-size:34px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hero .h-txt{display:flex;flex-direction:column;min-width:0;font-size:13px;color:var(--sub)}
+.hero .h-txt b{font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .h-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.opt .ctrls{margin-top:10px}
+.opt .basis{margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--sub);margin-top:8px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:4px}
+.legend .lw{width:18px;height:6px;background:repeating-linear-gradient(90deg,#9AA3B2 0 4px,transparent 4px 7px)}
+.legend .lb{width:18px;height:6px;border-radius:3px;background:var(--blue)}
+.legend .lu{width:18px;height:6px;background:repeating-linear-gradient(90deg,var(--blue) 0 6px,#BFD0FF 6px 9px)}
+.legend .gd{width:10px;height:10px;border-radius:50%}
+
+/* 카드 */
+.card{border:0;border-radius:18px;padding:16px 16px 14px 22px;margin-bottom:10px;box-shadow:0 1px 2px rgba(16,24,40,.06);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--line)}
+.card.g-fit::before{background:var(--fit)}.card.g-edge::before{background:var(--edge)}.card.g-out::before{background:var(--out)}
+.card.sel{box-shadow:0 0 0 2px var(--blue)}
+.c-head{display:flex;align-items:center;gap:6px}
+.rank{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;background:var(--fit);flex:none}
+.g-edge .rank{background:var(--edge)}.g-out .rank{background:var(--out)}
+.c-head .b{font-size:13px;padding:3px 8px;border-radius:8px}
+.c-shift{margin-left:auto;font-size:13px;color:var(--sub)}
+.c-time{margin-top:6px;font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1.1;font-variant-numeric:tabular-nums}
+.c-time small{font-size:15px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:6px}
+.g-out .c-time{color:var(--out-ink)}
+.c-route{margin-top:8px;display:flex;align-items:baseline;gap:8px;min-width:0}
+.c-route b{font-size:18px;flex:none}
+.c-route span{font-size:15px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-walk{margin-top:4px;font-size:15px;font-weight:600;color:var(--fit-ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.g-edge .c-walk{color:var(--edge-ink)}.g-out .c-walk{color:var(--out-ink)}
+.c-walk .warn{font-size:13px;font-weight:600;color:#B54708;background:var(--warn-weak);padding:2px 8px;border-radius:8px}
+.c-walk a{color:inherit}
+.card .bar{height:6px;margin:12px 0 8px}
+.c-next{font-size:15px;font-weight:700;color:var(--blue)}
+.c-next.miss{color:var(--red)}
+.c-more{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+.sec{font-size:13px;margin:6px 4px 10px}
+.more{background:#fff;border:0;min-height:48px;font-size:15px;border-radius:14px}
+
+/* 지도 순위 핀: 카드와 같은 색, 1위는 시각까지 */
+.numpin{min-width:32px;height:32px;border-radius:16px;font-size:15px;border:2px solid #fff;padding:0 8px;display:flex;gap:6px;align-items:center;justify-content:center}
+.numpin.g-fit{background:var(--fit)}.numpin.g-edge{background:var(--edge)}.numpin.g-out,.numpin.far{background:var(--out)}
+.numpin.dim{opacity:.45}
+.numpin .t{font-weight:800;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -582,7 +654,7 @@ const App = {
     if (!this.st.origin) this.setView('empty');
     this.startGeo();
     this.refineFactory();
-    setInterval(() => { if (['results', 'detail', 'stop', 'empty'].includes(this.st.view)) this.render(); }, 30000);
+    setInterval(() => { if (!['results', 'detail', 'stop', 'empty'].includes(this.st.view)) return; if (this.st.origin) this.recompute(false); else this.render(); }, 30000);
   },
 
   /* ───── 좌표 확보 진행 → 마커 추가, 결과 자동 갱신 ───── */
@@ -763,7 +835,7 @@ const App = {
         const o = new kakao.maps.CustomOverlay({ position: ll, content: el, zIndex: 6, clickable: true });
         o.setMap(this.map); this.ov.nums.push(o);
       });
-      this.fit(b); this.setView('places');
+      this.setSheet('half'); this.fit(b); this.setView('places');
     });
   },
 
@@ -788,6 +860,8 @@ const App = {
     const { list, out } = Judge.evaluate(this.st.origin, DATA, StopGeo.coordOf);
     const st = this.st;
     st.results = Judge.rank(list, st.sort); st.out = out;
+    // '늦은 출발' 정렬은 지금 보는 조의 마감 시각 기준 (1조는 Judge.rank 그대로)
+    if (st.sort === 'latest' && this.shift() === 's2') st.results.sort((a, b) => (b.leave2 ?? -1) - (a.leave2 ?? -1) || a.walkMin - b.walkMin);
     // 폴백: 12분 이내가 없으면 가장 가까운 3곳, 있으면 '더 보기'로 펼친 경우만
     st.shown = st.results.concat(st.results.length ? (st.showOut ? out : []) : out.slice(0, 3));
     st.sel = st.selId ? st.shown.findIndex(o => o.route.id === st.selId) : -1;
@@ -835,8 +909,10 @@ const App = {
     this.clearNums();
     this.st.shown.forEach((o, i) => {
       const el = document.createElement('div');
-      el.className = 'numpin' + (o.grade === 'out' ? ' far' : '') + (this.st.sel >= 0 && this.st.sel !== i ? ' dim' : '');
-      el.textContent = i + 1;
+      el.className = `numpin g-${o.grade}` + (this.st.sel >= 0 && this.st.sel !== i ? ' dim' : '');
+      const lv = this.shift() === 's1' ? o.leave1 : o.leave2;
+      el.innerHTML = i === 0 && lv != null ? `${i + 1}<span class="t">${Judge.fmt(lv)}</span>` : String(i + 1);
+      el.setAttribute('aria-label', `${i + 1}위 ${o.route.name}`);
       el.onclick = () => this.selectResult(i);
       const ov = new kakao.maps.CustomOverlay({ position: new kakao.maps.LatLng(o.stopCoord.lat, o.stopCoord.lng), content: el, yAnchor: 1.6, zIndex: 7, clickable: true });
       ov.setMap(this.map); this.ov.nums.push(ov);
@@ -889,8 +965,14 @@ const App = {
     addEventListener('resize', () => this.setSheet(this.sheetState));
     this.setSheet('peek');
   },
-  heights() { return { peek: 200, half: Math.round(innerHeight * 0.52), full: innerHeight - 64 }; },
-  setSheet(s) { this.sheetState = s; $('#sheet').style.height = this.heights()[s] + 'px'; setTimeout(() => this.map && this.map.relayout(), 260); },
+  heights() { return { peek: this.st?.view === 'results' ? 212 : 176, half: Math.round(innerHeight * 0.66), full: innerHeight - 64 }; },
+  setSheet(s) {
+    const el = $('#sheet'), changed = this.sheetState !== s;
+    this.sheetState = s; el.style.height = this.heights()[s] + 'px';
+    ['peek', 'half', 'full'].forEach(k => el.classList.toggle(k, k === s));
+    if (changed && this.st && this.st.view === 'results' && $('#shHead').innerHTML) this.render();
+    setTimeout(() => this.map && this.map.relayout(), 260);
+  },
   setView(v) { this.st.view = v; this.render(true); },
 
   progressHtml() {
@@ -906,11 +988,14 @@ const App = {
     const keep = resetScroll ? 0 : B.scrollTop;
     const basis = `<div class="basis"><span class="tag">노선도 ${esc(DATA.meta.basis)} ${esc(DATA.meta.dayType)} 기준</span><span class="tag">도보 추정</span><button data-act="info">안내·좌표 현황</button></div>`;
     const shift = this.shift();
-    const shiftSeg = `<div class="seg" data-seg="shift">${['auto', 's1', 's2'].map(k => `<button data-v="${k}" class="${this.st.shiftMode === k ? 'on' : ''}">${k === 'auto' ? `자동(${SHIFT_LABEL[shift]})` : SHIFT_LABEL[k]}</button>`).join('')}</div>`;
+    const shiftSeg = `<div class="shift" data-seg="shift">
+      <button data-v="s1" class="s1 ${shift === 's1' ? 'cur' : ''}" aria-pressed="${shift === 's1'}">1조<small>새벽 출근</small></button>
+      <button data-v="s2" class="s2 ${shift === 's2' ? 'cur' : ''}" aria-pressed="${shift === 's2'}">2조<small>오후 출근</small></button>
+      <button data-v="auto" class="auto ${this.st.shiftMode === 'auto' ? 'on' : ''}" aria-pressed="${this.st.shiftMode === 'auto'}">자동<small>${this.st.shiftMode === 'auto' ? '켜짐' : '꺼짐'}</small></button></div>`;
     const back = `<button class="back" data-act="${this.st.origin ? 'toResults' : 'toEmpty'}">← 돌아가기</button>`;
 
     if (v === 'empty') {
-      H.innerHTML = `<div class="sh-title"><h2>어디서 출근하나요?</h2></div>${basis}${this.progressHtml()}`;
+      H.innerHTML = `<div class="sh-title"><h2>어디서 출근하나요?</h2></div><div class="bl" style="margin-top:4px">집 주소·역·아파트를 검색하거나 지도를 눌러 주세요</div>${shiftSeg}<div class="opt">${basis}${this.progressHtml()}</div>`;
       B.innerHTML = this.favStopsHtml() + '<div class="notice">검색창에 집 주소, 역, 아파트, 동 이름을 넣거나 지도를 눌러 출발지를 고르세요. 도착지는 기아 화성사업장으로 고정돼 있어요.</div>' + this.homesHtml(true);
       F.innerHTML = '<button class="cta" disabled>출발지를 먼저 정해 주세요</button>';
     }
@@ -921,14 +1006,18 @@ const App = {
     }
     if (v === 'results') {
       const o = this.st.origin, rs = this.st.results, out = this.st.out, running = StopGeo.state.running;
-      H.innerHTML = `<div class="sh-title"><h2>🏠 ${esc(o.name)} → 화성사업장</h2></div>${basis}${this.progressHtml()}
-        <div class="ctrls">${shiftSeg}
+      H.innerHTML = `<div class="sh-title"><h2>${esc(o.name)} <span class="to">→ 화성사업장</span></h2></div>
+        ${shiftSeg}${this.heroHtml()}
+        <div class="opt">${this.progressHtml()}
+        <div class="ctrls">
           <div class="seg" data-seg="sort">${[['latest', '늦은 출발'], ['best', '최적'], ['walk', '최소 도보']].map(([k, l]) => `<button data-v="${k}" class="${this.st.sort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
           <div class="seg" data-seg="view"><button data-v="map" class="${this.sheetState !== 'full' ? 'on' : ''}">지도</button><button data-v="list" class="${this.sheetState === 'full' ? 'on' : ''}">목록</button></div>
+        </div>
         </div>`;
+      const legend = `<div class="legend" style="margin:0 4px 10px"><span><i class="gd" style="background:var(--fit)"></i>적합 도보 10분 이하</span><span><i class="gd" style="background:var(--edge)"></i>경계 12분 이하</span><span><i class="gd" style="background:var(--out)"></i>멀어요</span><span><i class="lw"></i>도보</span><span><i class="lb"></i>버스</span><span><i class="lu"></i>중간 승차(통과 시각 미확인)</span></div>`;
       let body = this.favStopsHtml();
       if (rs.length) {
-        body += `<div class="sec"><span>탈 수 있는 노선 ${rs.length}개 · ${{ latest: '1조 기준 늦게 나가는 순', best: '최적 순', walk: '도보 짧은 순' }[this.st.sort]}</span></div>` + rs.map((r, i) => this.cardHtml(r, i)).join('');
+        body += `<div class="sec"><span>탈 수 있는 노선 ${rs.length}개 · ${{ latest: `${SHIFT_LABEL[shift]} 기준 늦게 나가도 되는 순`, best: '최적 순', walk: '도보 짧은 순' }[this.st.sort]}</span></div>` + rs.map((r, i) => this.cardHtml(r, i)).join('');
         if (out.length) {
           body += `<button class="more" data-act="toggleOut">도보 12분 넘는 노선 ${out.length}개 ${this.st.showOut ? '접기' : `보기 · 가장 가까운 곳 도보 ${out[0].walkMin}분`}</button>`;
           if (this.st.showOut) body += out.map((r, j) => this.cardHtml(r, rs.length + j)).join('');
@@ -939,16 +1028,16 @@ const App = {
       } else {
         body += `<div class="notice">${running ? '정류장 위치를 확인하는 중이에요. 확인되는 대로 결과가 자동으로 채워져요.' : '위치를 확보한 정류장이 없어요. 안내·좌표 현황에서 실패 목록을 확인하세요.'}</div>`;
       }
-      body += '<div class="notice">중간 정류장은 통과 시각이 노선도에 없어 기점 시각으로 계산했어요(실제는 더 늦게 옴 → 보수적). 퇴근 버스 시각과 하차 순서는 아직 확인되지 않았어요.</div>';
+      body += legend + basis + '<div class="notice">중간 정류장은 통과 시각이 노선도에 없어 기점 시각으로 계산했어요(실제는 더 늦게 옴 → 보수적). 퇴근 버스 시각과 하차 순서는 아직 확인되지 않았어요.</div>';
       B.innerHTML = body;
       F.innerHTML = `<button class="cta2" data-act="share" aria-label="공유">⤴︎</button><button class="cta" data-act="saveHome">${this.isHomeSaved() ? '★ 집 후보에 저장됨 · 비교' : '☆ 이 집 후보로 저장'}</button>`;
     }
     if (v === 'detail') {
       const r = this.st.shown[this.st.sel]; if (!r) { this.st.view = 'results'; return this.render(true); }
       const nb = Judge.nextBus(r.route[shift], r.walkMin, nowMin()), stops = r.route.stops;
-      H.innerHTML = `<button class="back" data-act="toResults">← 목록</button><div class="sh-title"><h2>${esc(r.route.name)}</h2><button class="star ${this.isFav(r.stop.name) ? 'on' : ''}" data-fav="${esc(r.stop.name)}">★</button></div>${basis}<div class="ctrls">${shiftSeg}</div>`;
+      H.innerHTML = `<button class="back" data-act="toResults">← 목록</button><div class="sh-title"><h2>${esc(r.route.name)}</h2><button class="star ${this.isFav(r.stop.name) ? 'on' : ''}" data-fav="${esc(r.stop.name)}">★</button></div>${basis}${shiftSeg}`;
       const wUrl = kakaoWalk(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name), ftUrl = kakaoFromTo(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name);
-      B.innerHTML = this.cardHtml(r, this.st.sel) +
+      B.innerHTML = this.cardHtml(r, this.st.sel, true) +
         `<a class="cta walkbtn" target="_blank" rel="noopener" href="${esc(wUrl)}">카카오맵에서 도보 경로 보기</a>
         <a class="sublink" target="_blank" rel="noopener" href="${esc(ftUrl)}">출발·도착만 지정해서 길찾기 열기</a>
         ${r.stopCoord.weak ? `<div class="notice">이 정류장 좌표는 '${esc(r.stopCoord.place || '')}' 검색 결과로 잡은 약한 일치예요. 실제 위치가 다를 수 있으니 오토버스 앱으로 확인하고, 다르면 데이터에 lat/lng를 넣어 주세요.</div>` : ''}
@@ -980,7 +1069,8 @@ const App = {
     if (v === 'pick') {
       const t = this.st.pickTarget;
       H.innerHTML = `<div class="sh-title"><h2>📍 ${esc(t.stop.name)} 위치 지정</h2></div>
-        <div class="prog">지도에서 실제 정류장 위치를 누른 뒤 <b>이 위치로 확정</b>을 누르세요. 지정한 좌표는 확정으로 저장되고 내보내기 JSON에 들어가요.</div>`;
+        <div class="prog">지도에서 실제 정류장 위치를 누른 뒤 <b>이 위치로 확정</b>을 누르세요. 지정한 좌표는 확정으로 저장되고 내보내기 JSON에 들어가요.</div>
+        <button class="more" data-act="pickCancel" style="margin-top:8px">취소</button>`;
       B.innerHTML = `<div class="bl" style="margin-top:8px">${esc(t.who || '')}</div>${t.hint ? `<div class="bl">현재 좌표: ${esc(t.hint)}</div>` : ''}`;
       F.innerHTML = '<button class="cta2" data-act="pickCancel" aria-label="취소">✕</button><button class="cta" disabled>지도를 눌러 위치를 고르세요</button>';
     }
@@ -1018,22 +1108,38 @@ const App = {
     this.bindRendered();
   },
 
-  cardHtml(r, i) {
-    const shift = this.shift(), nb = Judge.nextBus(r.route[shift], r.walkMin, nowMin());
-    const far = r.grade === 'out';
-    const badge = { best: ['best', '최적'], near: ['near', '가장 가까움'], fit: ['fit', '적합'], edge: ['edge', '경계'], out: ['out', `부적합 · 도보 ${Judge.dur(r.walkMin)}`] };
-    const last = r.route[shift][r.route[shift].length - 1];
-    const nextLine = nb.none ? `<div class="next miss">${SHIFT_LABEL[shift]} 운행 없음</div>`
-      : nb.missed ? `<div class="next miss">오늘 ${SHIFT_LABEL[shift]} 막차(${nb.last}) 지남 · 다음 첫차 ${nb.time}, 집 출발 ${Judge.fmt(nb.leave)}</div>`
-      : `<div class="next">다음 ${SHIFT_LABEL[shift]} ${nb.time} · 집 출발까지 ${Judge.dur(nb.inMin)}${nb.time === last ? ' · 막차' : ''}</div>`;
-    return `<div class="card ${far ? 'far' : ''} ${this.st.sel === i ? 'sel' : ''}" data-res="${i}">
-      <div class="badges">${r.badges.map(b => `<span class="b ${badge[b][0]}">${badge[b][1]}</span>`).join('')}${r.stopCoord.weak ? '<span class="b weak">위치 확인 필요</span>' : ''}${r.stopCoord.src === 'manual' ? '<span class="b fixed">확정 좌표</span>' : r.stopCoord.src === 'picked' ? '<span class="b fixed">확정 좌표 · 직접 지정</span>' : ''}</div>
-      <div class="r1"><span class="no">${i + 1}</span><span class="rn">${esc(r.route.name)}</span><span class="st">${esc(r.stop.name)}${r.isOrigin ? ' (기점)' : ''}</span></div>
-      <div class="big">1조 마감 <b>${r.leave1 != null ? Judge.fmt(r.leave1) : '–'}</b>에 집 출발 <span>· 2조 ${r.leave2 != null ? Judge.fmt(r.leave2) : '없음'}</span></div>
+  heroHtml() {
+    const r = this.st.shown[0];
+    if (!r) return `<div class="hero"><span class="h-txt"><b>${StopGeo.state.running ? '정류장 위치를 확인하는 중이에요' : '도보권 정류장이 없어요'}</b><span>시트를 올려 자세히 보기</span></span></div>`;
+    const shift = this.shift(), lv = shift === 's1' ? r.leave1 : r.leave2;
+    return `<button class="hero g-${r.grade}" data-res="0" aria-label="1위 노선 자세히">
+      <span class="h-time">${lv != null ? Judge.fmt(lv) : '–'}</span>
+      <span class="h-txt"><b>${SHIFT_LABEL[shift]} 집 출발 마감 · ${esc(r.route.name)}</b><span>${esc(r.stop.name)} · 도보 ${r.grade === 'out' ? Judge.dur(r.walkMin) : r.walkMin + '분'}${r.stopCoord.weak ? ' · 위치 확인 필요' : ''}</span></span>
+    </button>`;
+  },
+  cardHtml(r, i, detail) {
+    const shift = this.shift(), other = shift === 's1' ? 's2' : 's1';
+    const lv = shift === 's1' ? r.leave1 : r.leave2, lvOther = shift === 's1' ? r.leave2 : r.leave1;
+    const nb = Judge.nextBus(r.route[shift], r.walkMin, nowMin());
+    const far = r.grade === 'out', last = r.route[shift][r.route[shift].length - 1];
+    const BADGE = { best: ['best', '최적'], near: ['near', '가장 가까움'] };
+    const badges = r.badges.filter(b => BADGE[b]).slice(0, 2).map(b => `<span class="b ${BADGE[b][0]}">${BADGE[b][1]}</span>`).join('');
+    const km = r.walkM >= 1000 ? (r.walkM / 1000).toFixed(1) + 'km' : r.walkM + 'm';
+    const walkTxt = far ? `도보 ${Judge.dur(r.walkMin)} · ${km} · 멀어요` : `도보 ${r.walkMin}분 · ${km}${r.grade === 'edge' ? ' · 경계' : ''}`;
+    const walkHtml = detail && this.st.origin
+      ? `<a target="_blank" rel="noopener" class="walklink" href="${esc(kakaoWalk(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name))}">${walkTxt}</a>` : walkTxt;
+    const next = nb.none ? `<div class="c-next miss">${SHIFT_LABEL[shift]} 운행 없음</div>`
+      : nb.missed ? `<div class="c-next miss">오늘 막차 ${nb.last} 지남 · 내일 첫차 ${nb.time}</div>`
+      : `<div class="c-next">다음 버스 ${nb.time} · ${Judge.dur(nb.inMin)} 뒤 집 출발${nb.time === last ? ' · 막차' : ''}</div>`;
+    return `<div class="card g-${r.grade} ${this.st.sel === i && !detail ? 'sel' : ''}" data-res="${i}">
+      <div class="c-head"><span class="rank">${i + 1}</span>${badges}<span class="c-shift">${SHIFT_LABEL[shift]} 마감</span></div>
+      <div class="c-time">${lv != null ? Judge.fmt(lv) : '운행 없음'}${lv != null ? '<small>까지 집 출발</small>' : ''}</div>
+      <div class="c-route"><b>${esc(r.route.name)}</b><span>${esc(r.stop.name)}${r.isOrigin ? ' · 기점' : ''}</span></div>
+      <div class="c-walk">${walkHtml}${r.stopCoord.weak ? '<span class="warn">위치 확인 필요</span>' : ''}</div>
       <div class="bar"><i class="w" style="flex:${r.walkMin}"></i><i class="${r.isOrigin ? 'bus' : 'unk'}" style="flex:${r.busMin}"></i></div>
-      <div class="bl">${this.st.view === 'detail' && this.st.origin ? `<a class="walklink" target="_blank" rel="noopener" href="${esc(kakaoWalk(this.st.origin, this.st.origin.name, r.stopCoord, r.stop.name))}">도보 ${r.walkMin}분·${(r.walkM / 1000).toFixed(r.walkM >= 1000 ? 1 : 2)}km (추정)</a>` : `도보 ${r.walkMin}분·${(r.walkM / 1000).toFixed(r.walkM >= 1000 ? 1 : 2)}km (추정)`} + 버스 약 ${r.busMin}분 (추정)${far ? ' · 도보 대신 마을버스·자전거 접근도 고려' : ''}</div>
-      ${this.timesHtml(r.route, r.walkMin)}
-      ${nextLine}
+      ${next}
+      ${detail ? `<div class="c-more">${this.timesHtml(r.route, r.walkMin)}
+        <div>${SHIFT_LABEL[other]} 마감 ${lvOther != null ? Judge.fmt(lvOther) : '운행 없음'} · 버스 약 ${r.busMin}분(추정)${r.stopCoord.src === 'manual' || r.stopCoord.src === 'picked' ? ' · 확정 좌표' : ''}</div></div>` : ''}
     </div>`;
   },
   timesHtml(route, walkMin) {
@@ -1107,7 +1213,7 @@ const App = {
     const root = $('#sheet');
     root.querySelectorAll('[data-seg]').forEach(seg => seg.querySelectorAll('button').forEach(b => b.onclick = () => {
       const k = seg.dataset.seg, v = b.dataset.v;
-      if (k === 'shift') { this.st.shiftMode = v; this.writeShareLink(); this.render(); }
+      if (k === 'shift') { this.st.shiftMode = v; this.writeShareLink(); if (this.st.origin) this.recompute(false); this.render(); }
       if (k === 'sort') { this.st.sort = v; this.st.sel = -1; this.st.selId = null; this.clearLines(); this.recompute(false); this.writeShareLink(); }
       if (k === 'view') { this.setSheet(v === 'list' ? 'full' : 'peek'); this.render(); }
     }));
